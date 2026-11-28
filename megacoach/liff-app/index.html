@@ -98,6 +98,14 @@ try { var t = localStorage.getItem("mc_theme") || "dark"; if (t !== "system") do
   .mc-pair { display: grid; gap: var(--rf-space-200); align-items: stretch; }
   .mc-pair > * { min-inline-size: 0; align-self: stretch; } /* การ์ดตัวเลือกของ DS ตั้ง align-self: start ไว้ */
   @media (min-width: 1024px) { .mc-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* การ์ดคู่: ดันตารางท้ายการ์ดลงชิดล่าง → ตาราง 2 ฝั่งเริ่มบรรทัดเดียวกัน แถวตรงกัน */
+  @media (min-width: 1024px) {
+    .mc-pair > .rfd-card { display: flex; flex-direction: column; }
+    .mc-pair > .rfd-card > .rfd-card__body { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .mc-pair > .rfd-card > .rfd-card__body > .rfd-stack { flex: 1 1 auto; }
+    .mc-pair > .rfd-card > .rfd-card__body > .rfd-stack > :last-child { margin-block-start: auto; }
+    .mc-pair td .rfd-lozenge { vertical-align: top; } /* lozenge แบบ baseline ดันแถวสูงกว่าอีกฝั่ง 0.4px/แถว */
+  }
   /* 3 คอลัมน์บนเดสก์ท็อป (ภาพรวม: เป้าหมาย · ความมั่งคั่ง · สุขภาพการเงิน) · ลูกที่เป็น StatGrid ยืดเต็มช่อง */
   .mc-trio { display: grid; gap: var(--rf-space-200); align-items: stretch; }
   .mc-trio > * { min-inline-size: 0; }

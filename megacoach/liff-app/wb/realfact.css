@@ -1408,7 +1408,7 @@ button.rfd-card__link { margin: 0; padding: 0; border: 0; background: none; font
   margin: calc(-1 * var(--rf-radius-large)) 0 0;
   padding: calc(var(--rf-radius-large) + var(--rf-space-100)) var(--rfd-card-pad) var(--rf-space-100);
   background: var(--rf-background-warning-bolder); color: var(--rf-text-warning-bolder-inverse);
-  font: var(--rf-font-body-small); font-weight: var(--rf-font-weight-medium);
+  font: var(--rf-font-body); font-weight: var(--rf-font-weight-medium);   /* 14 — ข้อความไทยในริบบิ้นเป็นประโยคเตือน อ่านต้องไม่ต่ำกว่าเนื้อหา (Lip-Sync ทับเป็น 14 มาก่อน) */
 }
 .rfd-card__ribbon .rfd-icon { flex: none; color: inherit; }
 .rfd-card__ribbon--danger { background: var(--rf-background-danger-bolder); color: var(--rf-text-danger-bolder-inverse); }
@@ -4178,8 +4178,6 @@ input.rfd-picker-native::-webkit-calendar-picker-indicator { pointer-events: non
 }
 .rfd-accordion--card > .rfd-accordion__item.is-open { box-shadow: var(--rf-shadow-raised); }
 .rfd-accordion--card .rfd-accordion__trigger { border-radius: calc(var(--rf-radius-large) - 1px); }
-/* การ์ดเปิด: หัวมีพื้น ⇒ เนื้อต้องเว้นจากหัวเอง (เดิมชิดขอบพื้นหัว — ผู้ใช้ 23 พ.ย. "ต้องใส่ top padding ให้ตัวเอง") */
-.rfd-accordion--card .rfd-accordion__content { padding-block-start: var(--rf-space-200); }
 .rfd-accordion--card > .rfd-accordion__item.is-open > .rfd-accordion__heading .rfd-accordion__trigger { border-end-start-radius: 0; border-end-end-radius: 0; }
 
 /* ---- 2 คอลัมน์บนจอกว้าง (≥ 64rem) — แต่ละข้อสูงตามตัวเอง ข้างเคียงไม่ยืดตาม ---- */
@@ -6679,6 +6677,8 @@ a.rfd-menu-item[class]:is(.is-disabled, [aria-disabled='true']) { color: var(--r
 .rfd-modal.rfd-drawer--small { --_w: 22.5rem; }
 .rfd-modal.rfd-drawer--medium { --_w: 30rem; }
 .rfd-modal.rfd-drawer--large { --_w: 40rem; }
+/* x-large 960 — แผงที่มีสองคอลัมน์ (เช่น พรีวิวกล้อง + ขั้นตอน) · เท่า rfd-modal--x-large · Takra Lip-Sync สร้างหน้าใหม่ */
+.rfd-modal.rfd-drawer--x-large { --_w: 60rem; }
 .rfd-modal.rfd-drawer--right { border-radius: var(--rf-radius-xlarge) 0 0 var(--rf-radius-xlarge); }
 .rfd-modal.rfd-drawer--left { border-radius: 0 var(--rf-radius-xlarge) var(--rf-radius-xlarge) 0; animation-name: rfd-drawer-in-left; }
 
