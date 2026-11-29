@@ -1,0 +1,24 @@
+name: แจ้ง index หน้าใหม่ (IndexNow + Telegram)
+
+# push ที่แตะไฟล์ HTML → แจ้ง IndexNow ทุกหน้าที่เพิ่ม/แก้ · มีหน้าใหม่ = ส่งรายการเข้า Telegram ให้กด Request indexing
+# ใช้ secret เดิมของ MegaCoach (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID) · ใส่ [skip index] ใน commit message = ข้าม
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+
+jobs:
+  notify:
+    if: ${{ !contains(github.event.head_commit.message, '[skip index]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # รอเว็บขึ้นเวอร์ชันใหม่ก่อน (projects deploy ~1 นาที) — แจ้งก่อนขึ้น = บอทมาเก็บหน้าเก่า
+      # ponytail: myfolio ยังไม่ผูก git → ต้อง vercel deploy เอง · หน้าใหม่ของ myfolio อาจถูกแจ้งก่อนขึ้นจริงถ้า deploy ช้ากว่า 3 นาที
+      - run: sleep 180
+      - run: node tools/index-notify.mjs ${{ github.event.before }} ${{ github.sha }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
