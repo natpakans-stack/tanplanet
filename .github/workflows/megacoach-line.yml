@@ -1,13 +1,14 @@
 name: MegaCoach Telegram alerts (เดิม LINE)
 
-# ส่งข้อความเข้า Telegram ทุกครั้งที่ line-outbox.json เปลี่ยน (cloud routine push เข้ามา)
+# ส่งข้อความเข้า Telegram ทุกครั้งที่ line-outbox.enc.json เปลี่ยน (cloud routine เข้ารหัสแล้ว push เข้ามา)
+# repo public → การ์ด (หุ้นที่ถือ ราคา) ขึ้น git แบบเข้ารหัสเท่านั้น · runner ถอดในเครื่องด้วย secret COACH_DATA_KEY แล้วไม่ commit กลับ
 # token อยู่ใน repo secret TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID — sandbox คลาวด์ของ routine
 # ยิง API ภายนอกตรงไม่ได้ (network egress ถูกบล็อก) จึงให้ Action เป็นคนส่งแทน
 on:
   push:
     branches: [main]
     paths:
-      - 'megacoach/liff-app/line-outbox.json'
+      - 'megacoach/liff-app/line-outbox.enc.json'
   workflow_dispatch:
 
 jobs:
@@ -15,6 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # ถอดการ์ดก่อนทุกขั้น · ถอดไม่ได้ = หยุด (ไม่ส่งอะไร ดีกว่าส่งการ์ดพัง)
+      - name: Decrypt outbox
+        env:
+          COACH_DATA_KEY: ${{ secrets.COACH_DATA_KEY }}
+        run: node megacoach/liff-app/coach-data-crypt.mjs decrypt line-outbox
 
       # เจอก้อนบรีฟเช้า → ต่อการ์ด "ดวงลงทุนวันนี้" (สดจาก API) เป็น carousel [brief, ดวง]
       # การ์ดอื่น (alert/DCA) ไม่แตะ · API ล่ม → ส่งบรีฟเดี่ยวตามเดิม
