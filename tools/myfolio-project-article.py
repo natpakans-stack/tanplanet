@@ -132,7 +132,7 @@ def build(slug, lang, info):
 
     page = head + shell[shell.find("</head>") + 7:a0] + art + shell[a1:]
     page = page.replace('href="./article.css', 'href="/blog/article.css').replace('src="./article.js', 'src="/blog/article.js')  # เปลือกอ้างจากโฟลเดอร์ blog
-    page = page.replace(' aria-current="page"', "").replace(" w--current", "")
+    page = page.replace(' aria-current="page"', "").replace(" w--current", "").replace(' class="nav-link" aria-current="true"', ' class="nav-link"')  # หน้าผลงานเก่าบน myfolio: ไม่มีเมนูไหน active (เหมือนหน้าจริง)
     page = re.sub(r'(<a class="lang-switch" href=")[^"]*', rf'\g<1>{"/project/" if en else "/en/project/"}{slug}', page)
     # หน้านี้ใช้คอมโพเนนต์กลาง (ตาราง ledger ฯลฯ)
     page = page.replace("</head>", "<style>.pj-view{margin:20px 0 0}</style></head>", 1)

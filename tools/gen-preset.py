@@ -128,6 +128,8 @@ def build(lang):
     html_tag = re.sub(r'\s(data-wf-collection|data-wf-item-slug)="[^"]*"', "", re.search(r"<html[^>]*>", shell).group(0))
     links = "".join(absolutize(l, "") for l in re.findall(r'<link[^>]+(?:tokens\.css|webflow\.shared|fonts\.googleapis\.com/css2|rel="icon"|rel="apple-touch-icon")[^>]*>', shell[:shell.find("</head>")]))
     top = absolutize(shell[shell.find("<body"):shell.find('<article class="ap"')], "blog/")
+    top = top.replace(' aria-current="true"', "")  # เปลือกจากหน้าบล็อก → หน้า preset อยู่ใต้ "ผลงาน"
+    top = re.sub(r'(<a href="https://projects\.tanplanet\.work/(?:en/)?" class="nav-link)"', r'\1" aria-current="true"', top)
     foot = absolutize(shell[shell.find("<footer"):], "blog/")
     foot = re.sub(r'<script src="[^"]*/blog/article\.js[^"]*"[^>]*></script>', "", foot)
     n_case = len(ITEMS)

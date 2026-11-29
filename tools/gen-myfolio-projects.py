@@ -142,9 +142,11 @@ def build(lang, cs):
     shell = shell.replace(' aria-current="page"', "").replace(" w--current", "")
     shell = re.sub(rf'(href="{re.escape(url)}" class="nav-link)"', r'\1 w--current" aria-current="page"', shell)
     shell = re.sub(r'<script type="application/ld\+json">.*?</script>', "", shell, flags=re.S)  # ของ myfolio ออก
-    ld = (ROOT / "pj/jsonld.json").read_text()  # Person + ItemList เดิมของหน้ารวม (แก้ที่ไฟล์นี้)
-    shell = shell.replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1)
     out = ROOT / ("en/index.html" if lang == "en" else "index.html")
+    # structured data: คงของในหน้าจริง (มีที่แก้มือ เช่น disambiguatingDescription, WebPage) · ไม่มีหน้า = ใช้ pj/jsonld.json
+    old = re.findall(r'<script type="application/ld\+json">.*?</script>', out.read_text(), re.S) if out.exists() else []
+    ld = "".join(old) or f'<script type="application/ld+json">{(ROOT / "pj/jsonld.json").read_text()}</script>'
+    shell = shell.replace("</head>", ld + "</head>", 1)
     out.parent.mkdir(exist_ok=True)
     out.write_text(shell.replace("@@BODY@@", body(lang, cs)))
 
