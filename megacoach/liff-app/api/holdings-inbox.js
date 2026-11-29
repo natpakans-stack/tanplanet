@@ -6,9 +6,12 @@ const K = "megacoach:holdings-inbox";
 const kv = (path, opts = {}) =>
   fetch(`${URL_}/${path}`, { ...opts, headers: { Authorization: `Bearer ${TOK}`, ...(opts.headers || {}) } }).then(r => r.json());
 
+import { guard } from "./_auth.js";
+// ponytail: POST (ฟอร์ม LIFF บนมือถือ) ยังเปิด — รับเฉพาะ ciphertext ถ้าโดนเขียนทับ = แค่ต้องกรอกใหม่ · GET/DELETE (Mac) ต้องมี key กันโหลด ciphertext ไปเดารหัส/กันลบ
 export default async function handler(req, res) {
   if (!URL_ || !TOK) return res.status(500).json({ error: "KV not configured" });
   try {
+    if (req.method !== "POST" && !guard(req, res)) return;
     if (req.method === "GET") {
       const { result } = await kv(`get/${K}`);
       return result ? res.status(200).json(JSON.parse(result)) : res.status(404).end();

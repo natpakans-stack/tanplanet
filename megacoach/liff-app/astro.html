@@ -347,7 +347,7 @@ function aiSummary(d){
     reasons:d.เหตุผล||[],
     forecast:((DATA&&DATA.พยากรณ์ดาวจร&&DATA.พยากรณ์ดาวจร.เด่นที่สุด)||[]).map(e=>`${e.หัวข้อ} (${e.ด้าน})`),
     yogas:((DATA&&DATA.เกณฑ์)||[]).map(k=>`${k.เกณฑ์} ${k.ดาว.join("-")}`) };
-  fetch("/api/astro-summary",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)})
+  fetch("/api/astro-summary",{method:"POST",headers:{"content-type":"application/json","x-mc-key": (localStorage.getItem("mc_api") || "")},body:JSON.stringify(payload)})
     .then(r=>r.ok?r.json():Promise.reject()).then(s=>s.summary?showAI(s.summary,true):aiFallback(d))
     .catch(()=>aiFallback(d));
 }

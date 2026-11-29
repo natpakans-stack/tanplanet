@@ -1,5 +1,6 @@
 // /api/coach — โค้ชพอร์ตกลาง: เห็นพอร์ตทั้งหมด (สกรีน + North Star) + รู้ strategy
 // อ่านข้อมูลพอร์ตเองจาก static JSON (same-origin) — frontend แค่ส่งคำถาม
+import { guard } from "./_auth.js";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASK_MODEL || "gpt-4o";
 
@@ -88,6 +89,7 @@ function northStarContext(ns) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (!guard(req, res)) return;
   if (!KEY) return res.status(500).json({ error: "ยังไม่ได้ตั้ง OPENAI_API_KEY" });
 
   const { question } = req.body || {};

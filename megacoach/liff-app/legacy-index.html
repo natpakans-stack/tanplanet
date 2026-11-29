@@ -1191,7 +1191,7 @@
       if(n.sum !== undefined) return show(n.sum);
       n.sum = null; box.innerHTML = `${svg(SC_AI)}<span><small>AI กำลังอ่านข่าว…</small></span>`;
       try {
-        const r = await fetch("/api/news-summary", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t, heads: n.heads, earn: n.earn }) });
+        const r = await fetch("/api/news-summary", { method: "POST", headers: { "content-type": "application/json", "x-mc-key": (localStorage.getItem("mc_api") || "") }, body: JSON.stringify({ t, heads: n.heads, earn: n.earn }) });
         n.sum = r.ok ? (await r.json()).summary : null;
       } catch { n.sum = null; }
       show(n.sum);
@@ -1401,7 +1401,7 @@
       const wait = appendMsg("a", "กำลังอ่านกราฟ…");
       try{
         const res = await fetch("/api/chart", {
-          method: "POST", headers: { "content-type": "application/json" },
+          method: "POST", headers: { "content-type": "application/json", "x-mc-key": (localStorage.getItem("mc_api") || "") },
           body: JSON.stringify({ stock: STOCKS[askTicker] || { ticker: askTicker } }),
         });
         const data = await res.json();
@@ -1520,7 +1520,7 @@
       try{
         const res = await fetch(coachMode ? "/api/coach" : "/api/ask", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: { "content-type": "application/json", "x-mc-key": (localStorage.getItem("mc_api") || "") },
           body: JSON.stringify(coachMode ? { question: q } : { question: q, stock: STOCKS[askTicker] || { ticker: askTicker } }),
         });
         const data = await res.json();
