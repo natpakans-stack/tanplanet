@@ -20,7 +20,8 @@ export function toUrl(f) {
   return null
 }
 
-if (process.argv[2] === '--test') {
+const MAIN = process.argv[1]?.endsWith('index-notify.mjs') // ถูก import จาก index-check.mjs = ใช้แค่ toUrl ไม่รันส่วนล่าง
+if (MAIN && process.argv[2] === '--test') {
   const eq = (a, b) => { if (a !== b) throw new Error(`${a} !== ${b}`) }
   eq(toUrl('tanplanet-sites/myfolio/blog/dream-faculty.html'), `${MYFOLIO}/blog/dream-faculty`)
   eq(toUrl('tanplanet-sites/myfolio/en/contact.html'), `${MYFOLIO}/en/contact`)
@@ -34,39 +35,43 @@ if (process.argv[2] === '--test') {
   console.log('ok'); process.exit(0)
 }
 
-const [before, after] = process.argv.slice(2)
-const diff = execFileSync('git', ['diff', '--name-status', '--diff-filter=AM', `${before}..${after}`], { encoding: 'utf8' })
-const added = [], changed = []
-for (const line of diff.trim().split('\n').filter(Boolean)) {
-  const [st, f] = line.split('\t'); const u = toUrl(f)
-  if (u) (st === 'A' ? added : changed).push(u)
-}
-const all = [...added, ...changed]
-console.log(`เพิ่ม ${added.length} · แก้ ${changed.length}`); added.forEach((u) => console.log('+', u))
-if (!all.length || process.env.DRY) process.exit(0)
+if (MAIN) await main()
 
-// IndexNow: แยกตาม host · ล่ม = แค่ log ไม่ทำให้ job ล้ม
-for (const host of [MYFOLIO, PROJECTS]) {
-  const urlList = all.filter((u) => u.startsWith(host))
-  if (!urlList.length) continue
-  const r = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: new URL(host).host, key: KEY, keyLocation: `${host}/${KEY}.txt`, urlList }),
-  }).catch((e) => ({ status: e.message }))
-  console.log('IndexNow', new URL(host).host, urlList.length, '→', r.status)
-}
+async function main() {
+  const [before, after] = process.argv.slice(2)
+  const diff = execFileSync('git', ['diff', '--name-status', '--diff-filter=AM', `${before}..${after}`], { encoding: 'utf8' })
+  const added = [], changed = []
+  for (const line of diff.trim().split('\n').filter(Boolean)) {
+    const [st, f] = line.split('\t'); const u = toUrl(f)
+    if (u) (st === 'A' ? added : changed).push(u)
+  }
+  const all = [...added, ...changed]
+  console.log(`เพิ่ม ${added.length} · แก้ ${changed.length}`); added.forEach((u) => console.log('+', u))
+  if (!all.length || process.env.DRY) return
 
-// Telegram: แจ้งเฉพาะเมื่อมีหน้าใหม่ (หน้าแก้ Google มาเก็บเองจาก sitemap — ไม่ต้องรบกวน)
-const { TELEGRAM_BOT_TOKEN: tk, TELEGRAM_CHAT_ID: chat } = process.env
-if (added.length && tk && chat) {
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  const text = [`🆕 <b>หน้าใหม่ขึ้นเว็บ ${added.length} หน้า</b> — กด Request indexing ใน Search Console`,
-    ...added.slice(0, 15).map((u) => `• ${esc(u)}`), added.length > 15 ? `…และอีก ${added.length - 15} หน้า` : '',
-    changed.length ? `\nหน้าที่แก้ ${changed.length} หน้า แจ้ง IndexNow แล้ว` : '',
-    '\n<a href="https://search.google.com/search-console/inspect?resource_id=sc-domain%3Atanplanet.work">เปิด URL inspection</a>'].filter(Boolean).join('\n')
-  const r = await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true }),
-  })
-  console.log('Telegram', r.status)
+  // IndexNow: แยกตาม host · ล่ม = แค่ log ไม่ทำให้ job ล้ม
+  for (const host of [MYFOLIO, PROJECTS]) {
+    const urlList = all.filter((u) => u.startsWith(host))
+    if (!urlList.length) continue
+    const r = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: new URL(host).host, key: KEY, keyLocation: `${host}/${KEY}.txt`, urlList }),
+    }).catch((e) => ({ status: e.message }))
+    console.log('IndexNow', new URL(host).host, urlList.length, '→', r.status)
+  }
+
+  // Telegram: แจ้งเฉพาะเมื่อมีหน้าใหม่ (หน้าแก้ Google มาเก็บเองจาก sitemap — ไม่ต้องรบกวน)
+  const { TELEGRAM_BOT_TOKEN: tk, TELEGRAM_CHAT_ID: chat } = process.env
+  if (added.length && tk && chat) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    const text = [`🆕 <b>หน้าใหม่ขึ้นเว็บ ${added.length} หน้า</b> — กด Request indexing ใน Search Console`,
+      ...added.slice(0, 15).map((u) => `• ${esc(u)}`), added.length > 15 ? `…และอีก ${added.length - 15} หน้า` : '',
+      changed.length ? `\nหน้าที่แก้ ${changed.length} หน้า แจ้ง IndexNow แล้ว` : '',
+      '\n<a href="https://search.google.com/search-console/inspect?resource_id=sc-domain%3Atanplanet.work">เปิด URL inspection</a>'].filter(Boolean).join('\n')
+    const r = await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+    })
+    console.log('Telegram', r.status)
+  }
 }
