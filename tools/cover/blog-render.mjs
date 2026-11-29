@@ -40,7 +40,7 @@ const html = fs.readFileSync(path.join(HERE, 'blog-template.html'), 'utf8')
   .replaceAll('{{ACCENT}}', spec.accent || pal.accent).replace('{{SIZE}}', spec.size || 64).replace('{{SUBSIZE}}', spec.subSize || 31)
   .replace('{{ART}}', pathToFileURL(path.resolve(path.dirname(process.argv[2]), spec.art)).href)
   .replace('{{LOGO}}', pathToFileURL(path.join(ROOT, 'tanplanet-sites/myfolio/logo-header.png')).href)
-  .replace('{{TEAR}}', tear())
+  .replace('{{TEAR}}', tear()).replace('{{ARTSIZE}}', spec.artSize || 'cover')
   .replace('{{TITLE}}', title).replace('{{SUB}}', esc(spec.sub || ''))
 // ขอบกระดาษฉีก: ซ้าย/ขวาหยักถี่ บน/ล่างหยักห่าง · สุ่มจาก slug ให้ปกเดิม render ซ้ำได้หน้าตาเดิม
 function tear() {
