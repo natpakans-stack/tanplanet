@@ -1,0 +1,21 @@
+name: ตรวจ index หน้าใหม่ (Search Console)
+
+# ทุกเช้า 09:00 (ไทย) ถาม URL Inspection API ว่าหน้าที่เพิ่มครบ 3/7/14 วัน index แล้วหรือยัง · ยังไม่ = แจ้ง Telegram
+# ต้องมี secret GSC_SA_KEY (key ของ gsc-reader@tanplanet-seo.iam.gserviceaccount.com · สิทธิ์ Restricted ใน Search Console)
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node tools/index-check.mjs
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
