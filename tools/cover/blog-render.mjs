@@ -31,12 +31,14 @@ if (process.argv[2] === '--next') {
 }
 
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
+const LANG = process.argv.includes('--en') ? 'en' : 'th'
+if (LANG === 'en') { spec.title = spec.title_en; spec.sub = spec.sub_en; spec.size = spec.size_en || spec.size }
 const pal = PALETTES[spec.palette] || PALETTES.mustard
-const out = process.argv[3] || path.join(ROOT, 'tanplanet-sites/myfolio/blog/covers')
+const out = (process.argv[3] && !process.argv[3].startsWith('--')) ? process.argv[3] : path.join(ROOT, 'tanplanet-sites/myfolio/blog/covers')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const title = esc(spec.title).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>')
 const html = fs.readFileSync(path.join(HERE, 'blog-template.html'), 'utf8')
-  .replaceAll('{{LANG}}', 'th').replaceAll('{{BG}}', spec.bg || pal.bg).replaceAll('{{INK}}', spec.ink || '#1d1d1f')
+  .replaceAll('{{LANG}}', LANG).replaceAll('{{BG}}', spec.bg || pal.bg).replaceAll('{{INK}}', spec.ink || '#1d1d1f')
   .replaceAll('{{ACCENT}}', spec.accent || pal.accent).replace('{{SIZE}}', spec.size || 64).replace('{{SUBSIZE}}', spec.subSize || 31)
   .replace('{{ART}}', pathToFileURL(path.resolve(path.dirname(process.argv[2]), spec.art)).href)
   .replace('{{LOGO}}', pathToFileURL(path.join(ROOT, 'tanplanet-sites/myfolio/logo-header.png')).href)
@@ -58,6 +60,6 @@ const b = await chromium.launch({ channel: 'chrome' })
 const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 })
 await p.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready)
 fs.mkdirSync(out, { recursive: true })
-const png = path.join(out, `${spec.slug}.png`); await p.screenshot({ path: png })
+const png = path.join(out, `${spec.slug}${LANG === 'en' ? '-en' : ''}.png`); await p.screenshot({ path: png })
 await b.close(); fs.unlinkSync(tmp); console.log('ok', png)
-if (spec.palette && !used.some((u) => u.slug === spec.slug)) fs.writeFileSync(LOG, JSON.stringify([...used, { slug: spec.slug, palette: spec.palette }], null, 1) + '\n')
+if (LANG === 'th' && spec.palette && !used.some((u) => u.slug === spec.slug)) fs.writeFileSync(LOG, JSON.stringify([...used, { slug: spec.slug, palette: spec.palette }], null, 1) + '\n')

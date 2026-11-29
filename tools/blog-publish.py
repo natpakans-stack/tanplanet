@@ -104,6 +104,8 @@ def main(spec_path):
         b = t.index('</div><section class="ap-author"')
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
+        if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
+            t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
         print("หน้า", f"{pre}blog/{slug}.html")
 
@@ -117,7 +119,8 @@ def main(spec_path):
                 print("ไม่มีการ์ดต้นแบบ", page); continue
             tl = re.search(r'<h3 class="title blog-post">(.*?)</h3>', card).group(1)
             ex = re.search(r'<p class="paragraph blog-post">(.*?)</p>', card).group(1)
-            new = (card.replace(f"blog/{TEMPLATE}.html", f"blog/{slug}.html").replace(f"covers/{TEMPLATE}.webp", f"covers/{slug}.webp")
+            cov = f"{slug}-en" if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists() else slug
+            new = (card.replace(f"blog/{TEMPLATE}.html", f"blog/{slug}.html").replace(f"covers/{TEMPLATE}-en.webp", f"covers/{cov}.webp").replace(f"covers/{TEMPLATE}.webp", f"covers/{cov}.webp")
                    .replace(tl, esc(L["title"])).replace(ex, esc(L["excerpt"])))
             new = re.sub(r'(class="bp-cover" src="[^"]*" alt=")[^"]*"', lambda m: m.group(1) + esc(alt_cover) + '"', new, count=1)
             new = re.sub(r'<div class="blog-post-date">[^<]*</div>', f'<div class="blog-post-date">{EN_MONTH[mo - 1] if "index" in page else EN_MON[mo - 1]} {d}, {y}</div>', new, count=1)
