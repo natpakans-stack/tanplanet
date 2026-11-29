@@ -205,6 +205,9 @@ def build(slug, cards, lang="th"):
 
     # เปลือก myfolio จากหน้าบทความ (navbar · footer · ชิ้นส่วนแชร์/ผู้เขียน/วงแหวน)
     top = shell[shell.find("<body"):shell.find('<article class="ap"')]
+    # เมนู: เปลือกมาจากหน้าบล็อก (ไฮไลต์ "บล็อก") → หน้าผลงานต้องไฮไลต์ "ผลงาน/Portfolio" แทน
+    top = top.replace(' aria-current="true"', "")
+    top = re.sub(r'(<a href="https://projects\.tanplanet\.work/(?:en/)?" class="nav-link)"', r'\1" aria-current="true"', top)
     foot = shell[shell.find("<footer"):]
     share = re.search(r'<aside class="ap-share".*?</aside>', shell, re.S).group(0)
     author = re.search(r'<section class="ap-author".*?</section>', shell, re.S).group(0)
