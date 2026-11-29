@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
       # รอเว็บขึ้นเวอร์ชันใหม่ก่อน (projects deploy ~1 นาที) — แจ้งก่อนขึ้น = บอทมาเก็บหน้าเก่า
-      # ponytail: myfolio ยังไม่ผูก git → ต้อง vercel deploy เอง · หน้าใหม่ของ myfolio อาจถูกแจ้งก่อนขึ้นจริงถ้า deploy ช้ากว่า 3 นาที
+      # myfolio ผูก git กับ Vercel แล้ว (Root Directory tanplanet-sites/myfolio · 30 พ.ย. 2026) → push = deploy ทั้งสองเว็บ
       - run: sleep 180
       - run: node tools/index-notify.mjs ${{ github.event.before }} ${{ github.sha }}
         env:
