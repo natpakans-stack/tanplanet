@@ -31,7 +31,8 @@ for (const line of log.split('\n')) {
   const url = line && toUrl(line.trim())
   if (url) seen.set(url, at) // log เรียงใหม่→เก่า · ทับด้วยอันเก่ากว่า = เวลาที่เพิ่มครั้งแรก
 }
-const todo = due([...seen].map(([url, at]) => ({ url, at })))
+// PROBE=<url> = ตรวจ URL นี้ทันที (ทดสอบการต่อ Google · ไม่ส่ง Telegram)
+const todo = process.env.PROBE ? [{ url: process.env.PROBE, days: 0 }] : due([...seen].map(([url, at]) => ({ url, at })))
 console.log(`หน้าใหม่ 15 วัน: ${seen.size} · ถึงวันตรวจ: ${todo.length}`)
 if (!todo.length) process.exit(0)
 
@@ -61,7 +62,7 @@ for (const { url, days } of todo) {
 }
 
 const { TELEGRAM_BOT_TOKEN: tk, TELEGRAM_CHAT_ID: chat } = process.env
-if (missing.length && tk && chat && !process.env.DRY) {
+if (missing.length && tk && chat && !process.env.DRY && !process.env.PROBE) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   const text = [`🔎 <b>Google ยังไม่ index ${missing.length} หน้า</b> — กด Request indexing อีกรอบ`,
     ...missing.map((m) => `• ${esc(m.url)}\n  ${m.days} วันแล้ว · ${esc(m.why)}`),

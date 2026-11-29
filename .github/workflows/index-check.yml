@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
+    inputs:
+      probe:
+        description: 'URL ที่จะตรวจทันที (ทดสอบ · ไม่ส่ง Telegram)'
+        required: false
 
 jobs:
   check:
@@ -17,5 +21,6 @@ jobs:
       - run: node tools/index-check.mjs
         env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          PROBE: ${{ inputs.probe }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
