@@ -1,7 +1,14 @@
 // /api/coach — โค้ชพอร์ตกลาง: เห็นพอร์ตทั้งหมด (สกรีน + North Star) + รู้ strategy
 // อ่านข้อมูลพอร์ตเองจาก static JSON (same-origin) — frontend แค่ส่งคำถาม
 import { guard } from "./_auth.js";
-import { decrypt } from "../coach-data-crypt.mjs";
+import { createDecipheriv } from "node:crypto";
+// ถอด coach-data.enc.json (AES-256-GCM · ct = ciphertext+tag 16 ไบต์ท้าย) — เขียนเองตรงนี้ ไม่ import coach-data-crypt.mjs
+// (ไฟล์นั้นมี top-level await สำหรับ CLI → function บน Vercel โหลดไม่ขึ้น)
+const decrypt = (b, hex = process.env.COACH_DATA_KEY) => {
+  const ct = Buffer.from(b.ct, "base64"), d = createDecipheriv("aes-256-gcm", Buffer.from(hex, "hex"), Buffer.from(b.iv, "base64"));
+  d.setAuthTag(ct.subarray(-16));
+  return JSON.parse(Buffer.concat([d.update(ct.subarray(0, -16)), d.final()]).toString("utf8"));
+};
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASK_MODEL || "gpt-4o";
 
