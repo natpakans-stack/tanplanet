@@ -33,3 +33,12 @@ document.querySelectorAll(".ap-content figure img").forEach(function (img) {
 document.querySelectorAll(".ap-cover > img").forEach(function (img) {
   img.parentElement.style.setProperty("--ap-bg", 'url("' + img.getAttribute("src") + '")');
 });
+
+// ทางลัด (↳ 1. …) → เลื่อนเองแบบเคารพ scroll-margin-top (Webflow เลื่อนชิดขอบ หัวข้อโดนตัด)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.ap-content a[href^="#"]'); if (!a) return
+  const el = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (!el) return
+  e.preventDefault(); e.stopImmediatePropagation()
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+  history.replaceState(null, '', a.hash)
+}, true)
