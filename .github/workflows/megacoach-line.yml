@@ -48,6 +48,12 @@ jobs:
       - name: Attach คัดหุ้นวันนี้ card
         run: node megacoach/liff-app/screen-card.mjs || echo "⚠️ ต่อการ์ดคัดหุ้นไม่ได้ ส่งเท่าเดิม"
 
+      # coach-data.json อยู่ใน repo แบบเข้ารหัสเท่านั้น (repo public) → ถอดในเครื่อง runner ก่อนใช้ · ไม่ commit กลับ
+      - name: Decrypt coach-data
+        env:
+          COACH_DATA_KEY: ${{ secrets.COACH_DATA_KEY }}
+        run: node megacoach/liff-app/coach-data-crypt.mjs decrypt || echo "⚠️ ถอด coach-data ไม่ได้ ข้ามการรวมคุ้มทุน"
+
       # รวม "คุ้มทุน" เข้าแถวหุ้นที่ถือ (1 หุ้น = 1 บรรทัด) · พังก็ไม่ขวางการส่ง
       - name: Fold breakeven into holdings rows
         run: node megacoach/liff-app/brief-be.mjs || echo "⚠️ รวมคุ้มทุนไม่ได้ ส่งเท่าเดิม"

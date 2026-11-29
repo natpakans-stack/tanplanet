@@ -1,6 +1,7 @@
 // /api/coach — โค้ชพอร์ตกลาง: เห็นพอร์ตทั้งหมด (สกรีน + North Star) + รู้ strategy
 // อ่านข้อมูลพอร์ตเองจาก static JSON (same-origin) — frontend แค่ส่งคำถาม
 import { guard } from "./_auth.js";
+import { decrypt } from "../coach-data-crypt.mjs";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASK_MODEL || "gpt-4o";
 
@@ -104,7 +105,8 @@ export default async function handler(req, res) {
   const get = p => fetch(`${base}/${p}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const [esd, ns, cd, radar] = await Promise.all([
     get("entry-signal-data.json"), get("northstar.json"),
-    get("coach-data.json"), get("idea-radar.json"),
+    // โซนแผนจริงอยู่ในไฟล์เข้ารหัส (repo public) → ถอดด้วย env COACH_DATA_KEY · ถอดไม่ได้ = ตอบโดยไม่มีโซน
+    get("coach-data.enc.json").then(b => b && decrypt(b)).catch(() => null), get("idea-radar.json"),
   ]);
 
   const ctx = [buildPortfolioContext(esd, ns), zonesContext(cd), radarContext(radar), northStarContext(ns)]
