@@ -36,9 +36,9 @@ const CSS = `@font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-Bold.tt
 .ph{background:#fff;border:3px solid #1d1d1f;border-radius:18px;padding:22px;box-shadow:5px 5px 0 #1d1d1f;display:flex;flex-direction:column}
 .ph .m{font-weight:700;font-size:18px;color:#2F5BD3}.ph b{font-size:28px;line-height:1.25;margin:4px 0 10px}.ph p{font-weight:600;font-size:19px;line-height:1.5;color:#4a4a4a;flex:1}
 .ph .sk{margin-top:16px;font-weight:700;font-size:17px;line-height:1.4;background:#FFE58A;border-radius:12px;padding:10px 12px}.ph .sk i{font-style:normal;display:block;font-size:14px;color:#7a5b00}
-.ics{position:absolute;right:14px;top:14px;display:flex;gap:6px}.ic{width:38px;height:38px;border-radius:10px;background:#fff;border:2px solid #1d1d1f;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
+.ics{position:absolute;right:16px;top:21px;display:flex;gap:6px}.card .ic,.ic{width:38px;height:38px;border-radius:10px;background:#fff;border:2px solid #1d1d1f;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
 .ic.x::after{content:'';position:absolute;left:4px;right:4px;top:calc(50% - 2px);height:4px;background:#E2572B;transform:rotate(-40deg);border-radius:2px}
-.note .ic{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:6px}.note .ic svg{width:18px;height:18px}
+.ic svg{display:block;width:22px;height:22px}.note .ic{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:6px}.note .ic svg{width:18px;height:18px}
 .card b,.card span{padding-right:var(--icpad,0)}
 .dn{display:flex;justify-content:center;font-size:30px;font-weight:700;line-height:1;margin:8px 0}`
 
