@@ -5,16 +5,34 @@
 @font-face{font-family:Plex;src:url(fonts/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden;background:{{BG}}}
-.art{position:absolute;inset:0;background:url("{{ART}}") right center/{{ARTSIZE}} no-repeat}
-/* ซ้าย ~45%: ป้ายแบรนด์ → หัวข้อ (คำเน้นเปลี่ยนสี) → บรรทัดรองในกล่องทึบ — แบบปกบล็อก tanplanet (docs/voice-tan.md) */
-.txt{position:absolute;left:0;top:0;bottom:0;width:560px;padding:0 0 0 64px;display:flex;flex-direction:column;justify-content:center;font-family:Plex,sans-serif;color:{{INK}}}
-.pill{position:absolute;top:44px;left:0;display:flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 64px;border-radius:0 28px 28px 0;background:{{INK}};color:#fff;font:600 22px Plex,sans-serif}
+/* ภาพวาดใหญ่ ล้นเข้าฝั่งหัวข้อได้ (ไม่ play safe — ผู้ใช้ 30 พ.ย. 2026) */
+.art{position:absolute;inset:0;background:url("{{ART}}") right -40px center/{{ARTSIZE}} no-repeat}
+.txt{position:absolute;left:0;top:0;bottom:0;width:640px;padding:0 0 0 64px;display:flex;flex-direction:column;justify-content:center;font-family:Plex,sans-serif;color:{{INK}}}
+.pill{position:absolute;top:44px;left:0;display:flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 64px;border-radius:0 28px 28px 0;background:{{INK}};color:#fff;font:600 22px Plex,sans-serif;z-index:2}
 .pill img{height:26px;filter:invert(1)}
-h1{font-weight:700;font-size:{{SIZE}}px;line-height:1.18;letter-spacing:-.5px}
-h1 em{font-style:normal;color:{{ACCENT}}}
-.sub{margin-top:26px;align-self:flex-start;position:relative;color:{{INK}};font:600 {{SUBSIZE}}px/1.3 Plex,sans-serif;white-space:nowrap;padding:.5em 1.1em .55em;transform:rotate(-1.6deg);filter:drop-shadow(0 2px 1.5px rgba(80,55,20,.18)) drop-shadow(0 6px 10px rgba(80,55,20,.12))}.sub::before{content:'';position:absolute;inset:0;z-index:-1;background:#FFFCF4 repeating-radial-gradient(circle at 30% 40%,rgba(120,90,40,.035) 0 1px,transparent 1px 3px);clip-path:{{TEAR}}}
+h1{position:relative;font-weight:700;font-size:{{SIZE}}px;line-height:1.14;letter-spacing:-.8px;text-shadow:0 0 18px {{BG}},0 0 6px {{BG}}}
+/* คำเน้น: สี + เส้นใต้ลากมือ (mask SVG ระบายด้วยสีเน้น) */
+h1 em{font-style:normal;color:{{ACCENT}};position:relative;white-space:nowrap}
+h1 em::after{content:'';position:absolute;left:-2%;right:-3%;bottom:-.16em;height:.26em;background:{{ACCENT}};
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 16 C 70 6, 150 4, 296 10 C 210 12, 120 14, 30 21' fill='none' stroke='black' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* ของจุกจิก: ประกาย ✦ ข้างหัวข้อ · ขีดเคลื่อนไหว · จุด */
+.spark{position:absolute;width:46px;height:46px;color:{{ACCENT}}}.spark.s2{width:26px;height:26px;color:{{INK}}}
+.dash{position:absolute;width:44px;height:44px;color:{{INK}}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:{{ACCENT}};opacity:.55}
+/* แถบกระดาษ: ใหญ่ขึ้น เอียงขึ้น แปะทับภาพได้ + เทปกาว */
+.sub{margin-top:30px;align-self:flex-start;position:relative;color:{{INK}};font:700 {{SUBSIZE}}px/1.3 Plex,sans-serif;white-space:nowrap;padding:.55em 1.2em .6em;transform:rotate(-2.6deg);z-index:3;filter:drop-shadow(0 2px 1.5px rgba(80,55,20,.2)) drop-shadow(0 8px 14px rgba(80,55,20,.16))}
+.sub::before{content:'';position:absolute;inset:0;z-index:-1;background:#FFFCF4 repeating-radial-gradient(circle at 30% 40%,rgba(120,90,40,.035) 0 1px,transparent 1px 3px);clip-path:{{TEAR}}}
+.sub::after{content:'';position:absolute;left:-18px;top:-14px;width:78px;height:28px;background:rgba(255,229,138,.78);transform:rotate(-24deg);clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%);mix-blend-mode:multiply}
 </style></head><body>
 <div class="art"></div>
 <div class="pill"><img src="{{LOGO}}" alt="">tanplanet</div>
-<div class="txt"><h1>{{TITLE}}</h1><p class="sub">{{SUB}}</p></div>
+<div class="txt"><div style="position:relative;align-self:flex-start">
+<h1>{{TITLE}}</h1>
+<svg class="spark" style="right:-58px;top:-30px" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.6 5.2 2.8 8.4 11 11-8.2 2.6-10.4 5.8-11 11-.6-5.2-2.8-8.4-11-11 8.2-2.6 10.4-5.8 11-11z"/></svg>
+<svg class="spark s2" style="right:-82px;top:26px" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.6 5.2 2.8 8.4 11 11-8.2 2.6-10.4 5.8-11 11-.6-5.2-2.8-8.4-11-11 8.2-2.6 10.4-5.8 11-11z"/></svg>
+<svg class="dash" style="left:-48px;bottom:-40px" viewBox="0 0 44 44"><path d="M30 8c-10 6-16 14-20 26M38 18c-6 4-10 9-13 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<p class="sub">{{SUB}}</p>
+<span class="dot" style="left:84px;bottom:70px"></span><span class="dot" style="left:112px;bottom:52px;width:8px;height:8px"></span>
+</div>
 </body></html>
