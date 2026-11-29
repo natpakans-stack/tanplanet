@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""เผยแพร่บทความบล็อกใหม่บน myfolio (ไทย + อังกฤษ) จาก markdown — ใช้ซ้ำทุกบทความ
+ใช้: python3 tools/blog-publish.py tools/blog-posts/<slug>.json
+spec: { slug, date "YYYY-MM-DD", category "notion", minutes_th, minutes_en,
+        th: { md, title, seo_title, desc, excerpt }, en: { ... },
+        illus: [ "path/ภาพหัวข้อ1", ... ]   # วางใต้ ## ที่ 1..n ตามลำดับ (ไม่มี = ไม่วาง) }
+ทำ: หน้า blog/<slug>.html + en/blog/<slug>.html (โคลนหน้าบทความต้นแบบ) · การ์ดในหน้ารวม/หน้าแรก/หมวด ·
+    แถบ "บทความล่าสุด" + ปุ่มก่อนหน้า/ถัดไปของทุกบทความในเครื่อง · sitemap · llms.txt · รูปประกอบ → blog/img/<slug>/
+ปกต้องทำก่อนด้วย tools/cover/blog-render.mjs → blog/covers/<slug>.webp + -og.jpg
+ponytail: markdown ที่รองรับ = ## · ย่อหน้า · **หนา** · *เอียง* · - รายการ · > อ้างอิง · --- · บรรทัดลงท้าย 2 ช่องว่าง (พอสำหรับบทความแบบนี้)
+"""
+import html, json, re, shutil, sys
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+MF = ROOT / "tanplanet-sites/myfolio"
+SITE = "https://myfolio.tanplanet.work"
+TEMPLATE = "dream-faculty"  # หน้าบทความต้นแบบที่โคลนโครง
+TH_MONTH = "มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม".split()
+EN_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+EN_MONTH = "January February March April May June July August September October November December".split()
+CAT = {"notion": ("ความคิด", "Thoughts"), "review": ("รีวิว", "Review"), "travel": ("ท่องเที่ยว", "Travel"), "interest": ("เรื่องที่สนใจ", "Interests")}
+esc = lambda s: html.escape(s, quote=True)
+
+
+def md_to_html(md: str, figs: list[str]) -> str:
+    md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
+    md = re.sub(r"^# .*\n", "", md, count=1, flags=re.M)
+    inline = lambda s: re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(s).replace("&quot;", '"').replace("&#x27;", "'")))
+    out, h2 = [], 0
+    for block in re.split(r"\n\s*\n", md.strip()):
+        lines = block.split("\n")
+        if block.strip() == "---":
+            out.append("<hr/>")
+        elif block.startswith("## "):
+            out.append(f'<h2 id="s{h2 + 1}">{inline(block[3:].strip())}</h2>')
+            if h2 < len(figs) and figs[h2]:
+                out.append(figs[h2])
+            h2 += 1
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif block.startswith("> "):
+            out.append("<blockquote>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
+        else:
+            out.append("<p>" + "".join(inline(l.rstrip()) + ("<br/>" if l.endswith("  ") and i < len(lines) - 1 else (" " if i < len(lines) - 1 else "")) for i, l in enumerate(lines)) + "</p>")
+    return "".join(out)
+
+
+def card_values(t: str, slug: str):
+    """ค่าของการ์ดบทความ slug ในหน้ารวม (ไว้แทนที่เป็นบทความใหม่)"""
+    m = re.search(r'<div role="listitem" class="w-dyn-item"><div class="blog-post-wrapper"><a href="[^"]*' + slug + r'[^"]*".*?</div></div></div></div></div>', t, re.S)
+    return m.group(0) if m else None
+
+
+def main(spec_path):
+    sp = json.loads(Path(spec_path).read_text())
+    slug, date = sp["slug"], sp["date"]
+    y, mo, d = map(int, date.split("-"))
+    cat_th, cat_en = CAT[sp["category"]]
+    # รูปประกอบ → blog/img/<slug>/ · illus[i] = ภาพใต้ ## ที่ i+1 : "path" | {"th": path, "en": path} | [หลายภาพ] · "" = ไม่มี
+    figs = {"th": [], "en": []}
+    (MF / f"blog/img/{slug}").mkdir(parents=True, exist_ok=True)
+    for i, sec in enumerate(sp.get("illus", []), 1):
+        sec = sec if isinstance(sec, list) else ([sec] if sec else [])
+        html_sec = {"th": "", "en": ""}
+        for k, item in enumerate(sec, 1):
+            for lang in ("th", "en"):
+                src = item[lang] if isinstance(item, dict) else item
+                name = f"s{i}-{k}" + (f"-{lang}" if isinstance(item, dict) else "")
+                im = Image.open(ROOT / src).convert("RGB"); im.thumbnail((1400, 1400))
+                im.save(MF / f"blog/img/{slug}/{name}.webp", "WEBP", quality=82, method=6)
+                w, h = im.size
+                alt = (sp[lang].get("illus_alt") or {}).get(f"{i}-{k}", "")
+                html_sec[lang] += f'<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/{slug}/{name}.webp" alt="{esc(alt)}" loading="lazy" width="{w}" height="{h}" /></div></figure>'
+        for lang in ("th", "en"):
+            figs[lang].append(html_sec[lang])
+
+    for lang in ("th", "en"):
+        L = sp[lang]; pre = "" if lang == "th" else "en/"
+        tpl = (MF / f"{pre}blog/{TEMPLATE}.html").read_text()
+        url = f"{SITE}/{pre}blog/{slug}"
+        t = tpl
+        # head
+        old_desc = re.search(r'<meta content="([^"]*)" name="description"/>', t).group(1)
+        old_seo = re.search(r'<meta content="([^"]*)" property="og:title"/>', t).group(1)
+        t = t.replace(old_desc, esc(L["desc"])).replace(old_seo, esc(L["seo_title"]))
+        t = re.sub(r"<title>[^<]*</title>", f"<title>{esc(L['seo_title'])}</title>", t, count=1)
+        t = t.replace(f"/blog/{TEMPLATE}", f"/blog/{slug}").replace(f"covers/{TEMPLATE}-og.jpg", f"covers/{slug}-og.jpg")
+        ld = re.search(r'(<script type="application/ld\+json" id="tp-page-ld">)(.*?)(</script>)', t, re.S)
+        j = json.loads(ld.group(2)); j.update(headline=L["title"], description=L["desc"], datePublished=date)
+        t = t.replace(ld.group(0), ld.group(1) + json.dumps(j, ensure_ascii=False) + ld.group(3))
+        # หัวบทความ
+        t = re.sub(r'<h1 class="ap-title">.*?</h1>', f'<h1 class="ap-title">{esc(L["title"])}</h1>', t, count=1, flags=re.S)
+        t = re.sub(r'(<div class="ap-tags"><a href="\.\./blog-category/)[^"]*(\.html" class="ap-tag">)[^<]*', rf'\g<1>{sp["category"]}\g<2>{cat_th if lang == "th" else cat_en}', t, count=1)
+        shown = f"{d} {TH_MONTH[mo - 1]} {y}" if lang == "th" else f"{EN_MON[mo - 1]} {d}, {y}"
+        t = re.sub(r'<time datetime="[^"]*">[^<]*</time>', f'<time datetime="{date}">{shown}</time>', t, count=1)
+        mins = sp[f"minutes_{lang}"]
+        t = re.sub(r"อ่าน \d+ นาที" if lang == "th" else r"\d+ min read", f"อ่าน {mins} นาที" if lang == "th" else f"{mins} min read", t, count=1)
+        alt_cover = ("ปกบทความ: " if lang == "th" else "Cover: ") + L["title"]
+        t = re.sub(r'<figure class="ap-cover"><img src="[^"]*" alt="[^"]*" width="\d+" height="\d+"', f'<figure class="ap-cover"><img src="/blog/covers/{slug}.webp" alt="{esc(alt_cover)}" width="1280" height="672"', t, count=1)
+        # เนื้อหา: แทนทั้งกล่อง ap-content
+        a = t.index('<div class="rich-text w-richtext ap-content">') + len('<div class="rich-text w-richtext ap-content">')
+        b = t.index('</div><section class="ap-author"')
+        body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
+        t = t[:a] + body + t[b:]
+        (MF / f"{pre}blog/{slug}.html").write_text(t)
+        print("หน้า", f"{pre}blog/{slug}.html")
+
+        # การ์ด: โคลนการ์ดต้นแบบในแต่ละหน้ารวม แทรกเป็นใบแรก
+        for page, keep in ((f"{pre}blog.html", None), (f"{pre}index.html", 3), (f"{pre}blog-category/{sp['category']}.html", None)):
+            p = MF / page; s = p.read_text()
+            if f"blog/{slug}.html" in s:
+                continue
+            card = card_values(s, TEMPLATE)
+            if not card:
+                print("ไม่มีการ์ดต้นแบบ", page); continue
+            tl = re.search(r'<h3 class="title blog-post">(.*?)</h3>', card).group(1)
+            ex = re.search(r'<p class="paragraph blog-post">(.*?)</p>', card).group(1)
+            new = (card.replace(f"blog/{TEMPLATE}.html", f"blog/{slug}.html").replace(f"covers/{TEMPLATE}.webp", f"covers/{slug}.webp")
+                   .replace(tl, esc(L["title"])).replace(ex, esc(L["excerpt"])))
+            new = re.sub(r'(class="bp-cover" src="[^"]*" alt=")[^"]*"', lambda m: m.group(1) + esc(alt_cover) + '"', new, count=1)
+            new = re.sub(r'<div class="blog-post-date">[^<]*</div>', f'<div class="blog-post-date">{EN_MONTH[mo - 1] if "index" in page else EN_MON[mo - 1]} {d}, {y}</div>', new, count=1)
+            new = re.sub(r"<div>\d+</div><div>([\s\xa0])(นาที|min read)</div>", lambda m: f"<div>{mins}</div><div>{m.group(1)}{m.group(2)}</div>", new, count=1)  # ช่องว่างหน้า "นาที" เป็น NBSP
+            first = s.index('<div role="listitem" class="w-dyn-item">', s.index(card) - 20000 if False else 0)
+            # แทรกก่อนการ์ดใบแรกของลิสต์เดียวกับการ์ดต้นแบบ
+            lst = s.rfind('<div role="list"', 0, s.index(card)); first = s.index('<div role="listitem"', lst)
+            s = s[:first] + new + s[first:]
+            if keep:  # หน้าแรกโชว์จำนวนเท่าเดิม → ตัดใบท้ายของลิสต์นั้น
+                items = list(re.finditer(r'<div role="listitem" class="w-dyn-item"><div class="blog-post-wrapper">.*?</div></div></div></div></div>', s[lst:], re.S))
+                if len(items) > keep:
+                    last = items[keep]; s = s[:lst + last.start()] + s[lst + last.end():]
+            p.write_text(s); print("การ์ด", page)
+
+    # sitemap + llms.txt
+    sm = MF / "sitemap.xml"; x = sm.read_text()
+    if f"/blog/{slug}<" not in x:
+        alt = lambda: "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}/{p}blog/{slug}"/>' for h, p in (("th", ""), ("en", "en/"), ("x-default", "")))
+        rows = "".join(f"  <url><loc>{SITE}/{p}blog/{slug}</loc><lastmod>{date}</lastmod>{alt()}</url>\n" for p in ("", "en/"))
+        x = x.replace(f"  <url><loc>{SITE}/blog/{TEMPLATE}</loc>", rows + f"  <url><loc>{SITE}/blog/{TEMPLATE}</loc>", 1); sm.write_text(x); print("sitemap")
+    ll = MF / "llms.txt"; tx = ll.read_text()
+    if f"/blog/{slug})" not in tx:
+        line = f"- [{sp['th']['title']}]({SITE}/blog/{slug}): {sp['th']['excerpt']}\n"
+        i = tx.index(f"- [", tx.index(f"{SITE}/blog/") - 200); tx = tx[:i] + line + tx[i:]; ll.write_text(tx); print("llms.txt")
+
+    relink()
+
+
+def relink():
+    """แถบ "บทความล่าสุด" + ปุ่มก่อนหน้า/ถัดไป ของทุกบทความในเครื่อง ตามลำดับการ์ดในหน้ารวม (ใหม่→เก่า · วนรอบ)"""
+    for lang, pre in (("th", ""), ("en", "en/")):
+        s = (MF / f"{pre}blog.html").read_text()
+        posts = []
+        for c in re.finditer(r'<a href="([^"]+)"[^>]*class="blog-post-link[^"]*"><img class="bp-cover" src="([^"]+)" alt="([^"]*)"[^>]*><h3 class="title blog-post">(.*?)</h3>', s):
+            href, cover, alt, title = c.groups()
+            local = href.startswith("./blog/")
+            posts.append(dict(slug=href.split("/")[-1].removesuffix(".html") if local else None, href=href[len("./blog/"):].removesuffix(".html") if local else href, cover=cover, alt=alt, title=title, local=local))
+        local = [p for p in posts if p["local"]]
+        for me in local:
+            f = MF / f"{pre}blog/{me['slug']}.html"; t = f.read_text()
+            rank = '<ol class="ap-rank">' + "".join(
+                (f'<li><div class="ap-rank-item is-current" aria-current="page"><span class="ap-rank-thumb"><img src="{p["cover"]}" alt="" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span><span class="ap-rank-title"><span class="ap-rank-t">{p["title"]}</span><span class="ap-rank-now">{"กำลังอ่านเรื่องนี้" if lang == "th" else "Reading now"}</span></span></div></li>'
+                 if p is me else
+                 f'<li><a href="./{p["href"]}" class="ap-rank-item"><span class="ap-rank-thumb"><img src="{p["cover"]}" alt="{p["alt"]}" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span><span class="ap-rank-title"><span class="ap-rank-t">{p["title"]}</span></span></a></li>')
+                for n, p in enumerate(local, 1)) + "</ol>"
+            t = re.sub(r'<ol class="ap-rank">.*?</ol>', lambda m: rank, t, count=1, flags=re.S)
+            i = posts.index(me); nxt, prv = posts[i - 1], posts[(i + 1) % len(posts)]  # ถัดไป = ใหม่กว่า · ก่อนหน้า = เก่ากว่า (วนรอบ)
+            lab = ("← บทความก่อนหน้า", "บทความถัดไป →") if lang == "th" else ("← Previous article", "Next article →")
+            a = lambda p, k, l: (f'<a href="{"./" + p["href"] if p["local"] else p["href"]}"{"" if p["local"] else " target=\"_blank\" rel=\"noopener\""} class="ap-pn-item ap-pn-{k}"><span class="ap-pn-label">{l}</span><span class="ap-pn-title">{p["title"]}</span></a>')
+            t = re.sub(r'(<nav class="ap-pn"[^>]*>).*?</nav>', lambda m: m.group(1) + a(prv, "prev", lab[0]) + a(nxt, "next", lab[1]) + "</nav>", t, count=1, flags=re.S)
+            f.write_text(t)
+        print("relink", lang, [p["slug"] for p in local])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1]) if sys.argv[1:] != ["--relink"] else relink()
