@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{LANG}}"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansThai-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden;background:{{BG}}}
+.art{position:absolute;inset:0;background:url("{{ART}}") right center/cover no-repeat}
+/* ซ้าย ~45%: ป้ายแบรนด์ → หัวข้อ (คำเน้นเปลี่ยนสี) → บรรทัดรองในกล่องทึบ — แบบปกบล็อก tanplanet (docs/voice-tan.md) */
+.txt{position:absolute;left:0;top:0;bottom:0;width:560px;padding:0 0 0 64px;display:flex;flex-direction:column;justify-content:center;font-family:Plex,sans-serif;color:{{INK}}}
+.pill{position:absolute;top:44px;left:0;display:flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 64px;border-radius:0 28px 28px 0;background:{{INK}};color:#fff;font:600 22px Plex,sans-serif}
+.pill img{height:26px;filter:invert(1)}
+h1{font-weight:700;font-size:{{SIZE}}px;line-height:1.18;letter-spacing:-.5px}
+h1 em{font-style:normal;color:{{ACCENT}}}
+.sub{margin-top:26px;align-self:flex-start;position:relative;color:{{INK}};font:600 {{SUBSIZE}}px/1.3 Plex,sans-serif;white-space:nowrap;padding:.5em 1.1em .55em;transform:rotate(-1.6deg);filter:drop-shadow(0 2px 1.5px rgba(80,55,20,.18)) drop-shadow(0 6px 10px rgba(80,55,20,.12))}.sub::before{content:'';position:absolute;inset:0;z-index:-1;background:#FFFCF4 repeating-radial-gradient(circle at 30% 40%,rgba(120,90,40,.035) 0 1px,transparent 1px 3px);clip-path:{{TEAR}}}
+</style></head><body>
+<div class="art"></div>
+<div class="pill"><img src="{{LOGO}}" alt="">tanplanet</div>
+<div class="txt"><h1>{{TITLE}}</h1><p class="sub">{{SUB}}</p></div>
+</body></html>

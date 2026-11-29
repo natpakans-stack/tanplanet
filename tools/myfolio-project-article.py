@@ -16,9 +16,9 @@ PROJ = "http://localhost:3003" if "--local" in sys.argv else "https://projects.t
 SITE = "https://myfolio.tanplanet.work"
 SLUGS = ["nocnoc-quiz-pesonlity-test", "kollab-webapp-uxui", "ncds-app-ux-ui-design",
          "pukao-budget-spending", "jump-ui-travel-app-v2", "line-man-mart-feature-ux-research"]
-T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev="ก่อนหน้า", next="ถัดไป", pn="ผลงานก่อนหน้าและถัดไป",
+T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev="← ผลงานก่อนหน้า", next="ผลงานถัดไป →", pn="ผลงานก่อนหน้าและถัดไป",
                 read="อ่าน {} นาที", view="ดูงานจริง", facts="ข้อมูลโปรเจกต์"),
-     "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev="Previous", next="Next", pn="Previous and next project",
+     "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev="← Previous project", next="Next project →", pn="Previous and next project",
                 read="{} min read", view="See the work", facts="Project facts")}
 
 
@@ -125,8 +125,8 @@ def build(slug, lang, info):
     i = SLUGS.index(slug)
     arrow = re.search(r'<span class="ap-pn-label">(<svg.*?</svg>)', art, re.S)
     arrow = arrow.group(1) if arrow else ""
-    pn = "".join(f'<a href="./{s}" class="ap-pn-item ap-pn-{k}"><span class="ap-pn-label">{arrow if k == "prev" else ""} {lab}</span><span class="ap-pn-title">{html.escape(info[lang][s][0])}</span></a>'
-                 for s, k, lab in ((SLUGS[i - 1] if i else None, "prev", t["prev"]), (SLUGS[i + 1] if i + 1 < len(SLUGS) else None, "next", t["next"])) if s)
+    pn = "".join(f'<a href="./{s}" class="ap-pn-item ap-pn-{k}"><span class="ap-pn-label">{lab}</span><span class="ap-pn-title">{html.escape(info[lang][s][0])}</span></a>'
+                 for s, k, lab in ((SLUGS[i - 1] if len(SLUGS) > 1 else None, "prev", t["prev"]), (SLUGS[(i + 1) % len(SLUGS)] if len(SLUGS) > 1 else None, "next", t["next"])) if s)
     art = re.sub(r'<nav class="ap-pn".*?</nav>', lambda m: f'<nav class="ap-pn" aria-label="{t["pn"]}">{pn}</nav>', art, count=1, flags=re.S)
     art = re.sub(r'<section class="ap-more".*?</section>', "", art, count=1, flags=re.S)  # "อ่านเพิ่มเติม: บล็อก" ไม่เกี่ยวกับหน้าผลงาน
 

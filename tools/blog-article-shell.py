@@ -66,7 +66,7 @@ def convert(p, posts):
     if fig:
         content = content.replace(fig.group(0), "", 1)
         img = re.search(r"<img[^>]*src=\"([^\"]+)\"[^>]*>", fig.group(0))
-        cover = f'<figure class="ap-cover"><img src="{img.group(1)}" alt="" width="1200" height="675" fetchpriority="high" decoding="async"></figure>'
+        cover = f'<figure class="ap-cover"><img src="{img.group(1)}" alt="ปกบทความ: {esc(me["title"])}" width="1200" height="675" fetchpriority="high" decoding="async"></figure>'
     content = content.replace('<blockquote class="ap-lead">', '<blockquote class="ap-lead"><span class="ap-quote" aria-hidden="true">&ldquo;</span>', 1)
     content = content.replace('class="rich-text w-richtext"', 'class="rich-text w-richtext ap-content"', 1)
 
@@ -85,12 +85,13 @@ def convert(p, posts):
               "</ul></div></section>")
 
     i = [o["slug"] for o in posts].index(me["slug"])
-    nxt, prv = (posts[i - 1] if i > 0 else None), (posts[i + 1] if i + 1 < len(posts) else None)
+    nxt, prv = (posts[i - 1], posts[(i + 1) % len(posts)]) if len(posts) > 1 else (None, None)  # วนรอบ — มีก่อน/ถัดไปครบ 2 อันเสมอ
     pn = ('<nav class="ap-pn" aria-label="บทความก่อนหน้าและถัดไป">' +
-          (f'<a href="./{prv["slug"]}" class="ap-pn-item ap-pn-prev"><span class="ap-pn-label">{svg("left")} ก่อนหน้า</span><span class="ap-pn-title">{esc(prv["title"])}</span></a>' if prv else '<span class="ap-pn-item" aria-hidden="true"></span>') +
-          (f'<a href="./{nxt["slug"]}" class="ap-pn-item ap-pn-next"><span class="ap-pn-label">ถัดไป {svg("right")}</span><span class="ap-pn-title">{esc(nxt["title"])}</span></a>' if nxt else "") +
+          (f'<a href="./{prv["slug"]}" class="ap-pn-item ap-pn-prev"><span class="ap-pn-label">← บทความก่อนหน้า</span><span class="ap-pn-title">{esc(prv["title"])}</span></a>' if prv else '<span class="ap-pn-item" aria-hidden="true"></span>') +
+          (f'<a href="./{nxt["slug"]}" class="ap-pn-item ap-pn-next"><span class="ap-pn-label">บทความถัดไป →</span><span class="ap-pn-title">{esc(nxt["title"])}</span></a>' if nxt else "") +
           "</nav>") if (prv or nxt) else ""
 
+    # ยึดหน้าผลงาน: ท้ายบทความมีแค่ผู้เขียน + ก่อนหน้า/ถัดไป · ไม่มีส่วน "อ่านเพิ่มเติม" (ผู้ใช้ 29 พ.ย. 2026)
     others = [o for o in posts if o["slug"] != me["slug"]][:4]
     more = ('<section class="ap-more" aria-labelledby="ap-more-h"><h2 id="ap-more-h" class="ap-more-title">อ่านเพิ่มเติม: <span class="hl-word">บล็อก</span></h2><div class="ap-more-grid">' +
             "".join(f'<a href="./{o["slug"]}" class="ap-more-item"><span class="ap-more-text"><span class="ap-more-name">{esc(o["title"])}</span>'
@@ -110,7 +111,7 @@ def convert(p, posts):
             f'<h1 class="ap-title">{esc(me["title"])}</h1><p class="ap-meta"><span>{svg("clock")}<time datetime="{me["iso"]}">{me["date"]}</time></span>'
             f'<span>{svg("doc")}อ่าน {me["mins"]} นาที</span></p></header></div></div>')
     grid = (f'<div class="ap-container ap-grid"><div class="ap-main">{cover}<div class="ap-row">{share}<div class="ap-body">'
-            f'{content}{author}{pn}</div></div>{more}</div>{side}</div>')
+            f'{content}{author}{pn}</div></div></div>{side}</div>')
     ring = ('<div class="ap-progress" role="progressbar" aria-label="ความคืบหน้าการอ่าน" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">'
             '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="ap-progress-track"/>'
             '<circle cx="32" cy="32" r="28" class="ap-progress-bar" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span>0%</span></div>')

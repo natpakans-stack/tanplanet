@@ -223,7 +223,7 @@ def build(slug, cards, lang="th"):
     side = "".join(
         f'<li><a href="../{c["slug"]}/" class="ap-rank-item">{thumb_html(c, n, lang, R)}<span class="ap-rank-title"><span class="ap-rank-t">{html.escape(en_title(c["slug"], c["title"]) if en else c["title"])}</span></span></a></li>'
         for n, c in enumerate(latest, 1))
-    prev_c, next_c = (cards[i - 1] if i else None), (cards[i + 1] if i + 1 < len(cards) else None)
+    prev_c, next_c = (cards[i - 1], cards[(i + 1) % len(cards)]) if len(cards) > 1 else (None, None)  # วนรอบ — มีก่อน/ถัดไปครบ 2 อันเสมอ
     pn = "".join(
         f'<a href="../{c["slug"]}/" class="ap-pn-item ap-pn-{k}"><span class="ap-pn-label">{lab}</span><span class="ap-pn-title">{html.escape(en_title(c["slug"], c["title"]) if en else c["title"])}</span></a>'
         for c, k, lab in ((prev_c, "prev", T["prev"]), (next_c, "next", T["next"])) if c)
@@ -267,7 +267,7 @@ def build(slug, cards, lang="th"):
            + f'<link rel="stylesheet" href="{BASE}/blog/article.css"/><link rel="stylesheet" href="../common/closing.css">'
            + ''
            + f"<style>{css_urls(scope_css(page_css), slug, en, R)}</style>"
-           + '<link rel="stylesheet" href="../common/components.css?v=18"/><link rel="stylesheet" href="../pj/case.css?v=12"/></head>'  # หลัง CSS ของหน้า → ของกลางชนะเสมอ
+           + '<link rel="stylesheet" href="../common/components.css?v=20"/><link rel="stylesheet" href="../pj/case.css?v=13"/></head>'  # หลัง CSS ของหน้า → ของกลางชนะเสมอ
            + absolutize(top, "blog/") + article + absolutize(foot, "blog/").replace("</body>", f'<div class="cs cs-extras">{extras}</div>' + scripts + "</body>", 1))
     out = re.sub(r'<script src="[^"]*/blog/article\.js"', f'<script src="{BASE}/blog/article.js"', out)
     # ปุ่มสลับภาษา → หน้านี้อีกภาษา (ไม่มีฉบับอังกฤษ = หน้ารวมภาษาอังกฤษ)
