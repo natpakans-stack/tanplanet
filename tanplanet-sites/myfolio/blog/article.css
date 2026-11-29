@@ -195,3 +195,7 @@
 .ap-author-bio { font-size: 15px; line-height: 1.6; }
 .ap .ap-author-links a::after { line-height: 1.4; white-space: nowrap; z-index: 30; }  /* ลิงก์ตั้ง line-height:0 เพื่อจัดไอคอน → tooltip ต้องคืนค่า ไม่งั้นกล่องแบนทับไอคอน */
 .ap .ap-author-links a::after { left: 50%; top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 4px); }  /* specificity เท่ากฎฐาน → tooltip ขึ้นด้านบนจริง (เดิม top:50% ชนกับ bottom → กล่องแบน) */
+
+/* ทางลัด/สารบัญ → หัวข้อไม่จมใต้เมนูด้านบน */
+.ap-content .ap-toc-list a { color: inherit; text-decoration: underline; text-decoration-color: var(--tp-border, #ccc); text-underline-offset: 4px; }
+.ap-content .ap-toc-list a:hover { color: var(--accent-color, #E2572B); text-decoration-color: currentColor; }

@@ -42,6 +42,8 @@ def md_to_html(md: str, figs: list[str]) -> str:
             out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
         elif block.startswith("> "):
             out.append("<blockquote>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
+        elif all(re.match(r"↳\s*\d+\.", l) for l in lines):  # ทางลัด → ลิงก์ไปหัวข้อ ## ที่ N (id="sN")
+            out.append("<p class=\"ap-toc-list\">" + "<br/>".join(re.sub(r"↳\s*(\d+)\.\s*(.*?)\s*$", lambda m: f'↳ <a href="#s{m.group(1)}">{m.group(1)}. {inline(m.group(2))}</a>', l) for l in lines) + "</p>")
         else:
             out.append("<p>" + "".join(inline(l.rstrip()) + ("<br/>" if l.endswith("  ") and i < len(lines) - 1 else (" " if i < len(lines) - 1 else "")) for i, l in enumerate(lines)) + "</p>")
     return "".join(out)
