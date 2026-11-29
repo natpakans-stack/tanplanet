@@ -80,7 +80,7 @@ def convert(p, posts):
     author = ('<section class="ap-author" aria-label="ผู้เขียน">'
               f'<img class="ap-author-avatar" src="{AVATAR}" alt="" width="88" height="88" loading="lazy">'
               '<div class="ap-author-body"><p class="ap-author-name">แทน · Natpakan Sirirat</p>'
-              '<p class="ap-author-bio">Product Designer &amp; AI Builder — ออกแบบประสบการณ์ใช้งาน และสร้างเครื่องมือ AI ที่ใช้ได้จริง</p>'
+              '<p class="ap-author-bio">Product Designer &amp; AI Builder — ออกแบบประสบการณ์และ<span style="white-space:nowrap">สร้างเครื่องมือ AI</span> <span style="white-space:nowrap">ที่ใช้ได้จริง</span></p>'
               '<ul class="ap-author-links">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="{l}">{svg(k)}</a></li>' for k, u, l in SOCIAL) +
               "</ul></div></section>")
 
