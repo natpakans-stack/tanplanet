@@ -1,6 +1,7 @@
 // /api/news-summary — AI สรุปหัวข่าว 3 วันของหุ้นที่คัดแล้ว เป็นภาษาคน (LIFF เรียกตอนแตะเปิดดูหุ้นตัวนั้น)
 // สไตล์เดียวกับ astro-summary.js · OpenAI Responses API · env OPENAI_API_KEY
 // ไฟจราจรยังใช้ tone นับคำใน news-check.mjs (คงที่ ตรวจได้) — AI แค่ช่วยอ่าน ไม่เปลี่ยนไฟ
+import { guard } from "./_auth.js";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.NEWS_MODEL || "gpt-4o-mini";
 const cache = new Map(); // ponytail: cache ต่อ instance (หายเมื่อ cold start) · พอสำหรับคนใช้คนเดียว
@@ -15,6 +16,7 @@ const clip = (s, n) => String(s ?? "").slice(0, n);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (!guard(req, res)) return;
   if (!KEY) return res.status(503).json({ error: "no-key" });
   const d = req.body || {};
   const t = clip(d.t, 12).toUpperCase(), heads = (Array.isArray(d.heads) ? d.heads : []).slice(0, 10).map(h => clip(h, 200)).filter(Boolean);

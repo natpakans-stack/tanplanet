@@ -1,6 +1,7 @@
 // /api/ask — ถาม AI เรื่องหุ้นที่ระบบสกรีนมา + ให้ค้นข้อมูลเพิ่มสดจากเว็บ
 // ยิง OpenAI Responses API ตรงด้วย fetch (สไตล์เดียวกับ line-webhook.js — ไม่ต้องลง SDK)
 // ต้องตั้ง env OPENAI_API_KEY บน Vercel
+import { guard } from "./_auth.js";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASK_MODEL || "gpt-4o";  // อยากถูกลง → gpt-4o-mini
 
@@ -27,6 +28,7 @@ function stripCitations(s) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (!guard(req, res)) return;
   if (!KEY) return res.status(500).json({ error: "ยังไม่ได้ตั้ง OPENAI_API_KEY" });
 
   const { question, stock } = req.body || {};

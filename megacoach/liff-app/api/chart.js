@@ -1,5 +1,6 @@
 // /api/chart — vision อ่านกราฟแท่งเทียน (finviz) แล้วประสานกับปัจจัยที่ระบบสกรีนมา
 // ดึงรูปกราฟ → ส่งให้ gpt-4o vision → สรุป technical + verdict รวม
+import { guard } from "./_auth.js";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASK_MODEL || "gpt-4o";   // ต้องเป็นโมเดลที่อ่านภาพได้ (gpt-4o / gpt-4o-mini)
 
@@ -35,6 +36,7 @@ const chartUrl = t =>
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (!guard(req, res)) return;
   if (!KEY) return res.status(500).json({ error: "ยังไม่ได้ตั้ง OPENAI_API_KEY" });
 
   const { stock, mode } = req.body || {};

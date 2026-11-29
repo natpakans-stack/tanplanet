@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MegaCoach</title>
 <meta name="theme-color" content="#17151F">
-<script>/* ธีม: ค่าเริ่มต้นมืด · เลือกได้ในเมนู ⋯ (mc_theme = dark | light | system) — ตั้งก่อนวาดหน้า กันกระพริบ */
-try { var t = localStorage.getItem("mc_theme") || "dark"; if (t !== "system") document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
+<script src="theme.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -167,6 +166,20 @@ try { var t = localStorage.getItem("mc_theme") || "dark"; if (t !== "system") do
   .mc-lab__tr.is-better { color: var(--rf-text-success); }
   .mc-lab__tr.is-worse { color: var(--rf-text-danger); }
   /* หน้าตั้งค่า */
+  /* ตั้งค่า: เมนูซ้าย (ติดตอนเลื่อน) + เนื้อหา · จอแคบ = เมนูอยู่บน */
+  /* เลขเวอร์ชันต่อท้ายโลโก้ (ฐานเดียวกับตัวอักษรโลโก้) */
+  .mc-brandline { display: inline-flex; align-items: center; gap: var(--rf-space-100); }
+  .mc-setwrap { display: grid; gap: var(--rf-space-300); align-items: start; }
+  @media (min-width: 900px) { .mc-setwrap { grid-template-columns: 15rem minmax(0, 1fr); } .mc-setnav { position: sticky; top: var(--rf-space-300); } }
+  .mc-setnav { padding: var(--rf-space-100); }
+  .mc-job { display: flex; justify-content: space-between; align-items: center; gap: var(--rf-space-200); padding: var(--rf-space-150) var(--rf-space-200); }
+  .mc-job + .mc-job { border-top: 1px solid var(--rf-border); }
+  .mc-job__main { display: grid; gap: var(--rf-space-025); min-width: 0; }
+  .mc-job__aside { display: flex; align-items: center; gap: var(--rf-space-150); flex: none; }
+  @media (max-width: 560px) { .mc-job { flex-direction: column; align-items: flex-start; } }
+  .mc-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rf-space-050); }
+  .mc-runs li { display: flex; justify-content: space-between; align-items: center; gap: var(--rf-space-150); padding-block: var(--rf-space-050); border-bottom: 1px solid var(--rf-border); }
+  .mc-log { max-height: 50vh; overflow: auto; font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   .mc-keys { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rf-space-050); }   /* คอลัมน์เดียว */
   .mc-keys li { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; justify-items: start; align-items: center; gap: var(--rf-space-150); padding-block: var(--rf-space-075); border-bottom: 1px solid var(--rf-border); }
   .mc-id { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
@@ -204,6 +217,14 @@ try { var t = localStorage.getItem("mc_theme") || "dark"; if (t !== "system") do
   .mc-prompt { margin: 0; white-space: pre-wrap; word-break: break-word; font: var(--rf-font-body-small); line-height: 1.7; padding: var(--rf-space-200); border-radius: var(--rf-radius-small); background: var(--rf-surface-sunken); max-block-size: 32rem; overflow: auto; }
   .mc-labgroups { display: grid; gap: var(--rf-space-300); }
   @media (min-width: 1024px) { .mc-labgroups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--rf-space-400); } }
+  /* ตารางความคุ้มครองในแผงข้าง: ป้ายซ้าย · ยอดเงินชิดขวา ทุกความกว้างจอ */
+  .mc-cov .rfd-description-list__item { flex-direction: row; flex-wrap: nowrap; align-items: baseline; gap: var(--rf-space-200); justify-content: space-between; }
+  .mc-cov .rfd-description-list__label { flex: 1 1 auto; min-width: 0; }
+  .mc-cov .rfd-description-list__value { flex: none; text-align: end; white-space: nowrap; }
+  /* เส้นคั่น: ใต้หัวกลุ่ม + ระหว่างแถว (DS DescriptionList ไม่มีเส้นในตัว · สีเดียวกับ .mc-keys) */
+  .mc-cov { border-top: 1px solid var(--rf-border); }
+  .mc-cov .rfd-description-list__item { padding-block: var(--rf-space-100); }
+  .mc-cov .rfd-description-list__item + .rfd-description-list__item { border-top: 1px solid var(--rf-border); }
   .mc-plan { margin: 0; padding-inline-start: var(--rf-space-250); display: grid; gap: var(--rf-space-100); }
   .mc-scale { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rf-space-050); }
   .mc-scale li { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: var(--rf-space-150); padding: var(--rf-space-075) var(--rf-space-100); border-radius: var(--rf-radius-small); }

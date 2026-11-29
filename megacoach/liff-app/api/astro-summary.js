@@ -1,5 +1,6 @@
 // /api/astro-summary — AI สรุป "ดวงลงทุนวันนี้" เป็นภาษาคน จากสัญญาณดวง (score/ดาวจร/เกณฑ์)
 // reuse OpenAI Responses API (สไตล์เดียวกับ ask.js) · ต้องตั้ง env OPENAI_API_KEY
+import { guard } from "./_auth.js";
 const KEY   = process.env.OPENAI_API_KEY;
 const MODEL = process.env.ASTRO_MODEL || "gpt-4o-mini";  // สั้น ถูก เร็ว
 
@@ -12,6 +13,7 @@ const SYSTEM = `คุณคือ "หมอดู AI" ของแอป MegaC
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (!guard(req, res)) return;
   if (!KEY) return res.status(503).json({ error: "no-key" });   // LIFF จะ fallback เอง
 
   const d = req.body || {};

@@ -30,7 +30,8 @@ export default async function handler(req, res) {
   if (!SECRET || !TOKEN) return res.status(500).end();
   const raw = await readRaw(req);
   const sig = crypto.createHmac("sha256", SECRET).update(raw).digest("base64");
-  if (sig !== req.headers["x-line-signature"]) return res.status(401).end();   // กันยิงปลอม
+  const got = Buffer.from(String(req.headers["x-line-signature"] || "")), want = Buffer.from(sig);
+  if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return res.status(401).end();   // กันยิงปลอม (เทียบแบบเวลาคงที่)
   let body; try { body = JSON.parse(raw); } catch { return res.status(400).end(); }
   for (const ev of body.events || []) {
     if (ev.type === "message" && ev.message?.type === "text" && KEYWORDS.test(ev.message.text)) {
