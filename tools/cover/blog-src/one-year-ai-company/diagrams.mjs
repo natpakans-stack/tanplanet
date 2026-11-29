@@ -21,31 +21,35 @@ const D = {
   },
 }
 
+// กว้าง 760 ≈ ความกว้างคอลัมน์เนื้อหาจริง (ย่อน้อย ตัวหนังสือยังอ่านได้บนมือถือ) · การ์ดเรียง 2 คอลัมน์ + เลขลำดับ แทนลูกศรแถวยาว
 const CSS = `@font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-Bold.ttf);font-weight:700}
 @font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
-*{margin:0;box-sizing:border-box}body{width:1200px;font-family:Plex,sans-serif;background:#fff;color:#1d1d1f}
-.wrap{padding:40px 44px 44px;background:#FEF7EA;border-radius:28px}h3{font-weight:700;font-size:30px;margin-bottom:28px}
-.row{display:flex;align-items:stretch;gap:0}.box{flex:1;background:#fff;border:2.5px solid #1d1d1f;border-radius:16px;padding:16px 14px;box-shadow:4px 4px 0 #1d1d1f}
-.box b{display:block;font-weight:700;font-size:21px;margin-bottom:6px}.box span{font-weight:600;font-size:16px;color:#555;line-height:1.35}
-.hi{background:#2F5BD3;color:#fff}.hi span{color:#e6ecff}.arrow{width:30px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex:none}
-.loop{margin-top:22px;display:inline-block;font-weight:700;font-size:17px;background:#FFE58A;border:2px solid #1d1d1f;border-radius:999px;padding:6px 16px}
-.note{margin-top:14px;font-weight:600;font-size:18px;color:#555}.tag{position:absolute;top:-14px;left:14px;background:#E2572B;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ph{position:relative;background:#fff;border:2.5px solid #1d1d1f;border-radius:16px;padding:18px 16px;box-shadow:4px 4px 0 #1d1d1f}
-.ph .m{font-weight:700;font-size:15px;color:#2F5BD3}.ph b{display:block;font-size:22px;margin:4px 0 8px}.ph p{font-weight:600;font-size:15px;color:#444;line-height:1.4;min-height:64px}
-.ph .sk{margin-top:12px;font-weight:700;font-size:14px;background:#FFE58A;border-radius:10px;padding:8px 10px}.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#f4d98a,#E2572B);margin:0 0 20px}`
+*{margin:0;box-sizing:border-box}body{width:760px;font-family:"Google Sans",Plex,sans-serif;background:#fff;color:#1d1d1f}
+.wrap{padding:36px 34px 38px;background:#FEF7EA;border-radius:28px}h3{font-weight:700;font-size:34px;line-height:1.3;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.full{grid-column:1/-1}
+.card{position:relative;background:#fff;border:3px solid #1d1d1f;border-radius:18px;padding:20px 20px 20px 74px;box-shadow:5px 5px 0 #1d1d1f;min-height:118px}
+.card .n{position:absolute;left:18px;top:20px;width:40px;height:40px;border-radius:50%;background:#FFE58A;border:3px solid #1d1d1f;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.card b{display:block;font-weight:700;font-size:26px;line-height:1.25;margin-bottom:6px}.card span{display:block;font-weight:600;font-size:19px;line-height:1.45;color:#4a4a4a}
+.card.hi{background:#2F5BD3;color:#fff}.card.hi span{color:#e6ecff}.card.hi .n{background:#fff;color:#1d1d1f}
+.pill{display:inline-block;font-weight:700;font-size:19px;background:#FFE58A;border:2.5px solid #1d1d1f;border-radius:999px;padding:8px 18px}
+.foot{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.note{font-weight:600;font-size:19px;line-height:1.5;color:#4a4a4a}
+.ph{background:#fff;border:3px solid #1d1d1f;border-radius:18px;padding:22px;box-shadow:5px 5px 0 #1d1d1f;display:flex;flex-direction:column}
+.ph .m{font-weight:700;font-size:18px;color:#2F5BD3}.ph b{font-size:28px;line-height:1.25;margin:4px 0 10px}.ph p{font-weight:600;font-size:19px;line-height:1.5;color:#4a4a4a;flex:1}
+.ph .sk{margin-top:16px;font-weight:700;font-size:17px;line-height:1.4;background:#FFE58A;border-radius:12px;padding:10px 12px}.ph .sk i{font-style:normal;display:block;font-size:14px;color:#7a5b00}
+.dn{display:flex;justify-content:center;font-size:30px;font-weight:700;line-height:1;margin:8px 0}`
 
-const box = ([b, s], cls = '') => `<div class="box ${cls}"><b>${b}</b><span>${s}</span></div>`
-const flow = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="row">${d.steps.map((s, i) => (i ? '<div class="arrow">→</div>' : '') + box(s, i === d.hi ? 'hi' : '')).join('')}</div><div class="loop">${d.loop}</div><p class="note">${d.note}</p></div>`
-const chat = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="row" style="align-items:center">${box(d.a)}<div class="arrow">→</div>${box(d.b)}<div class="arrow">↔</div>${box(d.kb, 'hi')}<div class="arrow">→</div>
-<div style="flex:1.25;display:flex;flex-direction:column;gap:12px"><div class="loop" style="margin:0;text-align:center">${d.q}</div>
-<div style="display:flex;gap:10px;align-items:center"><b style="width:54px;font-size:15px">✓ ${d.yl}</b>${box(d.yes)}</div><div style="display:flex;gap:10px;align-items:center"><b style="width:54px;font-size:15px">✗ ${d.nl}</b>${box(d.no)}</div></div></div><p class="note">${d.crm}</p></div>`
-const tl = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="bar"></div><div class="grid">${d.ph.map(([m, b, p, sk]) => `<div class="ph"><div class="m">${m}</div><b>${b}</b><p>${p}</p><div class="sk">${d.skill}: ${sk}</div></div>`).join('')}</div></div>`
+const card = ([b, s], n, hi) => `<div class="card ${hi ? 'hi' : ''}"><div class="n">${n}</div><b>${b}</b><span>${s}</span></div>`
+const flow = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="grid">${d.steps.map((s, i) => card(s, i + 1, i === d.hi).replace('class="card', d.steps.length % 2 && i === d.steps.length - 1 ? 'class="full card' : 'class="card')).join('')}</div><div class="foot"><div class="pill">${d.loop}</div><p class="note">${d.note}</p></div></div>`
+const chat = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="grid">${card(d.a, 1)}${card(d.b, 2)}<div class="full">${card(d.kb, 3, true)}</div></div>
+<div class="dn">↓</div><div style="text-align:center;margin-bottom:14px"><span class="pill">${d.q}</span></div>
+<div class="grid">${card(d.yes, '✓')}${card(d.no, '→')}</div><div class="foot"><p class="note">${d.crm}</p></div></div>`
+const tl = (d) => `<div class="wrap"><h3>${d.title}</h3><div class="grid">${d.ph.map(([m, b, p, sk]) => `<div class="ph"><div class="m">${m}</div><b>${b}</b><p>${p}</p><div class="sk"><i>${d.skill}</i>${sk}</div></div>`).join('')}</div></div>`
 
 const b = await chromium.launch({ channel: 'chrome' })
-const pg = await b.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 })
+const pg = await b.newPage({ viewport: { width: 760, height: 800 }, deviceScaleFactor: 2 })
 for (const lang of ['th', 'en']) {
   for (const [name, fn] of [['d-old', () => flow(D[lang].old)], ['d-new', () => flow(D[lang].neu)], ['d-chat', () => chat(D[lang].chat)], ['d-timeline', () => tl(D[lang].tl)]]) {
-    await pg.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style>${fn()}`, { waitUntil: 'load' })
+    await pg.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&display=block"><style>${CSS}</style>${fn()}`, { waitUntil: 'networkidle' })
     await pg.evaluate(() => document.fonts.ready)
     await (await pg.$('.wrap')).screenshot({ path: path.join(out, `${name}-${lang}.png`), omitBackground: true })
   }
