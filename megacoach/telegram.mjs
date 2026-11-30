@@ -108,15 +108,40 @@ export function toTelegram(msg) {
   });
 }
 
-export async function sendTelegram(messages) {
+// กลุ่ม "Mega Coach" (Topics) 30 พ.ย.: ข้อความเข้าห้องตามหมวด · ไม่มี TELEGRAM_GROUP_ID = แชตส่วนตัวเดิม
+// ห้อง: brief บรีฟเช้า · signal สัญญาณ/ต้องตัดสินใจ · report พอร์ต/รายงาน · life ชีวิต/สุขภาพ · system ระบบ/ด่วน · coach คุยกับโค้ช
+// สคริปต์บน box ส่ง room เอง · การ์ดจาก routine (outbox) ใช้ m.room หรือเดาจากหัวการ์ด
+export function guessRoom(m) {
+  const t = `${m.altText || ""} ${m.type === "text" ? m.text : ""}`;
+  if (/ล้ม|ไม่สำเร็จ|security|Security|push|deploy/.test(t)) return "system";
+  if (/สรุปพอร์ต|ประจำเดือน|Monthly/i.test(t)) return "report";
+  if (/ทำฟัน|รพ\.|สุขภาพ|Statement|statement|ประกัน/.test(t)) return "life";
+  if (/DCA|RMF|สัญญาณ|scalp|SEI|cooldown|ขยับแรง|โซนเข้า|entry/i.test(t)) return "signal";
+  return "brief";
+}
+const groupDest = room => {
+  const g = env("TELEGRAM_GROUP_ID"); if (!g) return null;
+  let tp = {}; try { tp = JSON.parse(env("TELEGRAM_TOPICS") || "{}"); } catch {}
+  return { chat_id: g, ...(tp[room] ?? tp.brief) && { message_thread_id: tp[room] ?? tp.brief } };
+};
+// web_app (Mini App) ใช้ได้เฉพาะแชตส่วนตัว → ในกลุ่มเปลี่ยนเป็นปุ่มลิงก์
+const forGroup = rows => rows.map(r => r.map(b => b.web_app ? { text: b.text, url: b.web_app.url } : b));
+
+export async function sendTelegram(messages, room) {
   const tk = env("TELEGRAM_BOT_TOKEN"), chat = env("TELEGRAM_CHAT_ID");
   if (!tk || !chat) throw new Error("ไม่มี TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (.env หรือ env)");
+  const post = (dest, text, buttons) => fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ...dest, text, parse_mode: "HTML", disable_web_page_preview: true,
+      ...(buttons.length && { reply_markup: { inline_keyboard: buttons } }) }),
+  });
   for (const m of messages) for (const { text, buttons } of toTelegram(m)) {
-    const r = await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true,
-        ...(buttons.length && { reply_markup: { inline_keyboard: buttons } }) }),
-    });
+    const g = groupDest(m.room || room || guessRoom(m));
+    let r = g && await post(g, text, forGroup(buttons)).catch(() => null);
+    if (!r?.ok) {   // กลุ่มพัง/ยังไม่ตั้ง → แชตส่วนตัวเดิม ข้อความไม่หาย
+      if (g) console.error("⚠️ ส่งเข้ากลุ่มไม่ได้ ตกไปแชตส่วนตัว:", r ? await r.text() : "network");
+      r = await post({ chat_id: chat }, text, buttons);
+    }
     if (!r.ok) throw new Error(`Telegram ${r.status}: ${await r.text()}`);
   }
 }
@@ -131,12 +156,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.assert(out.length === 1 && out[0].text === "<b>CACI &lt;แตะ&gt; โซน</b>\n\n<blockquote>A · B</blockquote>\n\n<blockquote expandable>ℹ️ note</blockquote>", out[0].text);
     console.assert(out[0].buttons[0][0].web_app.url === "https://liff-app-lilac.vercel.app/x");
     console.assert(toTelegram({ type: "flex", contents: { type: "bubble", footer: { type: "box", layout: "vertical", contents: [{ type: "button", action: { type: "uri", label: "ดูทุกตัว + ถาม AI", uri: "https://x.y" } }] } } })[0].buttons[0][1].callback_data === "ask:screen");
+    console.assert(guessRoom({ type: "text", text: "⚠️ MegaCoach: publish levels push ไม่สำเร็จ" }) === "system");
+    console.assert(guessRoom({ type: "flex", altText: "🔎 STOCK SCREEN คัดหุ้นวันนี้" }) === "brief");
+    console.assert(guessRoom({ type: "flex", altText: "🎓 SEI พ้น cooldown" }) === "signal");
+    console.assert(JSON.stringify(forGroup([[{ text: "a", web_app: { url: "https://x" } }]])) === JSON.stringify([[{ text: "a", url: "https://x" }]]));
     console.log("ok");
   } else if (a === "--chatid") {
     const r = await (await fetch(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/getUpdates`)).json();
     for (const u of r.result || []) { const c = (u.message || u.my_chat_member)?.chat; if (c) console.log(c.id, c.first_name || c.title); }
   } else if (a) {
-    await sendTelegram(existsSync(a) ? JSON.parse(readFileSync(a, "utf8")).messages : [{ type: "text", text: a }]);
+    const ri = process.argv.indexOf("--room"), room = ri > 0 ? process.argv[ri + 1] : undefined;
+    await sendTelegram(existsSync(a) ? JSON.parse(readFileSync(a, "utf8")).messages : [{ type: "text", text: a }], room);
     console.log("✅ ส่ง Telegram แล้ว");
   }
 }
