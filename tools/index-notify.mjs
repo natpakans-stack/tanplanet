@@ -1,4 +1,4 @@
-// หลัง push: หน้า HTML ที่เพิ่ม/แก้ → แจ้ง IndexNow (Bing/Yandex/…) + ส่งรายการหน้าใหม่เข้า Telegram ให้กด Request indexing ใน Search Console
+// หลัง push: หน้า HTML ที่เพิ่ม/แก้ → แจ้ง IndexNow (Bing/Yandex/…) (ไม่แจ้ง Telegram)
 // Google ไม่มี API ให้ขอ index บทความ (Indexing API ใช้ได้แค่ JobPosting/BroadcastEvent) → หน้าใหม่ต้องกดมือ · หน้าแก้ปล่อย sitemap + IndexNow
 // ใช้: node tools/index-notify.mjs <before-sha> <after-sha>   · ทดสอบการแปลง path → URL: node tools/index-notify.mjs --test
 // env: TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID (ไม่มี = ข้าม Telegram) · DRY=1 = พิมพ์อย่างเดียว ไม่ส่ง
@@ -60,18 +60,5 @@ async function main() {
     console.log('IndexNow', new URL(host).host, urlList.length, '→', r.status)
   }
 
-  // Telegram: แจ้งเฉพาะเมื่อมีหน้าใหม่ (หน้าแก้ Google มาเก็บเองจาก sitemap — ไม่ต้องรบกวน)
-  const { TELEGRAM_BOT_TOKEN: tk, TELEGRAM_CHAT_ID: chat } = process.env
-  if (added.length && tk && chat) {
-    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    const text = [`🆕 <b>หน้าใหม่ขึ้นเว็บ ${added.length} หน้า</b> — กด Request indexing ใน Search Console`,
-      ...added.slice(0, 15).map((u) => `• ${esc(u)}`), added.length > 15 ? `…และอีก ${added.length - 15} หน้า` : '',
-      changed.length ? `\nหน้าที่แก้ ${changed.length} หน้า แจ้ง IndexNow แล้ว` : '',
-      '\n<a href="https://search.google.com/search-console/inspect?resource_id=sc-domain%3Atanplanet.work">เปิด URL inspection</a>'].filter(Boolean).join('\n')
-    const r = await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true }),
-    })
-    console.log('Telegram', r.status)
-  }
+  // ponytail: ไม่แจ้ง Telegram แล้ว — แทนไม่ต้องกดเอง · index-check ส่งผลสรุปแทน
 }

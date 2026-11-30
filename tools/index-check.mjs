@@ -1,5 +1,5 @@
 // เฟส 2 ของ index-notify: ทุกเช้าถาม Google (URL Inspection API) ว่าหน้าที่เพิ่มเข้า repo ครบ 3 / 7 / 14 วันพอดี index แล้วหรือยัง
-// ยังไม่ index → ส่งรายการเข้า Telegram ให้กด Request indexing (Google ไม่มี API ให้ขอ index บทความ) · index แล้ว = เงียบ
+// ส่งแค่ผลสรุปเข้า Telegram (Tan's Tasks ห้อง alert) · การกด Request indexing = Claude ทำเองตามคิว (Google ไม่มี API)
 // ไม่มี state: นับวันจาก commit ที่เพิ่มไฟล์ (git log --diff-filter=A) → แต่ละหน้าถูกถามแค่ 3 ครั้งในชีวิต
 // ใช้: node tools/index-check.mjs   · ทดสอบ logic เลือกวัน: node tools/index-check.mjs --test
 // env: GSC_SA_KEY (JSON key ของ gsc-reader@tanplanet-seo · สิทธิ์ Restricted ใน Search Console) · TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID · DRY=1
@@ -50,7 +50,7 @@ const tok = await (await fetch('https://oauth2.googleapis.com/token', {
 })).json()
 if (!tok.access_token) throw new Error(`ขอ token ไม่ได้: ${tok.error_description || tok.error}`)
 
-const missing = []
+const missing = [], ok = []
 for (const { url, days } of todo) {
   const r = await (await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
     method: 'POST', headers: { authorization: `Bearer ${tok.access_token}`, 'content-type': 'application/json' },
@@ -58,18 +58,18 @@ for (const { url, days } of todo) {
   })).json()
   const s = r.inspectionResult?.indexStatusResult
   console.log(days, 'วัน', url, '→', s?.verdict ?? r.error?.message, s?.coverageState ?? '')
-  if (s?.verdict !== 'PASS') missing.push({ url, days, why: s?.coverageState || r.error?.message || 'ไม่ทราบ' })
+  if (s?.verdict === 'PASS') ok.push(url)
+  else if (!/noindex/i.test(s?.coverageState || '')) missing.push({ url, days, why: s?.coverageState || r.error?.message || 'ไม่ทราบ' })
 }
 
+// แทนไม่ต้องลงมือ — Claude กด Request indexing ตามคิวเอง · Telegram ส่งแค่ผลสรุป
 const { TELEGRAM_BOT_TOKEN: tk, TELEGRAM_CHAT_ID: chat } = process.env
-if (missing.length && tk && chat && !process.env.DRY && !process.env.PROBE) {
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  const text = [`🔎 <b>Google ยังไม่ index ${missing.length} หน้า</b> — กด Request indexing อีกรอบ`,
-    ...missing.map((m) => `• ${esc(m.url)}\n  ${m.days} วันแล้ว · ${esc(m.why)}`),
-    '\n<a href="https://search.google.com/search-console/inspect?resource_id=sc-domain%3Atanplanet.work">เปิด URL inspection</a>'].join('\n')
+if ((ok.length || missing.length) && tk && chat && !process.env.DRY && !process.env.PROBE) {
+  const text = `📊 <b>ผล Google index วันนี้</b>\nตรวจ ${ok.length + missing.length} หน้า · ✅ index แล้ว ${ok.length} · ⏳ ยังรอ ${missing.length}` +
+    (missing.length ? '\nClaude จะกดขอ index ให้เองตามโควตา ไม่ต้องทำอะไร' : '')
   const r = await fetch(`https://api.telegram.org/bot${tk}/sendMessage`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: chat, message_thread_id: Number(process.env.TELEGRAM_THREAD_ID) || undefined, text, parse_mode: 'HTML' }),
   })
   console.log('Telegram', r.status)
 }
