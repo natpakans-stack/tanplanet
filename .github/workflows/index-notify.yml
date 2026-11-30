@@ -1,7 +1,7 @@
-name: แจ้ง index หน้าใหม่ (IndexNow + Telegram)
+name: แจ้ง index หน้าใหม่ (IndexNow)
 
-# push ที่แตะไฟล์ HTML → แจ้ง IndexNow ทุกหน้าที่เพิ่ม/แก้ · มีหน้าใหม่ = ส่งรายการเข้า Telegram ให้กด Request indexing
-# ใช้ secret เดิมของ MegaCoach (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID) · ใส่ [skip index] ใน commit message = ข้าม
+# push ที่แตะไฟล์ HTML → แจ้ง IndexNow ทุกหน้าที่เพิ่ม/แก้
+# ใส่ [skip index] ใน commit message = ข้าม
 on:
   push:
     branches: [main]
@@ -19,6 +19,4 @@ jobs:
       # myfolio ผูก git กับ Vercel แล้ว (Root Directory tanplanet-sites/myfolio · 30 พ.ย. 2026) → push = deploy ทั้งสองเว็บ
       - run: sleep 180
       - run: node tools/index-notify.mjs ${{ github.event.before }} ${{ github.sha }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+

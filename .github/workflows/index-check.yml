@@ -22,5 +22,6 @@ jobs:
         env:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
           PROBE: ${{ inputs.probe }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TASKS_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TASKS_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TASKS_ALERT_THREAD }}
