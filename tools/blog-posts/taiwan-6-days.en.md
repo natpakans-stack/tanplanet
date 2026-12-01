@@ -1,6 +1,6 @@
 # 6 Days in Taiwan — Japan-Green Forests and a Modern City
 
-“Taiwan? Isn’t that Thailand?”
+> “Taiwan? Isn’t that Thailand?”
 
 Ever heard that one? Taiwan and Thailand get mixed up all the time. Honestly, it’s not that strange — the two cultures really do feel close.
 
@@ -23,9 +23,9 @@ On top of that, the island is neatly zoned:
 
 For an office worker like me, travelling abroad is how I recharge. One day my thumb scrolled past a post about a waterfall trail in Taiwan, and I called my brother straight away.
 
-“Taiwan?”
+> “Taiwan?”
 
-“Yes! But I’m shopping. A lot.”
+> “Yes! But I’m shopping. A lot.”
 
 And me? “Just somewhere quiet. I’d happily stay in the room all day.” (laughs)
 
@@ -117,7 +117,7 @@ In the afternoon we went to **MOCA Taipei**, a contemporary art museum in an old
 
 The best part was a spot where you sit with your legs dangling and look down, like a ghost floating in the room. Below was the door we had just walked through.
 
-“Am I seeing the world through the eyes of the dead?”
+> “Am I seeing the world through the eyes of the dead?”
 
 **Night market**
 
@@ -127,13 +127,13 @@ In the evening we wandered Ximending, then ate our way through Ningxia Night Mar
 ![Grilled squid stall with squid plushies hanging at the front](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/squid.webp?v=3)
 ![Tall matcha ice cream cone](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/icecream.webp?v=3)
 
-“It tastes like good tofu. You just have to hold your nose.” (laughs)
+> “It tastes like good tofu. You just have to hold your nose.” (laughs)
 
 **The big moment: an earthquake**
 
 Around 8:40 p.m., every phone around us went off at once, and then the ground started to shake.
 
-“Whoa! Earthquake!”
+> “Whoa! Earthquake!”
 
 ![Earthquake alert on a phone, 1 May 20:40](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/quake-alert.webp?v=2 "The alert popped up on every phone at once")
 
@@ -151,7 +151,7 @@ Honestly, I was so-so about it. (laughs) The bright houses reflected in the wate
 
 The real wow was lunch. The plan was The Fishery, but the queue was endless.
 
-“Forget it. Let’s find somewhere else.”
+> “Forget it. Let’s find somewhere else.”
 
 A short walk toward the bus stop, we found a small retro shop with a window looking straight at the rainbow houses. The big bowl of pork bone noodles was better than expected, and the owner, who spoke a little English, gave us detailed directions to Heping Island once she heard where we were heading.
 
@@ -161,7 +161,7 @@ A short walk toward the bus stop, we found a small retro shop with a window look
 
 The bus from outside the shop stopped right at the park. It’s full of odd rock shapes carved by the sea for over 23 million years. The rocks didn’t wow me much, but I loved the framed story signs — like the very romantic one at Sphinx Rock.
 
-“Taiwan and Egypt are 8,856 km apart, but right now there is no distance between you and me.”
+> “Taiwan and Egypt are 8,856 km apart, but right now there is no distance between you and me.”
 
 ![Metal frame naming Sphinx Rock 人面獅身岩, with the rocks and Keelung Islet seen through it](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/heping-sphinx-frame.webp?v=3 "Through the frame: the rock and its story")
 
@@ -174,7 +174,7 @@ The most exciting spot was the seawater pool at the edge of the park, full of pa
 
 Back in Taipei, the mission was coffee at the Starbucks in **Taipei 101**, using two free Starbucks cards we had saved for this exact moment.
 
-“That branch has closed.”
+> “That branch has closed.”
 
 Sigh! (laughs) But this trip taught me that whenever a plan falls through, something good shows up instead. Following a Thai review, we walked behind the tower and found **44 South Village (四四南村)**: old tile-roofed houses, a lawn and a small tent market, with 101 standing right behind.
 
@@ -186,11 +186,11 @@ No Starbucks, so this cup instead.
 
 This is why I love travelling on weekdays: you see the city living its life, and you notice small things, like the words painted on crossings telling you which way to look.
 
-“This city really thinks about people on foot.”
+> “This city really thinks about people on foot.”
 
 ## Day 3 · Forest, rain and waterfalls
 
-“If I showed you a photo of this forest, which country would you guess?”
+> “If I showed you a photo of this forest, which country would you guess?”
 
 Most people would say Japan. It’s Taiwan — and it was the day our plan went least to plan. (laughs)
 
@@ -198,7 +198,7 @@ Most people would say Japan. It’s Taiwan — and it was the day our plan went 
 
 We got up early, because there were only two trains each way that fit our plan.
 
-“Miss one, and the whole day falls apart. We might even need a new place to sleep.”
+> “Miss one, and the whole day falls apart. We might even need a new place to sleep.”
 
 This is where the guidebook earned its keep: the outbound and return trains, the connection to Shifen and the backup times were all in the Day 3 tab before we left Thailand. Even with no signal in the forest, the plan was still in my hand.
 
@@ -214,7 +214,7 @@ The forest was so quiet. Before long, there was the waterfall — closer than I 
 
 The guidebook promised three waterfalls, but the sky changed its mind first. The moment we reached the first one, the rain came down about as hard as rain can. The path ahead was steep, the rocks slick with algae, and we are not real hikers.
 
-“Let’s turn back.”
+> “Let’s turn back.”
 
 On the way back we even got a little lost. No one to ask, no signal — in the end I held up my phone and translated the signs one by one.
 
@@ -269,7 +269,7 @@ SKYONE Hotel was great value too: two nights for ฿2,225 (Taipei was ฿6,199 f
 
 We took the ferry to the island. Locals wheeled their bikes and scooters on board until the deck was full.
 
-“It’s the Siriraj ferry!” (laughs)
+> “It’s the Siriraj ferry!” (laughs)
 
 On the island we rented bikes and just pedalled, totally relaxed — until… the chain came off. We had to stop and fix it at the roadside.
 
@@ -320,7 +320,7 @@ After six days, the soft power I saw in Taiwan wasn’t anything grand. It was s
 - **Kind people:** the shop owner in Keelung who gave directions, the staff in Sandiaoling who dried our clothes
 - **Communities benefit:** fallen sky lanterns collected by locals as income
 
-“This city doesn’t sell things. It sells experiences.”
+> “This city doesn’t sell things. It sells experiences.”
 
 As a Product Designer, what I want to bring home is thinking about people from the very first step — not waiting for users to get lost and then adding a sign, but laying out the right path from the start. Taiwan shows that across a whole city.
 

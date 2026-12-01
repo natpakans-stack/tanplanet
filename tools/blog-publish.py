@@ -57,7 +57,8 @@ def md_to_html(md: str, figs: list[str]) -> str:
         elif all(l.startswith("- ") for l in lines):
             out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
         elif block.startswith("> "):
-            out.append("<blockquote>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
+            say = ' class="ap-say"' if lines[0][2:].lstrip().startswith(("“", '"')) else ""  # คำพูด → บับเบิล (article.css .ap-say)
+            out.append(f"<blockquote{say}>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
         elif all(re.match(r"↳\s*\d+\.", l) for l in lines):  # ทางลัด → ลิงก์ไปหัวข้อ ## ที่ N (id="sN")
             out.append("<p class=\"ap-toc-list\">" + "<br/>".join(re.sub(r"↳\s*(\d+)\.\s*(.*?)\s*$", lambda m: f'↳ <a href="#s{m.group(1)}">{m.group(1)}. {inline(m.group(2))}</a>', l) for l in lines) + "</p>")
         elif all(IMG.fullmatch(l.strip()) for l in lines):
@@ -125,7 +126,7 @@ def main(spec_path):
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
         if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
-            t = re.sub(r"article\.css\?v=\d+", "article.css?v=4", t)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=5", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
@@ -202,6 +203,7 @@ def selftest():
     h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    assert '<blockquote class="ap-say">“ไปกันไหม”</blockquote>' in md_to_html('> “ไปกันไหม”', []), 'say bubble'
     assert '<div class="md-gallery md-gallery--3"><img src="/1.webp" alt="1" loading="lazy" /><img src="/2.webp"' in h, h
     assert '↳ <a href="#s1">1. A</a>' in h and "<p>!" not in h, h
     print("selftest ok")
