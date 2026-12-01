@@ -1,5 +1,4 @@
 // แผนที่ปักหมุดทริปไต้หวัน 6 วัน → PNG · เกาะทั้งเกาะ + กรอบซูมภาคเหนือ + การ์ด 6 จุด (สไตล์แผนภาพ one-year-ai-company)
-// ข้อมูล: curl -o tw.json https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json · curl -o topojson.js https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js (วางไว้โฟลเดอร์ที่รัน)
 import { chromium } from '/Users/natpakansirirat/.claude/skills/playwright-skill/node_modules/playwright/index.mjs'
 import fs from 'fs'; import vm from 'vm'
 const ctx = {}; vm.runInNewContext(fs.readFileSync('topojson.js', 'utf8'), ctx)
@@ -15,7 +14,7 @@ const pin = ([x, y], n, s = 1) => `<g transform="translate(${x},${y}) scale(${s}
 const PINS = [
   { n: 1, ll: [121.53, 25.04], name: 'ไทเป', day: 'วัน 1–2', what: 'วัดหลงซาน · MOCA · Taipei 101', lab: [-14, 26, 'end'] },
   { n: 2, ll: [121.742, 25.128], name: 'จีหลง', day: 'วัน 2', what: 'บ้านสีรุ้ง · เกาะเหอผิง', lab: [-24, -26, 'end'] },
-  { n: 3, ll: [121.822, 25.059], name: 'ซานเตียวหลิ่ง', day: 'วัน 3', what: 'เทรลน้ำตก 3 แห่ง', lab: [0, 30, 'middle'] },
+  { n: 3, ll: [121.822, 25.059], name: 'ซานเตียวหลิ่ง', day: 'วัน 3', what: 'เทรลป่า · น้ำตก · หลบฝน', lab: [0, 30, 'middle'] },
   { n: 4, ll: [121.775, 25.043], name: 'สือเฟิ่น', day: 'วัน 3', what: 'โคมลอย · น้ำตกสือเฟิ่น', lab: [-22, 2, 'end'] },
   { n: 5, ll: [121.845, 25.109], name: 'จิ่วเฟิ่น', day: 'วัน 3', what: 'หมู่บ้านเหมืองทอง', lab: [0, -56, 'middle'] },
   { n: 6, ll: [120.30, 22.63], name: 'เกาสง', day: 'วัน 4–6', what: 'ฉีจิน · Pier-2 · Weiwuying', lab: [22, -18, 'start'] },
