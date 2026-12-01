@@ -43,7 +43,12 @@ def md_images(imgs) -> str:
 def md_to_html(md: str, figs: list[str]) -> str:
     md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     md = re.sub(r"^# .*\n", "", md, count=1, flags=re.M)
-    inline = lambda s: re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(s).replace("&quot;", '"').replace("&#x27;", "'")))
+    def inline(s):  # **หนา** · *เอียง* · `โค้ด` · [ลิงก์](url) — ลิงก์นอกเว็บเปิดแท็บใหม่
+        t = esc(s).replace("&quot;", '"').replace("&#x27;", "'")
+        t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        t = re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + ("" if m.group(2).startswith((SITE, "/")) else ' target="_blank" rel="noopener"') + f">{m.group(1)}</a>", t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        return re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", t)
     out, h2 = [], 0
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = block.split("\n")
@@ -54,6 +59,10 @@ def md_to_html(md: str, figs: list[str]) -> str:
             if h2 < len(figs) and figs[h2]:
                 out.append(figs[h2])
             h2 += 1
+        elif all(l.startswith("|") for l in lines) and len(lines) > 2:  # ตาราง markdown: แถวแรก = หัว · แถว --- ข้าม
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines if not re.match(r"^\|[\s:|-]+\|$", l.strip())]
+            out.append('<div class="md-table"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:]) + "</tbody></table></div>")
         elif all(l.startswith("- ") for l in lines):
             out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
         elif block.startswith("> "):
@@ -126,7 +135,7 @@ def main(spec_path):
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
         if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
-            t = re.sub(r"article\.css\?v=\d+", "article.css?v=6", t)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=7", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
@@ -203,6 +212,8 @@ def selftest():
     h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    assert '<a href="https://x.com/a" target="_blank" rel="noopener">x</a>' in md_to_html('ดู [x](https://x.com/a)', []), 'link'
+    assert '<td>1</td>' in md_to_html('| a | b |\n|---|---|\n| 1 | 2 |', []), 'table'
     assert '<blockquote class="ap-say">“ไปกันไหม”</blockquote>' in md_to_html('> “ไปกันไหม”', []), 'say bubble'
     assert '<div class="md-gallery md-gallery--3"><img src="/1.webp" alt="1" loading="lazy" /><img src="/2.webp"' in h, h
     assert '↳ <a href="#s1">1. A</a>' in h and "<p>!" not in h, h
