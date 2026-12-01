@@ -37,7 +37,7 @@ def md_images(imgs) -> str:
     if len(imgs) > 1:
         return f'<div class="md-gallery md-gallery--{min(len(imgs), 3)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
     (a, s, cap), = imgs
-    return f'<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div>{tag(a, s)}</div>' + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>"
+    return f'<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div>{tag(a, s)}</div>' + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>"
 
 
 def md_to_html(md: str, figs: list[str]) -> str:
@@ -125,7 +125,7 @@ def main(spec_path):
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
         if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
-            t = re.sub(r"article\.css\?v=\d+", "article.css?v=3", t)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=4", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
@@ -200,8 +200,8 @@ def relink():
 def selftest():
     u = f"{SITE}/blog/img/x/a.webp?v=2"
     h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
-    assert '<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
-    assert '<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
+    assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
     assert '<div class="md-gallery md-gallery--3"><img src="/1.webp" alt="1" loading="lazy" /><img src="/2.webp"' in h, h
     assert '↳ <a href="#s1">1. A</a>' in h and "<p>!" not in h, h
     print("selftest ok")
