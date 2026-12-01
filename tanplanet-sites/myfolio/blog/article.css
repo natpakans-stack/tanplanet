@@ -178,6 +178,12 @@
 .ap .ap-content figure > div { width: 100% !important; max-width: 100% !important; }
 .ap .ap-content figure img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: var(--tp-surface-2); border-radius: 12px; }
 
+/* แกลเลอรี: รูปหลายรูปติดกันใน markdown (blog-publish.py md_images · ตรงกับพรีวิวหลังบ้าน) — 2/3 คอลัมน์ ครอปสี่เหลี่ยมจัตุรัส */
+.ap .ap-content .md-gallery { display: grid; gap: 8px; margin: 40px 0; }
+.ap .ap-content .md-gallery--2 { grid-template-columns: repeat(2, 1fr); }
+.ap .ap-content .md-gallery--3 { grid-template-columns: repeat(3, 1fr); }
+.ap .ap-content .md-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+
 @media (hover: none) { .ap :is(.ap-share-btn, .ap-author-links a):not(.ok)::after { content: none !important; } }  /* จอสัมผัสไม่มี hover */
 
 /* พื้นเบลอหลังรูป (ตั้ง --ap-bg จาก article.js) */

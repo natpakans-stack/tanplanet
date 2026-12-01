@@ -8,6 +8,8 @@ spec: { slug, date "YYYY-MM-DD", category "notion", minutes_th, minutes_en,
     แถบ "บทความล่าสุด" + ปุ่มก่อนหน้า/ถัดไปของทุกบทความในเครื่อง · sitemap · llms.txt · รูปประกอบ → blog/img/<slug>/
 ปกต้องทำก่อนด้วย tools/cover/blog-render.mjs → blog/covers/<slug>.webp + -og.jpg
 ponytail: markdown ที่รองรับ = ## · ย่อหน้า · **หนา** · *เอียง* · - รายการ · > อ้างอิง · --- · บรรทัดลงท้าย 2 ช่องว่าง (พอสำหรับบทความแบบนี้)
+          · ![alt](url "title") ทั้งย่อหน้า — กฎเดียวกับ enhanceImages ใน tanplanet-cms (1 รูป = figure · มี title = figcaption · 2+ รูปติดกัน = แกลเลอรี)
+เช็ก: python3 tools/blog-publish.py --selftest
 """
 import html, json, re, shutil, sys
 from pathlib import Path
@@ -22,6 +24,20 @@ EN_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 EN_MONTH = "January February March April May June July August September October November December".split()
 CAT = {"notion": ("ความคิด", "Thoughts"), "review": ("รีวิว", "Review"), "travel": ("ท่องเที่ยว", "Travel"), "interest": ("เรื่องที่สนใจ", "Interests")}
 esc = lambda s: html.escape(s, quote=True)
+IMG = re.compile(r'!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)')
+
+
+def md_images(imgs) -> str:
+    """ย่อหน้าที่มีแต่รูป → <figure> (1 รูป) หรือแกลเลอรี 2–3 คอลัมน์ (หลายรูป) · URL เว็บเดียวกัน → /blog/img/… · ใส่ขนาดถ้ามีไฟล์ในเครื่อง"""
+    def tag(alt, src):
+        src = src[len(SITE):] if src.startswith(SITE + "/") else src
+        f = MF / src.split("?")[0].lstrip("/")
+        wh = ' width="%d" height="%d"' % Image.open(f).size if src.startswith("/") and f.is_file() else ""
+        return f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"{wh} />'
+    if len(imgs) > 1:
+        return f'<div class="md-gallery md-gallery--{min(len(imgs), 3)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
+    (a, s, cap), = imgs
+    return f'<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div>{tag(a, s)}</div>' + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>"
 
 
 def md_to_html(md: str, figs: list[str]) -> str:
@@ -44,6 +60,8 @@ def md_to_html(md: str, figs: list[str]) -> str:
             out.append("<blockquote>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
         elif all(re.match(r"↳\s*\d+\.", l) for l in lines):  # ทางลัด → ลิงก์ไปหัวข้อ ## ที่ N (id="sN")
             out.append("<p class=\"ap-toc-list\">" + "<br/>".join(re.sub(r"↳\s*(\d+)\.\s*(.*?)\s*$", lambda m: f'↳ <a href="#s{m.group(1)}">{m.group(1)}. {inline(m.group(2))}</a>', l) for l in lines) + "</p>")
+        elif all(IMG.fullmatch(l.strip()) for l in lines):
+            out.append(md_images([IMG.fullmatch(l.strip()).groups() for l in lines]))
         else:
             out.append("<p>" + "".join(inline(l.rstrip()) + ("<br/>" if l.endswith("  ") and i < len(lines) - 1 else (" " if i < len(lines) - 1 else "")) for i, l in enumerate(lines)) + "</p>")
     return "".join(out)
@@ -106,6 +124,8 @@ def main(spec_path):
         b = t.index('</div><section class="ap-author"')
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
+        if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=3", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
@@ -177,5 +197,15 @@ def relink():
         print("relink", lang, [p["slug"] for p in local])
 
 
+def selftest():
+    u = f"{SITE}/blog/img/x/a.webp?v=2"
+    h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
+    assert '<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
+    assert '<figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    assert '<div class="md-gallery md-gallery--3"><img src="/1.webp" alt="1" loading="lazy" /><img src="/2.webp"' in h, h
+    assert '↳ <a href="#s1">1. A</a>' in h and "<p>!" not in h, h
+    print("selftest ok")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1]) if sys.argv[1:] != ["--relink"] else relink()
+    {"--relink": relink, "--selftest": selftest}.get(sys.argv[1], lambda: main(sys.argv[1]))()
