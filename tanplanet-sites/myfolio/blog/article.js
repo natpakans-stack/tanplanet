@@ -28,10 +28,10 @@ document.querySelectorAll(".ap-content figure img").forEach(function (img) {
   var box = img.parentElement;
   if (box.tagName === "FIGURE") { box = document.createElement("div"); img.before(box); box.append(img); }
   box.classList.add("ap-blurbox");
-  box.style.setProperty("--ap-bg", 'url("' + img.getAttribute("src") + '")');
+  box.style.setProperty("--ap-bg", 'url("' + img.src + '")' /* ponytail: absolute — relative path resolves against article.css host */);
 });
 document.querySelectorAll(".ap-cover > img").forEach(function (img) {
-  img.parentElement.style.setProperty("--ap-bg", 'url("' + img.getAttribute("src") + '")');
+  img.parentElement.style.setProperty("--ap-bg", 'url("' + img.src + '")' /* ponytail: absolute — relative path resolves against article.css host */);
 });
 
 // ทางลัด (↳ 1. …) → เลื่อนเองแบบเคารพ scroll-margin-top (Webflow เลื่อนชิดขอบ หัวข้อโดนตัด)
