@@ -64,8 +64,7 @@
 - หน้าจดงบที่ sync ทั้งสองเครื่อง
 - เอกสารสำคัญอย่างใบ ตม. รวมไว้ที่เดียว
 
-![หน้าแรกของคู่มือเที่ยวไต้หวันบนมือถือ มีแท็บ Day 1–6 ล่างจอ](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-1.webp)
-![ไทม์ไลน์รายวันในคู่มือ บอกวิธีไป ค่าเข้า และปุ่มเปิดแผนที่](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-2.webp)
+![คู่มือเที่ยวไต้หวันบนมือถือ 2 หน้าจอ: หน้าแรก และไทม์ไลน์วันที่ 3 ที่บอกเวลารถไฟไปซานเตียวหลิ่ง](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-phones.webp "คู่มือที่ทำเอง หน้าแรก กับแท็บ Day 3")
 
 **แล้วถ้าเน็ตหายล่ะ ?**
 

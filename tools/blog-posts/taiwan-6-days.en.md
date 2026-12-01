@@ -64,8 +64,7 @@ In the age of AI, information isn’t hard to find anymore, so everything fit in
 - A budget page that syncs across both phones
 - Important documents like the arrival card in one place
 
-![Guidebook home screen on a phone, with Day 1–6 tabs at the bottom](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-1.webp)
-![Daily timeline in the guidebook with directions, entry fees and map buttons](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-2.webp)
+![The guidebook on two phone screens: the home page and the Day 3 timeline with train times to Sandiaoling](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/guidebook-phones.webp "My self-built guidebook: home and the Day 3 tab")
 
 **What if the internet dies?**
 
