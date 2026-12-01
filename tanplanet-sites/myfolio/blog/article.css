@@ -187,7 +187,9 @@
 .ap .ap-content .md-gallery--3 img { aspect-ratio: auto; height: 100%; }
 .ap .ap-content .md-gallery--3 img:first-child { grid-row: span 2; }
 /* รูปเดี่ยวแนวตั้งไม่ให้สูงเกินจอ */
-.ap .ap-content .md-figure img { max-height: 80vh; object-fit: cover; }
+/* รูปเดี่ยว: ไม่เกิน 520px สูง · รูปแนวตั้งหดกว้างตามสัดส่วน วางกลาง ไม่เต็มคอลัมน์ */
+.ap .ap-content .md-figure > div { text-align: center; }
+.ap .ap-content .md-figure img { width: auto; max-width: 100%; max-height: min(520px, 70vh); margin: 0 auto; border-radius: 12px; }
 
 @media (hover: none) { .ap :is(.ap-share-btn, .ap-author-links a):not(.ok)::after { content: none !important; } }  /* จอสัมผัสไม่มี hover */
 
