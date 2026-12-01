@@ -35,7 +35,7 @@ The happiness of this trip started before we even left home. Like buying a lotte
 
 Hi, I’m "Tan" 👋🏻 My brother and I each carried one backpack and one phone as our compass for 6 days (1–6 May 2025): Taipei, Keelung, Sandiaoling, then south to Kaohsiung.
 
-![Map of Taiwan pinning the 6 places we went: Taipei, Keelung, Sandiaoling, Shifen, Jiufen and Kaohsiung](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/pin-map.webp?v=2 "Our 6 stops · Taipei to Kaohsiung in about 1.5 hours by HSR")
+![Map of Taiwan pinning the 6 places we went: Taipei, Keelung, Sandiaoling, Shifen, Jiufen and Kaohsiung](https://myfolio.tanplanet.work/blog/img/taiwan-6-days/pin-map.webp?v=3 "Our 6 stops · Taipei to Kaohsiung in about 1.5 hours by HSR")
 
 🪜 Shortcuts
 
