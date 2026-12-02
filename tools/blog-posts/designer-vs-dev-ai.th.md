@@ -76,7 +76,7 @@ Gen AI เหมือนกัน แต่เสียงตอบรับต
 
 **แล้วคนทั่วไปล่ะ**
 
-[Pew Research](https://www.pewresearch.org/short-reads/2025/09/17/from-political-speeches-to-songs-how-would-americans-react-if-they-found-out-ai-was-involved/) ถามคนอเมริกันกว่า 5,000 คนเมื่อกันยายน 2025 พบว่า 49% จะชอบภาพวาดน้อยลงถ้ารู้ว่าทำด้วย AI และที่น่าแปลกใจคือคนอายุต่ำกว่า 30 ตอบแบบนี้ถึง 66% ขณะที่[คนส่วนใหญ่อยากให้ AI ช่วย](https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/)พยากรณ์อากาศหรือพัฒนายา
+[Pew Research](https://www.pewresearch.org/short-reads/2025/09/17/from-political-speeches-to-songs-how-would-americans-react-if-they-found-out-ai-was-involved/) ถามคนอเมริกันกว่า 5,000 คนเมื่อกันยายน 2025 พบว่า 49% จะชอบภาพวาดน้อยลงถ้ารู้ว่าทำด้วย AI และที่น่าแปลกใจคือคนอายุต่ำกว่า 30 ตอบแบบนี้ถึง 66% ขณะที่คุณตาคุณยายวัย 65 ขึ้นไปตอบแค่ 36% คนรุ่นใหม่ที่โตมากับ AI กลับหวงงานศิลป์มากกว่า ขณะที่[คนส่วนใหญ่อยากให้ AI ช่วย](https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/)พยากรณ์อากาศหรือพัฒนายา
 
 คนรับ AI ในงานที่ต้องการผลลัพธ์ แต่ไม่รับในงานที่ต้องการความเป็นมนุษย์
 

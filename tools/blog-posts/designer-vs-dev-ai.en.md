@@ -76,7 +76,7 @@ So credit and consent aren’t only an artists’ problem. Developers just have 
 
 **And the general public?**
 
-[Pew Research](https://www.pewresearch.org/short-reads/2025/09/17/from-political-speeches-to-songs-how-would-americans-react-if-they-found-out-ai-was-involved/) asked over 5,000 Americans in September 2025: 49% would like a painting less if they learned AI made it — and surprisingly 66% of under-30s said so. Meanwhile [most people want AI to help](https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/) with weather forecasting or drug development.
+[Pew Research](https://www.pewresearch.org/short-reads/2025/09/17/from-political-speeches-to-songs-how-would-americans-react-if-they-found-out-ai-was-involved/) asked over 5,000 Americans in September 2025: 49% would like a painting less if they learned AI made it — and surprisingly 66% of under-30s said so, versus only 36% of people 65 and older. The generation that grew up with AI is the most protective of art. Meanwhile [most people want AI to help](https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/) with weather forecasting or drug development.
 
 People accept AI where results matter, and reject it where humanity matters.
 
