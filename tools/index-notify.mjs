@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process'
 
 const KEY = 'cbe555df5f595db58fac93b0d7b2e858' // ไฟล์ <KEY>.txt อยู่ที่ราก myfolio และ projects แล้ว
-const MYFOLIO = 'https://myfolio.tanplanet.work', PROJECTS = 'https://projects.tanplanet.work'
+export const MYFOLIO = 'https://myfolio.tanplanet.work', PROJECTS = 'https://projects.tanplanet.work'
 const SKIP = /(^|\/)(404|_draft-[^/]*|index\.framer-original)\.html$|^_case-src\/|^tools\//
 
 /** path ในรีโป → URL บนเว็บ · ไม่ใช่หน้าเว็บ = null */

@@ -1,7 +1,7 @@
 name: ตรวจ index หน้าใหม่ (Search Console)
 
-# ทุกเช้า 09:00 (ไทย) ถาม URL Inspection API ว่าหน้าที่เพิ่มครบ 3/7/14 วัน index แล้วหรือยัง · ยังไม่ = แจ้ง Telegram
-# ต้องมี secret GSC_SA_KEY (key ของ gsc-reader@tanplanet-seo.iam.gserviceaccount.com · สิทธิ์ Restricted ใน Search Console)
+# ทุกเช้า 09:00 (ไทย) ส่ง sitemap ให้ Google + ถาม URL Inspection API ว่าหน้าที่เพิ่มครบ 3/7/14 วัน index แล้วหรือยัง · ยังไม่ = แจ้ง Telegram
+# ต้องมี secret GSC_SA_KEY (key ของ gsc-reader@tanplanet-seo.iam.gserviceaccount.com · สิทธิ์ Full ใน Search Console — ต้อง Full ถึงส่ง sitemap ได้)
 on:
   schedule:
     - cron: '0 2 * * *'
