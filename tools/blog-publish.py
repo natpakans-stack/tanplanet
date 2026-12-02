@@ -32,6 +32,8 @@ def md_images(imgs) -> str:
     def tag(alt, src):
         src = src[len(SITE):] if src.startswith(SITE + "/") else src
         f = MF / src.split("?")[0].lstrip("/")
+        if src.split("?")[0].endswith(".mp4"):  # คลิปในแกลเลอรี = วนเงียบเล่นเอง แบบ live photo
+            return f'<video src="{esc(src)}" poster="{esc(re.sub(r"[.]mp4([?].*)?$", ".jpg", src))}" muted loop autoplay playsinline preload="metadata" aria-label="{esc(alt)}"></video>'
         wh = ' width="%d" height="%d"' % Image.open(f).size if src.startswith("/") and f.is_file() else ""
         return f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"{wh} />'
     # ![alt](คลิป.mp4 "คำบรรยาย") = วิดีโอ · โปสเตอร์ = ไฟล์ชื่อเดียวกัน .jpg · กฎเดียวกับ enhanceImages ใน tanplanet-cms
@@ -258,6 +260,8 @@ def selftest():
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
     v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
     assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" controls playsinline preload="none" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
+    g = md_to_html('![ค](/c.mp4)\n![ร](/r.webp)', [])
+    assert '<div class="md-gallery md-gallery--2"><video src="/c.mp4" poster="/c.jpg" muted loop autoplay playsinline' in g, g
     assert '<a href="https://x.com/a" target="_blank" rel="noopener">x</a>' in md_to_html('ดู [x](https://x.com/a)', []), 'link'
     assert '<td>1</td>' in md_to_html('| a | b |\n|---|---|\n| 1 | 2 |', []), 'table'
     assert '<blockquote class="ap-say">“ไปกันไหม”</blockquote>' in md_to_html('> “ไปกันไหม”', []), 'say bubble'
