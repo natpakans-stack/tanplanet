@@ -223,3 +223,9 @@
 .ap .ap-content .md-table th, .ap .ap-content .md-table td { padding: 12px 14px; border-bottom: 1px solid #E8E4DC; text-align: left; }
 .ap .ap-content .md-table th { font-weight: 700; background: #FFF1E6; }
 .ap .ap-content .md-table td:not(:first-child), .ap .ap-content .md-table th:not(:first-child) { text-align: center; font-weight: 700; }
+
+/* เครดิตภาพใต้แกลเลอรี: ย่อหน้าที่มีแต่ *ตัวเอียง* ต่อจาก .md-gallery */
+.ap .ap-content .md-gallery + p:has(> em:only-child) { margin-top: 8px; font-size: 13px; line-height: 1.5; color: #8a8a8a; }
+.ap .ap-content .md-gallery + p:has(> em:only-child) a { color: inherit; }
+.ap .ap-content .md-gallery:has(+ p > em:only-child) { margin-bottom: 0; }
+.ap .ap-content .md-gallery + p:has(> em:only-child) em { font-size: 13px; line-height: 1.5; color: #8a8a8a; }
