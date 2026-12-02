@@ -256,7 +256,7 @@ def build(slug, cards, lang="th"):
           "url": en_url if en else th_url, "mainEntityOfPage": en_url if en else th_url, "datePublished": card["added"],
           "image": f"{PROJ}/pj/covers/{slug}-{lang}-og.jpg", "genre": CAT.get(card["cat"], "Project"),
           "keywords": ", ".join(re.sub("<[^>]+>", "", t) for t in tags),
-          "author": {"@type": "Person", "name": "Natpakan Sirirat", "alternateName": "Tan", "url": "https://myfolio.tanplanet.work/about"},
+          "author": {"@type": "Person", "name": "Natpakan Sirirat", "alternateName": "Tan", "url": "https://myfolio.tanplanet.work/about", "sameAs": ["https://www.linkedin.com/in/natpakan/", "https://www.facebook.com/tan.natpakan", "https://www.instagram.com/npkant/", "https://medium.com/@tan.natpakan"]},
           "publisher": {"@type": "Person", "name": "Natpakan Sirirat", "url": "https://myfolio.tanplanet.work/"}}
     head_meta += f'<script type="application/ld+json">{_json.dumps(ld, ensure_ascii=False)}</script>'
     html_tag = re.search(r"<html[^>]*>", shell).group(0)            # data-wf-page/site — Webflow IX ต้องใช้ ไม่งั้น page-wrapper ค้าง opacity 0
