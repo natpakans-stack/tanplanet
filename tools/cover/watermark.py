@@ -11,4 +11,5 @@ layer = Image.new("RGBA", im.size, (0, 0, 0, 0)); layer.paste((255, 255, 255, 25
 al = layer.getchannel("A")
 shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(al.point(lambda v: int(v * 0.5)).filter(ImageFilter.GaussianBlur(max(2, lh // 10))))
 im.alpha_composite(shadow, (1, 1)); layer.putalpha(al.point(lambda v: int(v * 0.85))); im.alpha_composite(layer)
-im.convert("RGB").save(sys.argv[2], "WEBP", quality=84, method=6)
+out = im.convert("RGB")
+out.save(sys.argv[2], "JPEG", quality=85) if sys.argv[2].endswith(".jpg") else out.save(sys.argv[2], "WEBP", quality=84, method=6)

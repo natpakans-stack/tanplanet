@@ -125,7 +125,7 @@ def main(spec_path):
         old_seo = re.search(r'<meta content="([^"]*)" property="og:title"/>', t).group(1)
         t = t.replace(old_desc, esc(L["desc"])).replace(old_seo, esc(L["seo_title"]))
         t = re.sub(r"<title>[^<]*</title>", f"<title>{esc(L['seo_title'])}</title>", t, count=1)
-        t = t.replace(f"/blog/{TEMPLATE}", f"/blog/{slug}").replace(f"covers/{TEMPLATE}-og.jpg", f"covers/{slug}-og.jpg")
+        t = t.replace(f"/blog/{TEMPLATE}", f"/blog/{slug}").replace(f"covers/{TEMPLATE}-en-og.jpg", f"covers/{slug}-en-og.jpg").replace(f"covers/{TEMPLATE}-og.jpg", f"covers/{slug}-og.jpg")
         ld = re.search(r'(<script type="application/ld\+json" id="tp-page-ld">)(.*?)(</script>)', t, re.S)
         j = json.loads(ld.group(2)); j.update(headline=L["title"], description=L["desc"], datePublished=date)
         t = t.replace(ld.group(0), ld.group(1) + json.dumps(j, ensure_ascii=False) + ld.group(3))
@@ -144,7 +144,7 @@ def main(spec_path):
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
         if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
-            t = re.sub(r"article\.css\?v=\d+", "article.css?v=9", t)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=10", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
@@ -155,15 +155,17 @@ def main(spec_path):
             p = MF / page; s = p.read_text()
             if f"blog/{slug}.html" in s:
                 continue
-            card = card_values(s, TEMPLATE)
+            src = TEMPLATE if card_values(s, TEMPLATE) else (re.search(r'class="blog-post-wrapper"><a href="[^"]*blog/([a-z0-9-]+)\.html', s) or [None, None])[1]  # ต้นแบบหลุดจากหน้า → ใช้การ์ดใบแรก
+            card = card_values(s, src) if src else None
             if not card:
                 print("ไม่มีการ์ดต้นแบบ", page); continue
             tl = re.search(r'<h3 class="title blog-post">(.*?)</h3>', card).group(1)
             ex = re.search(r'<p class="paragraph blog-post">(.*?)</p>', card).group(1)
             cov = f"{slug}-en" if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists() else slug
-            new = (card.replace(f"blog/{TEMPLATE}.html", f"blog/{slug}.html").replace(f"covers/{TEMPLATE}-en.webp", f"covers/{cov}.webp").replace(f"covers/{TEMPLATE}.webp", f"covers/{cov}.webp")
+            new = (card.replace(f"blog/{src}.html", f"blog/{slug}.html").replace(f"covers/{src}-en.webp", f"covers/{cov}.webp").replace(f"covers/{src}.webp", f"covers/{cov}.webp")
                    .replace(tl, esc(L["title"])).replace(ex, esc(L["excerpt"])))
             new = re.sub(r'(class="bp-cover" src="[^"]*" alt=")[^"]*"', lambda m: m.group(1) + esc(alt_cover) + '"', new, count=1)
+            new = re.sub(r'(blog-category/)[a-z]+(\.html" class="blog-post-category">)[^<]*', lambda m: m.group(1) + sp["category"] + m.group(2) + (cat_th if lang == "th" else cat_en), new, count=1)  # ป้ายหมวดตามบทความ ไม่ใช่ของการ์ดต้นแบบ
             new = re.sub(r'<div class="blog-post-date">[^<]*</div>', f'<div class="blog-post-date">{EN_MONTH[mo - 1] if "index" in page else EN_MON[mo - 1]} {d}, {y}</div>', new, count=1)
             new = re.sub(r"<div>\d+</div><div>([\s\xa0])(นาที|min read)</div>", lambda m: f"<div>{mins}</div><div>{m.group(1)}{m.group(2)}</div>", new, count=1)  # ช่องว่างหน้า "นาที" เป็น NBSP
             first = s.index('<div role="listitem" class="w-dyn-item">', s.index(card) - 20000 if False else 0)
