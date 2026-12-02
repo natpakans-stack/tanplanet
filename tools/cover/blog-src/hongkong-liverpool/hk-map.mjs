@@ -77,7 +77,7 @@ ${home(M(P.hotel))}${label(M(P.hotel), 'ที่พัก', [0, 36, 'middle'], 
     card(4, DAY[3], 'วันที่ 4', 'กลับบ้าน', 'K11 MUSEA · M+ · รถบัส A21'),
   ].join('')
   return page(`<h3>4 วันในฮ่องกง <em>เราไปไหนบ้าง</em></h3><div class="sub">นอนจิมซาจุ่ยทั้ง 3 คืน · สีเส้น = วัน</div>
-<div class="map">${svg}</div><div class="g">${cards}</div>`)
+<div class="map">${svg}</div><div class="g">${cards}</div><div class="legend">ตำแหน่งโดยประมาณ · แผนที่ © OpenStreetMap contributors</div>`)
 }
 
 // ---------- รายวัน ----------
@@ -128,7 +128,7 @@ function dayMap(d, i) {
   }
   const svg = `<svg width="${W}" height="${d.H}" viewBox="0 0 ${W} ${d.H}">${land(V)}${mainR}${d.z ? '' : home(V(P.hotel))}${zoom}${d.z ? '' : zoomR}${pins}</svg>`
   return page(`<h3>${d.t} · <em>${d.h}</em></h3><div class="map">${svg}</div>
-<div class="legend"><span style="display:inline-flex;gap:6px;align-items:center">${'<svg width="30" height="30" viewBox="-15 -15 30 30">' + home([0, 0]) + '</svg>'} ที่พัก Ramada Hong Kong Grand</span><span>· ตำแหน่งโดยประมาณ</span></div>`, col)
+<div class="legend"><span style="display:inline-flex;gap:6px;align-items:center">${'<svg width="30" height="30" viewBox="-15 -15 30 30">' + home([0, 0]) + '</svg>'} ที่พัก Ramada Hong Kong Grand</span><span>· ตำแหน่งโดยประมาณ · แผนที่ © OpenStreetMap</span></div>`, col)
 }
 
 const out = [['hk-overview', overview()], ...DAYS.map((d, i) => [`hk-day${i + 1}`, dayMap(d, i)])]
