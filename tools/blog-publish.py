@@ -36,12 +36,12 @@ def md_images(imgs) -> str:
             return f'<video src="{esc(src)}" poster="{esc(re.sub(r"[.]mp4([?].*)?$", ".jpg", src))}" muted loop autoplay playsinline preload="metadata" aria-label="{esc(alt)}"></video>'
         wh = ' width="%d" height="%d"' % Image.open(f).size if src.startswith("/") and f.is_file() else ""
         return f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"{wh} />'
-    # ![alt](คลิป.mp4 "คำบรรยาย") = วิดีโอ · โปสเตอร์ = ไฟล์ชื่อเดียวกัน .jpg · กฎเดียวกับ enhanceImages ใน tanplanet-cms
+    # ![alt](คลิป.mp4 "คำบรรยาย") = วิดีโอเล่นเอง วนซ้ำ ไม่มีเสียง (ไม่มีปุ่ม ห้ามเปิดเสียง) · โปสเตอร์ = ไฟล์ชื่อเดียวกัน .jpg · กฎเดียวกับ enhanceImages ใน tanplanet-cms
     if len(imgs) == 1 and imgs[0][1].split("?")[0].endswith(".mp4"):
         (a, s, cap), = imgs
         s = s[len(SITE):] if s.startswith(SITE + "/") else s
         poster = re.sub(r"\.mp4(\?.*)?$", ".jpg", s)
-        return (f'<figure class="md-figure md-video w-richtext-align-fullwidth"><video src="{esc(s)}" poster="{esc(poster)}" controls playsinline preload="none" aria-label="{esc(a)}"></video>'
+        return (f'<figure class="md-figure md-video w-richtext-align-fullwidth"><video src="{esc(s)}" poster="{esc(poster)}" muted loop autoplay playsinline preload="metadata" aria-label="{esc(a)}"></video>'
                 + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>")
     if len(imgs) > 1:
         return f'<div class="md-gallery md-gallery--{min(len(imgs), 4)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
@@ -259,7 +259,7 @@ def selftest():
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
     v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
-    assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" controls playsinline preload="none" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
+    assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" muted loop autoplay playsinline preload="metadata" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
     assert 'md-gallery--4' in md_to_html('![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n![4](/4.webp)', []), 'strip'
     g = md_to_html('![ค](/c.mp4)\n![ร](/r.webp)', [])
     assert '<div class="md-gallery md-gallery--2"><video src="/c.mp4" poster="/c.jpg" muted loop autoplay playsinline' in g, g
