@@ -137,7 +137,7 @@ def build(slug, lang, info):
     # หน้านี้ใช้คอมโพเนนต์กลาง (ตาราง ledger ฯลฯ)
     page = page.replace("</head>", "<style>.pj-view{margin:20px 0 0}</style></head>", 1)
     if "components.css" not in page:
-        page = page.replace("</head>", '<link rel="stylesheet" href="/components.css?v=12"/></head>', 1)
+        page = page.replace("</head>", '<link rel="stylesheet" href="/components.css?v=21"/></head>', 1)
     # ลิงก์บทความที่ติดมากับเปลือกหน้าบล็อก (./<slug>.html) ชี้ผิดโฟลเดอร์เมื่ออยู่ใน /project/ → ชี้ /blog/<slug>
     page = re.sub(r'href="\./([a-z0-9-]+)\.html"', lambda m: f'href="{"/en" if en else ""}/blog/{m.group(1)}"' if (MF / "blog" / f"{m.group(1)}.html").exists() else m.group(0), page)
     out.write_text(page)

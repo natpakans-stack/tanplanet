@@ -28,11 +28,11 @@
 :is(.cs, .tp-doc) :is(.shot-pair, figure.shot.shot-pair) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--c-gap); align-items: start; }
 :is(.cs, .tp-doc) .shot .zoom-hint { margin-left: 6px; color: var(--tp-text-4); font-size: 13px; }
 
-/* 4 · คำพูด (quote-block) = หน้าตาเดียวกับคำโปรยหัวบทความ (blockquote.ap-lead): เส้นซ้ายดำหนา · เครื่องหมาย “ ใหญ่ · ตัวหนา */
-:is(.cs, .tp-doc) .quote-block { margin: 32px 0; padding: 0 0 0 20px; border-left: 4px solid var(--tp-text); background: none; border-radius: 0; }
-:is(.cs, .tp-doc) .quote-block::before { content: "\201C"; display: block; font-size: 56px; line-height: .8; font-weight: 700; color: var(--tp-text); }
-:is(.cs, .tp-doc) .quote-block p { margin: 8px 0 0; font-size: 19px; line-height: 1.7; font-weight: 600; color: var(--tp-text); }
-:is(.cs, .tp-doc) .quote-block .author { margin-top: 10px; font-size: 14px; font-weight: 400; color: var(--tp-text-3); }
+/* 4 · คำพูด (quote-block) = บับเบิลส้มแบบเดียวกับคำพูดในบทความบล็อก (blog/article.css) */
+:is(.cs, .tp-doc) .quote-block { width: fit-content; max-width: 88%; margin: 28px 0; padding: 14px 22px; border: 0; border-radius: 22px 22px 22px 6px; background: #FFF1E6; }
+:is(.cs, .tp-doc) .quote-block + .quote-block { margin: -14px 0 28px auto; border-radius: 22px 22px 6px 22px; background: #FFE0C7; }
+:is(.cs, .tp-doc) .quote-block p { margin: 0; font-size: 19px; line-height: 1.55; font-weight: 600; color: var(--tp-text); }
+:is(.cs, .tp-doc) .quote-block .author { margin-top: 8px; font-size: 14px; font-weight: 400; color: var(--tp-text-3); }
 
 /* 5 · กล่องบทเรียน/หมายเหตุ (learning-card · .note · .ok) */
 :is(.cs, .tp-doc) .learning-card { margin: 32px 0; padding: 20px 24px; border: 1px solid var(--tp-border); border-radius: var(--c-radius); background: var(--tp-surface-2); }
@@ -107,8 +107,7 @@
 :is(.cs, .tp-doc) code { overflow-wrap: anywhere; word-break: break-word; }  /* โค้ดยาวในบรรทัดไม่ดันจอมือถือ */
 
 /* บทความบล็อก myfolio (.ap-content) ใช้คอมโพเนนต์ชุดเดียวกัน: คำพูด · ภาพ+คำบรรยาย · ตาราง */
-.ap-content blockquote:not(.ap-lead) { margin: 32px 0; padding: 0 0 0 20px; border-left: 4px solid var(--tp-text); background: none; font-size: 19px; line-height: 1.7; font-weight: 600; color: var(--tp-text); font-style: normal; }
-.ap-content blockquote:not(.ap-lead)::before { content: "\201C"; display: block; font-size: 56px; line-height: .8; font-weight: 700; color: var(--tp-text); }
+/* คำพูดในบทความบล็อก = บับเบิลส้ม (blog/article.css) */
 .ap-content figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--tp-text-3); text-align: left; }
 .ap-content table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
 .ap-content table th { padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 500; color: var(--tp-text-4); border-bottom: 1px solid var(--tp-border-strong); }
