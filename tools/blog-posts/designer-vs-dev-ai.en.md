@@ -114,6 +114,18 @@ Thai programming YouTuber นายอาร์ม (@castby9arm) quote-tweeted w
 
 Research backs him up: [code stylometry](https://arxiv.org/abs/1512.08546) can identify the author of code with 96% accuracy among 100 programmers. Code has handwriting too — most people just can’t see it.
 
+He later made a 20-minute video, [“สาย Art ทะเลาะกับ AI Bros”](https://youtu.be/ffMCro3DJ2A) (Thai, roughly “Art people vs. AI bros”), taking the same original post apart point by point. He uses AI to write code every day, yet he also opposes generating art with it. Here are his five points.
+
+- **First, ask yourself what you are angry about.** If training on public-domain work, like the original Mickey Mouse, still feels wrong, the issue isn’t copyright. It’s human expression.
+- **Training isn’t so different from learning.** We watch teachers, read books, borrow strokes we like and blend them into our own style. AI does the same, “it just cheats, because it never sleeps.” A clearly distinctive style like Ghibli or Naruto is a different story: he calls that wrong, and thinks artists should be able to opt out by law.
+- **The fights come from disrespect.** Someone tells a kid who is still learning to draw, “AI did this in 2 seconds and it’s better than yours,” and the art side ends up lumping everyone who uses AI together.
+- **Slop looks the same on both sides.** Artists spot extra fingers and warped patterns instantly; developers spot code that looks fine until you open it up. If someone is happy with that quality for their own use, that’s their business, but when it breaks, “don’t call me.”
+- **Fight for what’s right, and plan your way out at the same time.** Developers step back to design systems and let AI implement. For art, he admits he doesn’t know what that step is, only that professionals who use AI as a tool and verify everything produce work nobody can tell was AI-assisted.
+
+> “Use AI carelessly and you get slop. If you want something really good, hire someone who’s good.”
+
+That last point matches my daily work in design: the people who can tell what is slop are the ones AI can’t replace yet.
+
 > “The line isn’t code versus pictures. It’s whether the work is paid for its result, or for the person who made it.”
 
 ## 3. The developer world: everything is text, everything connects
