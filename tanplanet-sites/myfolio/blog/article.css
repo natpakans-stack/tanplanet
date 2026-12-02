@@ -184,11 +184,11 @@
 /* แกลเลอรี: รูปหลายรูปติดกันใน markdown (blog-publish.py md_images · ตรงกับพรีวิวหลังบ้าน) — 2/3 คอลัมน์ ครอปสี่เหลี่ยมจัตุรัส */
 .ap .ap-content .md-gallery { display: grid; gap: 8px; margin: 40px 0; }
 .ap .ap-content .md-gallery--2 { grid-template-columns: repeat(2, 1fr); }
-.ap .ap-content .md-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+.ap .ap-content .md-gallery :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
 /* คอลลาจ 3 รูป: รูปแรกใหญ่ซ้าย 2 แถว + 2 รูปเล็กซ้อนขวา */
 .ap .ap-content .md-gallery--3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 3; }
-.ap .ap-content .md-gallery--3 img { aspect-ratio: auto; height: 100%; }
-.ap .ap-content .md-gallery--3 img:first-child { grid-row: span 2; }
+.ap .ap-content .md-gallery--3 :is(img, video) { aspect-ratio: auto; height: 100%; }
+.ap .ap-content .md-gallery--3 :is(img, video):first-child { grid-row: span 2; }
 /* รูปเดี่ยวแนวตั้งไม่ให้สูงเกินจอ */
 /* รูปเดี่ยว: ไม่เกิน 520px สูง · รูปแนวตั้งหดกว้างตามสัดส่วน วางกลาง ไม่เต็มคอลัมน์ */
 .ap .ap-content .md-figure > div { text-align: center; }
