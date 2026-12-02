@@ -34,6 +34,13 @@ def md_images(imgs) -> str:
         f = MF / src.split("?")[0].lstrip("/")
         wh = ' width="%d" height="%d"' % Image.open(f).size if src.startswith("/") and f.is_file() else ""
         return f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"{wh} />'
+    # ![alt](คลิป.mp4 "คำบรรยาย") = วิดีโอ · โปสเตอร์ = ไฟล์ชื่อเดียวกัน .jpg · กฎเดียวกับ enhanceImages ใน tanplanet-cms
+    if len(imgs) == 1 and imgs[0][1].split("?")[0].endswith(".mp4"):
+        (a, s, cap), = imgs
+        s = s[len(SITE):] if s.startswith(SITE + "/") else s
+        poster = re.sub(r"\.mp4(\?.*)?$", ".jpg", s)
+        return (f'<figure class="md-figure md-video w-richtext-align-fullwidth"><video src="{esc(s)}" poster="{esc(poster)}" controls playsinline preload="none" aria-label="{esc(a)}"></video>'
+                + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>")
     if len(imgs) > 1:
         return f'<div class="md-gallery md-gallery--{min(len(imgs), 3)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
     (a, s, cap), = imgs
@@ -249,6 +256,8 @@ def selftest():
     h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
+    assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" controls playsinline preload="none" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
     assert '<a href="https://x.com/a" target="_blank" rel="noopener">x</a>' in md_to_html('ดู [x](https://x.com/a)', []), 'link'
     assert '<td>1</td>' in md_to_html('| a | b |\n|---|---|\n| 1 | 2 |', []), 'table'
     assert '<blockquote class="ap-say">“ไปกันไหม”</blockquote>' in md_to_html('> “ไปกันไหม”', []), 'say bubble'
