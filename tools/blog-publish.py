@@ -135,7 +135,7 @@ def main(spec_path):
         body = md_to_html((ROOT / L["md"]).read_text() if not Path(L["md"]).is_absolute() else Path(L["md"]).read_text(), figs[lang])
         t = t[:a] + body + t[b:]
         if "md-gallery" in body:  # แกลเลอรีใช้ CSS ใหม่ใน article.css → ดึงเวอร์ชันใหม่ (หน้าเก่าไม่ต้องแตะ)
-            t = re.sub(r"article\.css\?v=\d+", "article.css?v=8", t)
+            t = re.sub(r"article\.css\?v=\d+", "article.css?v=9", t)
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)

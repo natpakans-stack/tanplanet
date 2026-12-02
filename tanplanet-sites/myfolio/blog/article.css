@@ -50,9 +50,12 @@
 .ap .ap-content figure { margin: 40px 0; }
 .ap .ap-content figure img { border-radius: 12px; }
 .ap .ap-content figcaption { margin-top: 12px; font-size: 14px; color: var(--text-color); text-align: center; }
-.ap .ap-content blockquote { margin: 40px 0; padding: 4px 0 4px 24px; border: 0; border-left: 5px solid var(--accent-color); color: var(--primary-color); font-size: 20px; line-height: 1.6; font-family: inherit; max-width: none; }
-.ap .ap-content blockquote.ap-lead { margin: 0 0 40px; padding: 0 0 0 20px; }
-.ap-quote { display: block; color: var(--accent-color); font-size: 56px; line-height: .8; font-weight: 700; }
+/* คำพูดทุกแบบ (คำโปรยหัวบทความ .ap-lead · blockquote ทั่วไป · .ap-say) = บับเบิลส้มแบบเดียวกัน — ผู้ใช้ 2 ธ.ค. 2026 */
+.ap .ap-content blockquote { width: fit-content; max-width: 88%; margin: 28px 0; padding: 14px 22px; border: 0; border-radius: 22px 22px 22px 6px; background: #FFF1E6; color: var(--tp-text); font-size: 19px; font-weight: 600; line-height: 1.55; font-style: normal; font-family: inherit; }
+.ap .ap-content blockquote + blockquote { margin: -14px 0 28px auto; border-radius: 22px 22px 6px 22px; background: #FFE0C7; } /* คนตอบ = ชิดขวา */
+.ap .ap-content blockquote.ap-lead { margin: 0 0 40px; }
+.ap .ap-content blockquote p { margin: 0; }
+.ap .ap-content blockquote::before, .ap-quote { display: none; content: none; }
 
 /* สารบัญ — กล่องเส้นขอบ หัวข้อกลาง bullet สีแบรนด์ */
 .ap .ap-toc { margin: 0 0 48px; padding: 20px 40px; border: 1px solid var(--divider-color); border-radius: 12px; background: var(--secondary-color); }
@@ -214,9 +217,7 @@
 .ap-content .ap-toc-list a:hover { color: var(--accent-color, #E2572B); text-decoration-color: currentColor; }
 
 /* บับเบิลคำพูด: > “…” ใน markdown — คั่นจังหวะไม่ให้อ่านเป็นพืด · สองบับเบิลติดกัน = บทสนทนา (อันที่สองชิดขวา) */
-.ap .ap-content blockquote.ap-say { width: fit-content; max-width: 88%; margin: 28px 0; padding: 14px 22px; border: 0; border-radius: 22px 22px 22px 6px; background: #FFF1E6; color: var(--tp-text); font-size: 19px; font-weight: 600; line-height: 1.55; }
-.ap .ap-content blockquote.ap-say + blockquote.ap-say { margin: -14px 0 28px auto; border-radius: 22px 22px 6px 22px; background: #FFE0C7; }
-.ap .ap-content blockquote.ap-say::before { content: none; }
+/* .ap-say = บับเบิลแบบเดียวกับ blockquote ทุกตัว (กฎด้านบน) */
 /* ตาราง markdown (| a | b |) */
 .ap .ap-content .md-table { margin: 32px 0; overflow-x: auto; }
 .ap .ap-content .md-table table { width: 100%; border-collapse: collapse; font-size: 17px; }
