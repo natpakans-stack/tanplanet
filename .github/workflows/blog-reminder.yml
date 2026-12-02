@@ -1,0 +1,33 @@
+# เตือนเขียนบล็อกเที่ยว เข้า Telegram Tan's Tasks (ผู้ใช้ขอ 2 ธ.ค. 2026)
+# จันทร์ 7 ธ.ค. 2026 09:00 ไทย · cron ไม่มีปี → เช็กปีในขั้นตอน
+# ponytail: ใช้ครั้งเดียว — ลบไฟล์นี้หลังเตือนแล้ว
+on:
+  schedule:
+    - cron: '0 2 7 12 *'
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: send
+        env:
+          TOKEN: ${{ secrets.TASKS_BOT_TOKEN }}
+          CHAT: ${{ secrets.TASKS_CHAT_ID }}
+          THREAD: ${{ secrets.TASKS_ALERT_THREAD }}
+        run: |
+          [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%Y)" != 2026 ] && exit 0
+          TEXT=$(cat <<'EOF'
+          ✈️ <b>เตือน: สัปดาห์นี้เขียนบล็อกเที่ยวกัน</b>
+
+          1. ฮ่องกง "หงส์แพ้ ฮ่องกงชนะ" — ร่างกับปกพร้อมใน CMS แล้ว รอเล่า 32 ข้อ
+          https://tanplanet.work/admin/posts/cmx69r7000001l207r6effarn
+          2. เวียดนาม · จีน · มาเลเซีย (หลายเมือง) — ส่งโฟลเดอร์รูป + แผนเที่ยวมาให้ Claude ได้เลย
+
+          เก็บเป็นสต็อกก่อน ยังไม่ต้องรีบลง
+          EOF
+          )
+          curl -fsS "https://api.telegram.org/bot$TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" --data-urlencode "message_thread_id=$THREAD" \
+            --data-urlencode "parse_mode=HTML" --data-urlencode "disable_web_page_preview=true" \
+            --data-urlencode "text=$TEXT" > /dev/null
