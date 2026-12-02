@@ -44,7 +44,7 @@ def md_images(imgs) -> str:
         return (f'<figure class="md-figure md-video w-richtext-align-fullwidth"><video src="{esc(s)}" poster="{esc(poster)}" controls playsinline preload="none" aria-label="{esc(a)}"></video>'
                 + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>")
     if len(imgs) > 1:
-        return f'<div class="md-gallery md-gallery--{min(len(imgs), 3)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
+        return f'<div class="md-gallery md-gallery--{min(len(imgs), 4)}">' + "".join(tag(a, s) for a, s, _ in imgs) + "</div>"
     (a, s, cap), = imgs
     return f'<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div>{tag(a, s)}</div>' + (f"<figcaption>{esc(cap)}</figcaption>" if cap else "") + "</figure>"
 
@@ -260,6 +260,7 @@ def selftest():
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
     v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
     assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" controls playsinline preload="none" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
+    assert 'md-gallery--4' in md_to_html('![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n![4](/4.webp)', []), 'strip'
     g = md_to_html('![ค](/c.mp4)\n![ร](/r.webp)', [])
     assert '<div class="md-gallery md-gallery--2"><video src="/c.mp4" poster="/c.jpg" muted loop autoplay playsinline' in g, g
     assert '<a href="https://x.com/a" target="_blank" rel="noopener">x</a>' in md_to_html('ดู [x](https://x.com/a)', []), 'link'

@@ -189,6 +189,10 @@
 .ap .ap-content .md-gallery--3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 3; }
 .ap .ap-content .md-gallery--3 :is(img, video) { aspect-ratio: auto; height: 100%; }
 .ap .ap-content .md-gallery--3 :is(img, video):first-child { grid-row: span 2; }
+/* แถบฟิล์ม 4 เฟรม (เฟรมจากคลิปเล่าต่อกัน) · มือถือ 2×2 */
+.ap .ap-content .md-gallery--4 { grid-template-columns: repeat(4, 1fr); }
+.ap .ap-content .md-gallery--4 :is(img, video) { aspect-ratio: 9 / 16; }
+@media (max-width: 640px) { .ap .ap-content .md-gallery--4 { grid-template-columns: repeat(2, 1fr); } }
 /* รูปเดี่ยวแนวตั้งไม่ให้สูงเกินจอ */
 /* รูปเดี่ยว: ไม่เกิน 520px สูง · รูปแนวตั้งหดกว้างตามสัดส่วน วางกลาง ไม่เต็มคอลัมน์ */
 .ap .ap-content .md-figure > div { text-align: center; }
