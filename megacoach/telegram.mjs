@@ -109,13 +109,14 @@ export function toTelegram(msg) {
 }
 
 // กลุ่ม "Mega Coach" (Topics) 30 พ.ย.: ข้อความเข้าห้องตามหมวด · ไม่มี TELEGRAM_GROUP_ID = แชตส่วนตัวเดิม
-// ห้อง: brief บรีฟเช้า · signal สัญญาณ/ต้องตัดสินใจ · report พอร์ต/รายงาน · life ชีวิต/สุขภาพ · system ระบบ/ด่วน · coach คุยกับโค้ช
+// ห้อง: brief บรีฟเช้า · signal สัญญาณ/ต้องตัดสินใจ · report พอร์ต/รายงาน/statement · life ชีวิต/สุขภาพ · system ระบบ/ด่วน · coach คุยกับโค้ช
 // สคริปต์บน box ส่ง room เอง · การ์ดจาก routine (outbox) ใช้ m.room หรือเดาจากหัวการ์ด
 export function guessRoom(m) {
   const t = `${m.altText || ""} ${m.type === "text" ? m.text : ""}`;
   if (/ล้ม|ไม่สำเร็จ|security|Security|push|deploy/.test(t)) return "system";
   if (/สรุปพอร์ต|ประจำเดือน|Monthly/i.test(t)) return "report";
-  if (/ทำฟัน|รพ\.|สุขภาพ|Statement|statement|ประกัน/.test(t)) return "life";
+  if (/Statement|statement|e-Statement/.test(t)) return "report";
+  if (/ทำฟัน|รพ\.|สุขภาพ|ประกัน/.test(t)) return "life";
   if (/DCA|RMF|สัญญาณ|scalp|SEI|cooldown|ขยับแรง|โซนเข้า|entry/i.test(t)) return "signal";
   return "brief";
 }
@@ -159,6 +160,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.assert(guessRoom({ type: "text", text: "⚠️ MegaCoach: publish levels push ไม่สำเร็จ" }) === "system");
     console.assert(guessRoom({ type: "flex", altText: "🔎 STOCK SCREEN คัดหุ้นวันนี้" }) === "brief");
     console.assert(guessRoom({ type: "flex", altText: "🎓 SEI พ้น cooldown" }) === "signal");
+    console.assert(guessRoom({ type: "text", text: "📄 อ่าน statement ใหม่แล้ว" }) === "report");
     console.assert(JSON.stringify(forGroup([[{ text: "a", web_app: { url: "https://x" } }]])) === JSON.stringify([[{ text: "a", url: "https://x" }]]));
     console.log("ok");
   } else if (a === "--chatid") {
