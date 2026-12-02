@@ -88,6 +88,8 @@ One viral Thai tweet by @_kaewmung asked:
 
 Thai programming YouTuber นายอาร์ม (@castby9arm) quote-tweeted with a blunt reply: you only survive because the professor is lazy. Nearly half a million people saw it.
 
+![นายอาร์ม (@castby9arm) quote-tweeting @_kaewmung about code having no brushstrokes](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/tweet-castby9arm.webp "Screenshot from X, 9 November: 5.4K reposts, 6.2K likes, 476K views")
+
 Research backs him up: [code stylometry](https://arxiv.org/abs/1512.08546) can identify the author of code with 96% accuracy among 100 programmers. Code has handwriting too — most people just can’t see it.
 
 > “The line isn’t code versus pictures. It’s whether the work is paid for its result, or for the person who made it.”
