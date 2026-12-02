@@ -239,11 +239,10 @@ def relink():
         local = [p for p in posts if p["local"]]
         for me in local:
             f = MF / f"{pre}blog/{me['slug']}.html"; t = f.read_text()
+            # ponytail: บทความล่าสุด 5 เรื่อง ไม่รวมเรื่องที่อ่านอยู่ (แทนสั่ง 2 ธ.ค. 2026)
             rank = '<ol class="ap-rank">' + "".join(
-                (f'<li><div class="ap-rank-item is-current" aria-current="page"><span class="ap-rank-thumb"><img src="{p["cover"]}" alt="" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span><span class="ap-rank-title"><span class="ap-rank-t">{p["title"]}</span><span class="ap-rank-now">{"กำลังอ่านเรื่องนี้" if lang == "th" else "Reading now"}</span></span></div></li>'
-                 if p is me else
-                 f'<li><a href="./{p["href"]}" class="ap-rank-item"><span class="ap-rank-thumb"><img src="{p["cover"]}" alt="{p["alt"]}" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span><span class="ap-rank-title"><span class="ap-rank-t">{p["title"]}</span></span></a></li>')
-                for n, p in enumerate(local, 1)) + "</ol>"
+                f'<li><a href="./{p["href"]}" class="ap-rank-item"><span class="ap-rank-thumb"><img src="{p["cover"]}" alt="{p["alt"]}" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span><span class="ap-rank-title"><span class="ap-rank-t">{p["title"]}</span></span></a></li>'
+                for n, p in enumerate([p for p in local if p is not me][:5], 1)) + "</ol>"
             t = re.sub(r'<ol class="ap-rank">.*?</ol>', lambda m: rank, t, count=1, flags=re.S)
             i = posts.index(me); nxt, prv = posts[i - 1], posts[(i + 1) % len(posts)]  # ถัดไป = ใหม่กว่า · ก่อนหน้า = เก่ากว่า (วนรอบ)
             lab = ("← บทความก่อนหน้า", "บทความถัดไป →") if lang == "th" else ("← Previous article", "Next article →")

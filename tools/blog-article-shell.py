@@ -101,10 +101,8 @@ def convert(p, posts):
 
     side = ('<aside class="ap-side"><div class="ap-side-inner"><section class="ap-widget" aria-labelledby="ap-latest-h">'
             '<h2 id="ap-latest-h" class="ap-widget-title"><span>บทความล่าสุด</span></h2><ol class="ap-rank">' + "".join(
-                (f'<li><div class="ap-rank-item is-current" aria-current="page">' if o["slug"] == me["slug"] else f'<li><a href="./{o["slug"]}" class="ap-rank-item">') +
-                f'<span class="ap-rank-thumb"><img src="{o["thumb"]}" alt="" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span>'
-                f'<span class="ap-rank-title">{esc(o["title"])}' + ('<span class="ap-rank-now">กำลังอ่านเรื่องนี้</span>' if o["slug"] == me["slug"] else "") + "</span>" +
-                ("</div></li>" if o["slug"] == me["slug"] else "</a></li>") for n, o in enumerate(posts, 1)) + "</ol></section></div></aside>")
+                f'<li><a href="./{o["slug"]}" class="ap-rank-item"><span class="ap-rank-thumb"><img src="{o["thumb"]}" alt="" loading="lazy" width="112" height="63"><span class="ap-rank-no" aria-hidden="true">{n}</span></span>'
+                f'<span class="ap-rank-title">{esc(o["title"])}</span></a></li>' for n, o in enumerate([o for o in posts if o["slug"] != me["slug"]][:5], 1)) + "</ol></section></div></aside>")
 
     band = ('<div class="ap-band"><div class="ap-container"><header class="ap-head"><div class="ap-tags">'
             f'<a href="{me["cat_href"]}" class="ap-tag">{esc(me["cat"])}</a><a href="../blog" class="ap-tag ap-tag--ghost">บทความ</a></div>'
