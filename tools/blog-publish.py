@@ -178,7 +178,44 @@ def main(spec_path):
         line = f"- [{sp['th']['title']}]({SITE}/blog/{slug}): {sp['th']['excerpt']}\n"
         i = tx.index(f"- [", tx.index(f"{SITE}/blog/") - 200); tx = tx[:i] + line + tx[i:]; ll.write_text(tx); print("llms.txt")
 
+    today = __import__("datetime").date.today().isoformat()
+    x = sm.read_text(); x2 = re.sub(rf"(<loc>{re.escape(SITE)}/(?:en/)?blog/{slug}</loc><lastmod>)[^<]*", rf"\g<1>{today}", x)
+    if x2 != x: sm.write_text(x2); print("sitemap lastmod", today)
     relink()
+    seo((slug, today))
+
+
+ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>'
+
+
+def seo(modified=None):
+    """ทุกหน้าของ myfolio: meta robots (Google Discover โชว์รูปใหญ่) · ทุกบทความ: dateModified + BreadcrumbList · ทำซ้ำได้"""
+    for p in MF.rglob("*.html"):
+        t = o = p.read_text()
+        if "<head" in t and 'name="robots"' not in t:
+            t = t.replace("</title>", "</title>" + ROBOTS, 1)
+        rel = p.relative_to(MF).as_posix()
+        m = re.fullmatch(r"(en/)?blog/([^/]+)\.html", rel)
+        ld = re.search(r'(<script type="application/ld\+json" id="tp-page-ld">)(.*?)(</script>)', t, re.S)
+        if m and ld:
+            pre, slug = m.group(1) or "", m.group(2)
+            j = json.loads(ld.group(2))
+            if modified and modified[0] == slug:
+                j["dateModified"] = modified[1]
+            j.setdefault("dateModified", j.get("datePublished"))
+            t = t.replace(ld.group(0), ld.group(1) + json.dumps(j, ensure_ascii=False) + ld.group(3))
+            th = not pre
+            tag = re.search(r'<div class="ap-tags"><a href="\.\./blog-category/([^"]+)\.html" class="ap-tag">([^<]+)</a>', t)
+            crumbs = [("หน้าแรก" if th else "Home", f"{SITE}/{pre}".rstrip("/")), ("บล็อก" if th else "Blog", f"{SITE}/{pre}blog")]
+            if tag:
+                crumbs.append((html.unescape(tag.group(2)), f"{SITE}/{pre}blog-category/{tag.group(1)}"))
+            crumbs.append((j.get("headline", slug), f"{SITE}/{pre}blog/{slug}"))
+            bc = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}, ensure_ascii=False)
+            tagb = f'<script type="application/ld+json" id="tp-crumb-ld">{bc}</script>'
+            t = re.sub(r'<script type="application/ld\+json" id="tp-crumb-ld">.*?</script>', lambda _: tagb, t, count=1, flags=re.S) if 'id="tp-crumb-ld"' in t else t.replace(ld.group(3), ld.group(3) + tagb, 1)
+        if t != o:
+            p.write_text(t)
 
 
 def relink():
@@ -221,4 +258,4 @@ def selftest():
 
 
 if __name__ == "__main__":
-    {"--relink": relink, "--selftest": selftest}.get(sys.argv[1], lambda: main(sys.argv[1]))()
+    {"--relink": relink, "--seo": seo, "--selftest": selftest}.get(sys.argv[1], lambda: main(sys.argv[1]))()
