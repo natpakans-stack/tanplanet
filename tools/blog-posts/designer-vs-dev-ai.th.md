@@ -41,12 +41,22 @@
 
 ส่วนอีกฝั่ง Sundar Pichai CEO ของ Google [บอกนักลงทุน](https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2024/)ตั้งแต่ปลายปี 2024 ว่าโค้ดใหม่มากกว่าหนึ่งในสี่ของ Google เขียนโดย AI แล้ววิศวกรตรวจ ไม่มีใครออกมาบอกว่านั่นคือการดูถูกชีวิต
 
+![ฮายาโอะ มิยาซากิ ถือไมค์บนเวที](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/miyazaki.webp)
+![ซุนดาร์ พิชัย CEO ของ Google](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/pichai.webp)
+
+*ภาพ: [Natasha Baucas](https://commons.wikimedia.org/wiki/File:HayaoMiyazakiCCJuly09.jpg) (CC BY 2.0) · [Lukasz Kobus / European Commission](https://commons.wikimedia.org/wiki/File:Sundar_Pichai_-_2023_%28cropped%29.jpg) (CC BY 4.0) ผ่าน Wikimedia Commons*
+
 Gen AI เหมือนกัน แต่เสียงตอบรับตรงข้ามกัน ลองแยกดูทีละกลุ่ม
 
 **ผู้นำบริษัทเทค: โค้ดคือผลผลิต**
 
 - Jensen Huang CEO ของ NVIDIA [พูดบนเวที World Governments Summit](https://blogs.nvidia.com/blog/world-governments-summit/) ปี 2024 ว่า “everybody in the world is now a programmer” เพราะภาษาคนกลายเป็น interface ตัวใหม่ โค้ดเป็นแค่ทางผ่าน
 - Dario Amodei CEO ของ Anthropic [คาดไว้เมื่อมีนาคม 2025](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) ว่า AI จะเขียนโค้ดราว 90% แต่ “the programmer still needs to specify” งานถูกแยกเป็นคนกำหนด กับเครื่องลงมือ
+
+![เจนเซน หวง CEO ของ NVIDIA](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/huang.webp)
+![ดาริโอ อโมเดอี CEO ของ Anthropic บนเวที TechCrunch Disrupt](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/amodei.webp)
+
+*ภาพ: [Anders Eidesvik](https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_010_%28cropped%29.jpg) (CC BY 4.0) · [TechCrunch](https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_02.jpg) (CC BY 2.0) ผ่าน Wikimedia Commons*
 
 เหตุผลเบื้องหลังเหมือนกันหมด คนจ่ายเงินเพื่อให้ซอฟต์แวร์ทำงาน ใครพิมพ์ไม่สำคัญ ขอแค่มีคนตรวจ
 
@@ -55,6 +65,12 @@ Gen AI เหมือนกัน แต่เสียงตอบรับต
 - Ted Chiang นักเขียนไซไฟที่ได้รางวัลมาแทบทุกเวที เขียนไว้ใน [The New Yorker](https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art) ว่า “art is something that results from making a lot of choices.” และยอมรับเองว่าอีเมลหรือรายงานไม่ได้ถูกคาดหวังแบบนั้น ผมว่านี่คือประโยคที่อธิบายความต่างได้ตรงที่สุด
 - Nick Cave ตอบแฟนที่ส่งเพลงซึ่ง ChatGPT แต่ง “ในสไตล์ Nick Cave” มาให้ ใน [The Red Hand Files](https://www.theredhandfiles.com/chat-gpt-what-do-you-think/) ว่ามันคือ “a grotesque mockery of what it is to be human” เพราะเพลงเกิดจากความทุกข์ของคนที่ผ่านมันมาจริง
 - Kazuo Ishiguro วง Radiohead และศิลปินอีกนับหมื่นคน[ร่วมลงชื่อ](https://www.theartnewspaper.com/2024/10/24/artists-statement-opposing-artificial-intelligence-content-scraping)ว่าการเอางานไปเทรนโดยไม่ขออนุญาตคือภัยต่อปากท้องคนทำงานสร้างสรรค์
+
+![นิก เคฟ บนเวทีคอนเสิร์ต](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/cave.webp)
+![เท็ด เชียง นักเขียนไซไฟ หน้าชั้นหนังสือ](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/chiang.webp)
+![คาซูโอะ อิชิงุโระ ที่สตอกโฮล์ม](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/ishiguro.webp)
+
+*ภาพ: [Raph_PH](https://commons.wikimedia.org/wiki/File:Nick_Cave_%282021%29.jpg) (CC BY 2.0) · [Arturo Villarrubia](https://commons.wikimedia.org/wiki/File:Chiang%2C_Ted_%28Villarrubia%29_%28cropped%29.jpg) (CC BY-SA 2.0) · [Frankie Fouganthin](https://commons.wikimedia.org/wiki/File:Kazuo_Ishiguro_in_Stockholm_2017_02.jpg) (CC BY-SA 4.0) ผ่าน Wikimedia Commons*
 
 > “ศิลปินไม่ได้กลัวเครื่องมือ เขากลัวถูกเอาตัวตนไปใช้โดยไม่มีใครถาม”
 
@@ -66,6 +82,12 @@ Gen AI เหมือนกัน แต่เสียงตอบรับต
 - Simon Willison [ขีดเส้นไว้ชัด](https://simonwillison.net/2025/Mar/19/vibe-coding/) ถ้าคุณตรวจและอธิบายโค้ดที่ AI เขียนได้ นั่นไม่ใช่ vibe coding มันคือการพัฒนาซอฟต์แวร์ธรรมดา
 - Daniel Stenberg ผู้ดูแล curl เจอรายงานบั๊กปลอมที่ AI เขียนจน[บ่นว่า](https://www.theregister.com/2025/05/07/curl_ai_bug_reports/) “We are effectively being DDoSed.”
 - ศาสตราจารย์ Tim Davis [พบว่า Copilot พ่นโค้ดของเขาออกมา](https://devclass.com/2022/10/17/github-copilot-under-fire-as-dev-claims-it-emits-large-chunks-of-my-copyrighted-code/)เป็นก้อน โดยไม่มีเครดิตและไม่มี license ติดมาด้วย
+
+![อังเดรย์ คาร์พาที บนเวที](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/karpathy.webp)
+![ไซมอน วิลลิสัน](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/willison.webp)
+![แดเนียล สเตนเบิร์ก ผู้ดูแล curl](https://myfolio.tanplanet.work/blog/img/designer-vs-dev-ai/stenberg.webp)
+
+*ภาพ: [Gladwin Analytics](https://commons.wikimedia.org/wiki/File:Andrej_Karpathy%2C_OpenAI.png) (CC BY 3.0) · [Paul Downey](https://commons.wikimedia.org/wiki/File:Simon_Willison_%282929211382%29_%28cropped%29.jpg) (CC BY 2.0) · [Daniel Stenberg](https://commons.wikimedia.org/wiki/File:Daniel_Stenberg_%28cropped%29.jpg) (CC BY 4.0) ผ่าน Wikimedia Commons*
 
 แปลว่าเรื่องเครดิตกับความยินยอมไม่ได้เป็นปัญหาของศิลปินฝ่ายเดียว แค่ฝั่ง dev มีวัฒนธรรม open source เป็นกันชนไว้
 
