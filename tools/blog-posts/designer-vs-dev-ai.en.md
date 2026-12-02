@@ -122,6 +122,8 @@ He later made a 20-minute video, [“สาย Art ทะเลาะกับ A
 - **Slop looks the same on both sides.** Artists spot extra fingers and warped patterns instantly; developers spot code that looks fine until you open it up. If someone is happy with that quality for their own use, that’s their business, but when it breaks, “don’t call me.”
 - **Fight for what’s right, and plan your way out at the same time.** Developers step back to design systems and let AI implement. For art, he admits he doesn’t know what that step is, only that professionals who use AI as a tool and verify everything produce work nobody can tell was AI-assisted.
 
+*Source: [สาย Art ทะเลาะกับ AI Bros](https://youtu.be/ffMCro3DJ2A) by 9arm on YouTube · https://youtu.be/ffMCro3DJ2A*
+
 > “Use AI carelessly and you get slop. If you want something really good, hire someone who’s good.”
 
 That last point matches my daily work in design: the people who can tell what is slop are the ones AI can’t replace yet.
