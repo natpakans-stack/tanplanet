@@ -114,19 +114,15 @@ Thai programming YouTuber นายอาร์ม (@castby9arm) quote-tweeted w
 
 Research backs him up: [code stylometry](https://arxiv.org/abs/1512.08546) can identify the author of code with 96% accuracy among 100 programmers. Code has handwriting too — most people just can’t see it.
 
-He later made a 20-minute video, [“สาย Art ทะเลาะกับ AI Bros”](https://youtu.be/ffMCro3DJ2A) (Thai, roughly “Art people vs. AI bros”), taking the same original post apart point by point. He uses AI to write code every day, yet he also opposes generating art with it. Here are his five points.
+It didn’t end with the tweet. On 2 December, นายอาร์ม released a 20-minute video, [“สาย Art ทะเลาะกับ AI Bros”](https://youtu.be/ffMCro3DJ2A) (Thai, roughly “Art people vs. AI bros”), taking @JpanOu78’s post apart point by point. He uses AI to write code every day, yet he doesn’t support generating art with it, which is exactly the question this article started with.
 
-- **First, ask yourself what you are angry about.** If training on public-domain work, like the original Mickey Mouse, still feels wrong, the issue isn’t copyright. It’s human expression.
-- **Training isn’t so different from learning.** We watch teachers, read books, borrow strokes we like and blend them into our own style. AI does the same, “it just cheats, because it never sleeps.” A clearly distinctive style like Ghibli or Naruto is a different story: he calls that wrong, and thinks artists should be able to opt out by law.
-- **The fights come from disrespect.** Someone tells a kid who is still learning to draw, “AI did this in 2 seconds and it’s better than yours,” and the art side ends up lumping everyone who uses AI together.
-- **Slop looks the same on both sides.** Artists spot extra fingers and warped patterns instantly; developers spot code that looks fine until you open it up. If someone is happy with that quality for their own use, that’s their business, but when it breaks, “don’t call me.”
-- **Fight for what’s right, and plan your way out at the same time.** Developers step back to design systems and let AI implement. For art, he admits he doesn’t know what that step is, only that professionals who use AI as a tool and verify everything produce work nobody can tell was AI-assisted.
+My favourite part is the question he asks the art side to answer first. If training on public-domain work, like the original Mickey Mouse, still feels wrong, then the worry isn’t copyright. It’s the person behind the work, the same point Ted Chiang and Nick Cave make above.
+
+He also argues that most of the drama doesn’t come from the tool but from people who show a generated image to a kid learning to draw and say AI did better in two seconds, so the art side ends up lumping everyone who uses AI together.
+
+Low-quality output, or “slop”, exists on both sides. Artists spot extra fingers instantly; developers spot code that looks fine until you open it up. The difference is that developers have tools that catch mistakes, as section 5 shows. His conclusion: use AI carelessly and you get slop; if you want something really good, hire someone who’s good.
 
 *Source: [สาย Art ทะเลาะกับ AI Bros](https://youtu.be/ffMCro3DJ2A) by 9arm on YouTube · https://youtu.be/ffMCro3DJ2A*
-
-> “Use AI carelessly and you get slop. If you want something really good, hire someone who’s good.”
-
-That last point matches my daily work in design: the people who can tell what is slop are the ones AI can’t replace yet.
 
 > “The line isn’t code versus pictures. It’s whether the work is paid for its result, or for the person who made it.”
 
@@ -219,7 +215,8 @@ From a year of trying, here’s what you can do now.
 - **Move your “rules” into text** — colour, spacing, type and component rules as tokens and docs, so AI can read your work.
 - **Open a terminal at least once** — you don’t need to become a developer, just see how that world connects things.
 - **Use AI first on work that’s “made to be used”** — prototypes, states and edge cases. For work that carries identity, decide for yourself how much AI touches it.
-- **Always give credit** — if you use someone’s work or idea, say where it came from, as this article credits @JpanOu78 and the programmer in that thread.
+- **Train your eye to spot slop** — นายอาร์ม says developers survive by stepping back to design systems and letting AI implement. For designers, I think the place to step back to is deciding what passes, because the people who can tell what is slop are the ones AI can’t replace yet.
+- **Always give credit** — if you use someone’s work or idea, say where it came from, as this article credits @JpanOu78, the programmer in that thread, and นายอาร์ม.
 
 > “Designers don’t need to become developers, but they do need to speak text.”
 
