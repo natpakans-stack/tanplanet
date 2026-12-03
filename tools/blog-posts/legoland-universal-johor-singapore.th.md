@@ -1,5 +1,3 @@
-# 2 สวนสนุก 2 ประเทศ ใน 3 วัน — LEGOLAND มาเลเซีย × Universal สิงคโปร์
-
 > “ไปสวนสนุกจะสนุกได้ยังไง ถ้าไปแค่ที่เดียวแล้วก็กลับ”
 
 ประโยคนี้แหละครับที่ทำให้ทริปนี้เกิดขึ้น
@@ -15,12 +13,16 @@
 - บิน AirAsia ดอนเมือง ↔ ยะโฮร์บาห์รู (สนามบินเซไน)
 - นอนที่เดียวทั้งทริป Amansari Hotel Nusajaya ฝั่งมาเลเซีย แล้วนั่งรถไฟข้ามไปเที่ยวสิงคโปร์
 
-![สตอรี่แผนทริป 2 สวนสนุก มาเลเซีย × สิงคโปร์ 3 วัน 2 คืน พร้อมตั๋ว Klook](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/plan-story.webp "แผนทั้งทริปอยู่ใน Notion หน้าเดียว ตั๋วสวนสนุกจองผ่าน Klook")
+![สตอรี่แผนทริป 2 สวนสนุก มาเลเซีย × สิงคโปร์ 3 วัน 2 คืน พร้อมตั๋ว Klook](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/plan-story.webp?v=2 "แผนทั้งทริปอยู่ใน Notion หน้าเดียว ตั๋วสวนสนุกจองผ่าน Klook")
+
+![แผนที่ภาพรวม 3 วัน: สนามบินเซไน ที่พักนูซาจายา LEGOLAND ย่านเก่ายะโฮร์บาห์รู ด่าน Woodlands Universal Studios และไชน่าทาวน์สิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-overview.webp?v=2)
 
 ## วันที่ 1 · LEGOLAND Malaysia แล้วไปเจอของดีที่ไม่ได้คาดไว้
 
-![ในเครื่อง AirAsia เที่ยวเช้าไปยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/airasia-cabin.webp)
-![สนามบินนานาชาติเซไน ยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/senai-airport.webp)
+![แผนที่วันที่ 1: สนามบินเซไน → Grab → ฝากกระเป๋าที่พัก → LEGOLAND และ Sea Life → Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day1.webp?v=2)
+
+![ในเครื่อง AirAsia เที่ยวเช้าไปยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/airasia-cabin.webp?v=2)
+![สนามบินนานาชาติเซไน ยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/senai-airport.webp?v=2)
 
 เครื่อง FD512 ออกจากดอนเมือง 8 โมงเช้า แตะเซไน 11:15 (เวลามาเลเซียเร็วกว่าไทย 1 ชั่วโมง) เรากด Grab ไปฝากกระเป๋าที่โรงแรมก่อน (RM30) แล้วต่อไป LEGOLAND อีกทอด (RM12)
 
@@ -30,20 +32,20 @@
 
 ตัวที่พอให้ผู้ใหญ่ได้ลุ้นหน่อยคือรถไฟเหาะ **The Dragon** กับ **LEGO Race** ส่วนโซน LEGO City ก็ได้ลองทั้ง **ขับรถ** และ **ขับเรือ** แบบเด็ก ๆ
 
-![ปราสาทหินทางเข้ารถไฟเหาะ The Dragon มีอัศวินเลโก้ยืนเฝ้าประตู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/the-dragon.webp)
-![รางรถไฟเหาะในอาคารมืดก่อนพุ่งออกไปข้างนอก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-darkride.webp)
-![รางสไลเดอร์น้ำพุ่งลงจากหอไม้ใน LEGOLAND](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-flume.webp)
+![ปราสาทหินทางเข้ารถไฟเหาะ The Dragon มีอัศวินเลโก้ยืนเฝ้าประตู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/the-dragon.webp?v=2)
+![รางรถไฟเหาะในอาคารมืดก่อนพุ่งออกไปข้างนอก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-darkride.webp?v=2)
+![รางสไลเดอร์น้ำพุ่งลงจากหอไม้ใน LEGOLAND](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-flume.webp?v=2)
 
 The Dragon เริ่มจากปราสาทหินสีเทาที่มีธงลายสิงโตห้อยอยู่สองข้างประตู รถค่อย ๆ ไต่ผ่านอุโมงค์มืดในตัวปราสาท ก่อนพุ่งออกไปเจอแสงข้างนอก
 
-![เรือเลโก้สีเหลืองและสีน้ำเงินจอดเรียงที่ท่าในโซน LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-boats.webp)
-![รถตำรวจและรถดับเพลิงเลโก้จอดเรียงหน้าสถานีดับเพลิงสีแดง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-city-trucks.webp)
+![เรือเลโก้สีเหลืองและสีน้ำเงินจอดเรียงที่ท่าในโซน LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-boats.webp?v=2)
+![รถตำรวจและรถดับเพลิงเลโก้จอดเรียงหน้าสถานีดับเพลิงสีแดง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-city-trucks.webp?v=2)
 
 ฝั่ง LEGO City เหมือนเดินเข้าไปในกล่องเลโก้ เรือลำเล็กสีเหลืองกับสีน้ำเงินจอดเรียงรอที่ท่าไม้ ส่วนรถดับเพลิงกับรถตำรวจจอดเข้าแถวหน้าสถานีสีแดงที่มีหอนาฬิกา
 
-![รถเครื่องเล่น NINJAGO สีส้มเรียงที่สถานีในอาคาร](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/ninjago.webp)
-![ม้าหมุนธีมปราสาทเลโก้มีพ่อมดยืนตรงกลาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/wizard-ride.webp)
-![ทางเดินเข้าคิวสีน้ำเงินแดงของเครื่องเล่นในร่ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-tunnel.webp)
+![รถเครื่องเล่น NINJAGO สีส้มเรียงที่สถานีในอาคาร](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/ninjago.webp?v=2)
+![ม้าหมุนธีมปราสาทเลโก้มีพ่อมดยืนตรงกลาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/wizard-ride.webp?v=2)
+![ทางเดินเข้าคิวสีน้ำเงินแดงของเครื่องเล่นในร่ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-tunnel.webp?v=2)
 
 ข้อดีคือคนไม่เยอะ เล่นได้ทุกอย่าง แถมวนเล่นซ้ำได้หลายรอบ
 
@@ -51,7 +53,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 แต่ก็มีมุมให้คนไทยยิ้ม เพราะในเมืองจิ๋วมี **วัดอรุณ** กับ **เรือพระที่นั่ง** ต่อจากเลโก้ลอยอยู่ด้วย
 
-![วัดอรุณและเรือพระที่นั่งสุพรรณหงส์ต่อจากเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-thai-barge.webp "วัดอรุณกับเรือพระที่นั่งฉบับเลโก้ใน MINILAND (ภาพ: KTC)")
+![วัดอรุณและเรือพระที่นั่งสุพรรณหงส์ต่อจากเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-thai-barge.webp?v=2 "วัดอรุณกับเรือพระที่นั่งฉบับเลโก้ใน MINILAND (ภาพ: KTC)")
 
 พระปรางค์สีขาวตั้งเด่นอยู่ริมน้ำ ข้างหน้ามีเรือพระที่นั่งสีทอง หัวเรือเป็นหงส์ ฝีพายชุดแดงนั่งเรียงเต็มลำ ทั้งหมดต่อจากตัวต่อชิ้นเล็ก ๆ
 
@@ -61,7 +63,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ระหว่างวันฟ้าครึ้มลงเร็วมาก แล้วฝนก็เทลงมาพักใหญ่ จนต้องพิมพ์ใส่สตอรี่ว่า “มาหน้าฝนก็ยุ่ง ๆ ไป” แต่ตกแป๊บเดียวก็หยุด เล่นต่อได้สบาย
 
-![ฝนตกลงมาเหนือ LEGOLAND Malaysia มองเห็นตึกสูงฝั่งยะโฮร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/legoland-rain.mp4 "มาหน้าฝนก็ยุ่ง ๆ ไป")
+![ฝนตกลงมาเหนือ LEGOLAND Malaysia มองเห็นตึกสูงฝั่งยะโฮร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/legoland-rain.mp4?v=2 "มาหน้าฝนก็ยุ่ง ๆ ไป")
 
 ### Sea Life ที่คาดหวังไว้มากไปหน่อย
 
@@ -69,15 +71,15 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 แต่พอเข้าไปจริง มันเล็ก สั้น และไม่ค่อยสวยอย่างที่คิด เดินแป๊บเดียวก็จบ
 
-![ม้าน้ำเกาะสาหร่ายในตู้สีเขียว](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-horse.webp)
-![แมงกะพรุนเรืองแสงในตู้มืด](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-jelly.webp)
-![ฝูงปลาสีเหลืองใต้แสงไฟสีม่วง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-fish.webp)
-![ปูยักษ์ขายาวบนพื้นทรายสีส้ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-crab.webp)
+![ม้าน้ำเกาะสาหร่ายในตู้สีเขียว](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-horse.webp?v=2)
+![แมงกะพรุนเรืองแสงในตู้มืด](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-jelly.webp?v=2)
+![ฝูงปลาสีเหลืองใต้แสงไฟสีม่วง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-fish.webp?v=2)
+![ปูยักษ์ขายาวบนพื้นทรายสีส้ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-crab.webp?v=2)
 
 ม้าน้ำเกาะสาหร่ายนิ่ง ๆ แมงกะพรุนลอยเรืองแสงอยู่ในตู้มืด ฝูงปลาสีเหลืองว่ายผ่านแสงไฟสีม่วง แล้วก็ปูยักษ์ขายาวบนทรายสีส้ม ตู้ละนิดละหน่อย เดินไม่นานก็ครบ
 
-![ตู้ปลาสีม่วงใน SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4)
-![ปลาเก๋ายักษ์ว่ายผ่านซากเรือในตู้ใหญ่](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4)
+![ตู้ปลาสีม่วงใน SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4?v=2)
+![ปลาเก๋ายักษ์ว่ายผ่านซากเรือในตู้ใหญ่](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4?v=2)
 
 > “ไหน ๆ ก็มาแล้ว ซึมซับบรรยากาศให้เต็มที่”
 
@@ -89,18 +91,20 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 นี่แหละครับ ของดีที่ไม่ได้คาดหวังไว้เลย
 
-![มองผ่านซุ้มโค้งไปเห็นอาคารโดมและสนามหญ้ากว้างที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-arch.webp "Kota Iskandar ตอนเย็น ของดีที่ไม่ได้คาดไว้")
+![มองผ่านซุ้มโค้งไปเห็นอาคารโดมและสนามหญ้ากว้างที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-arch.webp?v=2 "Kota Iskandar ตอนเย็น ของดีที่ไม่ได้คาดไว้")
 
 อาคารสีครีมทรงมัวร์ตั้งเรียงกันริมสนามหญ้ากว้าง มีต้นปาล์มขึ้นเป็นแนว ซุ้มโค้งตามทางเดินกลายเป็นกรอบรูปให้มองออกไปเห็นโดมฝั่งตรงข้าม
 
-![หอสูงและอาคารสีครีมทรงมัวร์ที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-1.webp)
-![อาคารโดมสีครีมกับต้นปาล์มที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-2.webp)
+![หอสูงและอาคารสีครีมทรงมัวร์ที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-1.webp?v=2)
+![อาคารโดมสีครีมกับต้นปาล์มที่ Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-2.webp?v=2)
 
 แสงเย็นสวยมาก คนน้อย เงียบ ได้เดินช้า ๆ แบบที่ผมชอบ หลังจากเล่นเครื่องเล่นมาทั้งวัน การได้เดินเงียบ ๆ ตรงนี้กลายเป็นช่วงที่สนุกที่สุดของวัน
 
 มื้อเย็นเดินไป Tomyam Ikhwah ร้านใกล้โรงแรมที่สุด แล้วแวะ 99 Speedmart ซื้อของใส่กระเป๋าไว้กินพรุ่งนี้ เพราะได้ยินมาว่าของกินใน Universal แพงมาก
 
 ## วันที่ 2 · ข้ามแดนไปสิงคโปร์ เล่น Universal Studios
+
+![แผนที่วันที่ 2: ที่พัก → JB Sentral → รถไฟ ETS → Woodlands CIQ → บัส 905 → MRT → HarbourFront → Universal Studios → ไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day2.webp?v=2)
 
 วันนี้ต้องทำเวลาครับ
 
@@ -121,7 +125,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ถึงหน้าลูกโลก Universal ราว 9–10 โมง ทันเปิดพอดี
 
-![แทนยืนหน้าลูกโลก Universal Studios Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-globe.webp)
+![แทนยืนหน้าลูกโลก Universal Studios Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-globe.webp?v=2)
 
 ลิสต์ที่จดไว้ว่า “ต้องเล่น” มี Transformers, Mummy, Jurassic Park (เปียกแน่นอน) และ Canopy Flyer
 
@@ -131,9 +135,9 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ออกจาก Universal แล้วยังไม่อยากกลับ เราเลยแวะไชน่าทาวน์ก่อนย้อนกลับยะโฮร์
 
-![โคปุรัมวัดฮินดูสีสดย่านไชน่าทาวน์ สิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp)
-![โคมไฟสีส้มและคนเดินเต็มถนนไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp)
-![แทนยืนดูมือถือหน้าร้านในย่านไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-tan.webp)
+![โคปุรัมวัดฮินดูสีสดย่านไชน่าทาวน์ สิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp?v=2)
+![โคมไฟสีส้มและคนเดินเต็มถนนไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
+![แทนยืนดูมือถือหน้าร้านในย่านไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-tan.webp?v=2)
 
 เดินดูไฟกับตึกเก่า กินข้าวเย็นกันตรงนั้น แล้วก็เจอวัดฮินดูตั้งอยู่กลางไชน่าทาวน์ ซุ้มประตูสูงหลายชั้นมีรูปปั้นเทพสีสดเรียงซ้อนกันจนเต็ม เป็นภาพตัวอย่างของเมืองหลายวัฒนธรรม ที่จะตามมาให้เห็นอีกเยอะในวันพรุ่งนี้
 
@@ -141,14 +145,16 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ## วันที่ 3 · เมืองที่หลายวัฒนธรรมเดินสวนกัน
 
+![แผนที่วันที่ 3: ที่พัก → วัดกระจก → วัดเต๋า → ย่าน Tan Hiok Nee → สนามบินเซไน](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day3.webp?v=2)
+
 เช้าวันสุดท้ายเราเก็บย่านเก่าของยะโฮร์บาห์รูก่อนบินกลับ
 
 เริ่มที่ **วัดกระจก Arulmigu Sri Rajakaliamman** ข้างในเป็นกระจกทั้งห้อง แสงสะท้อนไปมาสวยมาก (ต้องถอดรองเท้า และมีค่าเข้า) แล้วเดินต่อไป **วัดเต๋า Johor Ancient Temple** (柔佛古庙)
 
-![ธงสามเหลี่ยมหลากสีขึงเหนือวัดฮินดูในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp)
-![รูปปั้นเทพสีสดบนซุ้มวัดฮินดู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp)
-![โคปุรัมวัดฮินดูมองผ่านหลังคากระจก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp)
-![ประตูวัดเต๋า Johor Ancient Temple ป้ายอักษรจีนสีทอง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-taoist.webp)
+![ธงสามเหลี่ยมหลากสีขึงเหนือวัดฮินดูในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp?v=2)
+![เทวรูปสีสดบนซุ้มประตูวัดฮินดู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp?v=2)
+![โคปุรัมวัดฮินดูมองผ่านหลังคากระจก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp?v=2)
+![ประตูวัดเต๋า Johor Ancient Temple ป้ายอักษรจีนสีทอง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-taoist.webp?v=2)
 
 ธงสามเหลี่ยมหลากสีขึงพาดเหนือหลังคาวัดฮินดู รูปปั้นเทพสีสดนั่งเรียงอยู่บนซุ้ม เดินไปอีกนิดก็เป็นวัดเต๋าผนังฟ้าอ่อน ประตูไม้สีแดง กับป้ายอักษรจีนสีทอง
 
@@ -156,7 +162,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ที่วัดเต๋า ผมเขย่าได้ใบที่ 3 ด้านหลังเป็น **ตารางสรุป** ทุกเรื่องในชีวิต ตั้งแต่เดินทาง ค้าขาย การงาน การเงิน ไปจนถึงย้ายบ้าน ติ๊กช่อง “ดีมาก” เรียงลงมาทั้งแผ่น
 
-![ใบเซียมซีใบที่ 3 จากวัด Johor Ancient Temple ด้านหลังเป็นตารางติ๊กดีมากทุกช่อง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/fortune-back.webp "ทำตารางสรุปให้เสร็จ อ่านง่ายกว่าคำทำนายอีก")
+![ใบเซียมซีใบที่ 3 จากวัด Johor Ancient Temple ด้านหลังเป็นตารางติ๊กดีมากทุกช่อง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/fortune-back.webp?v=2 "ทำตารางสรุปให้เสร็จ อ่านง่ายกว่าคำทำนายอีก")
 
 ในฐานะ Product Designer ผมขอยกนิ้วให้
 
@@ -170,18 +176,18 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 มื้อที่ต้องบอกต่อคือ **Yi He Feng Food & Tea** (壹禾豐·人文茶館) ข้าวหมูพะโล้ราดไข่ วุ้นเส้นโปะเกี๊ยวทอด กับซุปสาหร่าย อร่อยมาก แนะนำครับ
 
-![ข้าวหมูพะโล้ วุ้นเส้นเกี๊ยวทอด และซุปสาหร่ายที่ Yi He Feng Food & Tea](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/yi-he-feng.webp)
+![ข้าวหมูพะโล้ วุ้นเส้นเกี๊ยวทอด และซุปสาหร่ายที่ Yi He Feng Food & Tea](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/yi-he-feng.webp?v=2)
 
-![ภาพวาดเด็กบนผนังตึกสูงในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp)
-![กราฟฟิตีบนตู้คอนเทนเนอร์ริมทาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp)
-![ป้ายถนน Jalan Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-tanhioknee.webp)
-![ตึกแถวเก่าสีขาวฟ้าย่าน Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-shophouse.webp)
+![มิวรัลรูปเด็กบนผนังตึกสูงในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp?v=2)
+![กราฟฟิตีบนตู้คอนเทนเนอร์ริมทาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp?v=2)
+![ป้ายถนน Jalan Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-tanhioknee.webp?v=2)
+![ตึกแถวเก่าสีขาวฟ้าย่าน Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-shophouse.webp?v=2)
 
 เดินเล่นแถว Tan Hiok Nee กับ Heritage Walk ผนังตึกหลายหลังมีภาพวาดสีจัด ตึกแถวเก่าทาสีขาวสลับฟ้า แทรกด้วยคาเฟ่เล็ก ๆ
 
-![คาเฟ่ไม้โทนขาวในย่านเก่ายะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-cafe-in.webp)
-![หน้าต่างบานใหญ่มองออกไปเห็นเมืองยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-window.webp)
-![ทางม้าลายหน้าห้าง Galleria ยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-crosswalk.webp)
+![คาเฟ่ไม้โทนขาวในย่านเก่ายะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-cafe-in.webp?v=2)
+![หน้าต่างบานใหญ่มองออกไปเห็นเมืองยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-window.webp?v=2)
+![ทางม้าลายหน้าห้าง Galleria ยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-crosswalk.webp?v=2)
 
 จากนั้นซื้อของฝากย่าน JB Sentral แล้วออกเดินทางตอนเที่ยง ไปปิดท้ายด้วยโรตีบอยที่สนามบินเซไน ก่อนขึ้น FD511 กลับดอนเมือง 15:45
 

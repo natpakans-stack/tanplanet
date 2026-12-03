@@ -1,5 +1,3 @@
-# 2 Theme Parks, 2 Countries, 3 Days — LEGOLAND Malaysia × Universal Singapore
-
 > “How much fun is a theme park trip if you only go to one and fly home?”
 
 That one question is how this trip happened.
@@ -15,12 +13,16 @@ And if we were going, it had to be two of them.
 - AirAsia Don Mueang ↔ Johor Bahru (Senai Airport)
 - One hotel for the whole trip, Amansari Hotel Nusajaya on the Malaysian side, then a train across the border to Singapore
 
-![Instagram story of the 2-theme-park plan, Malaysia × Singapore 3D2N, with Klook tickets](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/plan-story.webp "The whole plan lived on one Notion page, with park tickets booked on Klook")
+![Instagram story of the 2-theme-park plan, Malaysia × Singapore 3D2N, with Klook tickets](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/plan-story.webp?v=2 "The whole plan lived on one Notion page, with park tickets booked on Klook")
+
+![Overview map of the 3 days: Senai Airport, the hotel in Nusajaya, LEGOLAND, old Johor Bahru, Woodlands checkpoint, Universal Studios and Chinatown Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-overview.webp?v=2)
 
 ## Day 1 · LEGOLAND Malaysia, and a surprise at sunset
 
-![Inside the morning AirAsia flight to Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/airasia-cabin.webp)
-![Senai International Airport, Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/senai-airport.webp)
+![Day 1 map: Senai Airport → Grab → hotel → LEGOLAND and Sea Life → Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day1.webp?v=2)
+
+![Inside the morning AirAsia flight to Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/airasia-cabin.webp?v=2)
+![Senai International Airport, Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/senai-airport.webp?v=2)
 
 Flight FD512 left Don Mueang at 8 a.m. and landed in Senai at 11:15 (Malaysia is one hour ahead of Thailand). We took a Grab to drop our bags at the hotel (RM30), then another to LEGOLAND (RM12).
 
@@ -30,20 +32,20 @@ Two grown men on rides built for children. Was it worth it? Honestly, not really
 
 The ones that gave adults a bit of a thrill were the **The Dragon** and **LEGO Race** coasters. In LEGO City we also tried **driving the cars** and **steering the boats**, kid-style.
 
-![Stone castle entrance to The Dragon coaster, guarded by LEGO knights](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/the-dragon.webp)
-![Coaster track inside the dark castle before it bursts outside](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-darkride.webp)
-![A water slide plunging down from a wooden tower at LEGOLAND](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-flume.webp)
+![Stone castle entrance to The Dragon coaster, guarded by LEGO knights](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/the-dragon.webp?v=2)
+![Coaster track inside the dark castle before it bursts outside](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-darkride.webp?v=2)
+![A water slide plunging down from a wooden tower at LEGOLAND](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-flume.webp?v=2)
 
 The Dragon starts in a grey stone castle with lion banners hanging either side of the gate. The cars creep through a dark tunnel inside the castle before bursting out into the daylight.
 
-![Yellow and blue LEGO boats lined up at the dock in LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-boats.webp)
-![LEGO police and fire trucks lined up in front of a red fire station](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-city-trucks.webp)
+![Yellow and blue LEGO boats lined up at the dock in LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-boats.webp?v=2)
+![LEGO police and fire trucks lined up in front of a red fire station](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-city-trucks.webp?v=2)
 
 LEGO City feels like walking into a LEGO box. Little yellow and blue boats wait at a wooden dock, and fire engines and police cars line up in front of a red station with a clock tower.
 
-![Orange NINJAGO ride cars waiting at the indoor station](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/ninjago.webp)
-![Castle-themed LEGO carousel with a wizard in the middle](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/wizard-ride.webp)
-![Red and blue queue line of an indoor ride](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-tunnel.webp)
+![Orange NINJAGO ride cars waiting at the indoor station](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/ninjago.webp?v=2)
+![Castle-themed LEGO carousel with a wizard in the middle](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/wizard-ride.webp?v=2)
+![Red and blue queue line of an indoor ride](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-tunnel.webp?v=2)
 
 The upside: it wasn't crowded, so we could ride everything, and ride it again and again.
 
@@ -51,7 +53,7 @@ The upside: it wasn't crowded, so we could ride everything, and ride it again an
 
 Still, there was a spot to make Thai visitors smile: **Wat Arun** and a **royal barge**, built from LEGO, floating right there.
 
-![Wat Arun and the Suphannahong royal barge built from LEGO in MINILAND, LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-thai-barge.webp "Wat Arun and the royal barge in LEGO at MINILAND (photo: KTC)")
+![Wat Arun and the Suphannahong royal barge built from LEGO in MINILAND, LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-thai-barge.webp?v=2 "Wat Arun and the royal barge in LEGO at MINILAND (photo: KTC)")
 
 The white prang stands tall by the water, and in front of it a golden barge with a swan's head at the bow, rowers in red packed along its length, all made of tiny bricks.
 
@@ -61,7 +63,7 @@ To be honest, I'm not that into LEGO. But I did like it. I liked how they kept t
 
 Mid-day the sky darkened fast and it poured, enough for me to post a story saying “rainy season, oh well”. But it stopped soon and we carried on.
 
-![Rain over LEGOLAND Malaysia with Johor high-rises behind](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/legoland-rain.mp4 "Rainy season, oh well")
+![Rain over LEGOLAND Malaysia with Johor high-rises behind](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/legoland-rain.mp4?v=2 "Rainy season, oh well")
 
 ### A Sea Life I expected a little too much from
 
@@ -69,15 +71,15 @@ Our ticket came bundled with Sea Life. I love walking through places like this, 
 
 But it was small, short and not as pretty as I'd imagined. We were through it in no time.
 
-![A seahorse clinging to seaweed in a green tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-horse.webp)
-![A glowing jellyfish in a dark tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-jelly.webp)
-![Yellow fish under purple light](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-fish.webp)
-![A long-legged giant crab on orange sand](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-crab.webp)
+![A seahorse clinging to seaweed in a green tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-horse.webp?v=2)
+![A glowing jellyfish in a dark tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-jelly.webp?v=2)
+![Yellow fish under purple light](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-fish.webp?v=2)
+![A long-legged giant crab on orange sand](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-crab.webp?v=2)
 
 A seahorse clinging still to the seaweed, a jellyfish glowing in a dark tank, yellow fish swimming through purple light, a giant long-legged crab on orange sand. A little of each, and it's over before you know it.
 
-![Purple-lit tank at SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4)
-![A giant grouper swimming past a shipwreck in the main tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4)
+![Purple-lit tank at SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4?v=2)
+![A giant grouper swimming past a shipwreck in the main tank](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4?v=2)
 
 > “We're here anyway, so soak it all in.”
 
@@ -89,18 +91,20 @@ The park closes at 6 p.m. and the sun sets around 19:15, so we stopped at Kota I
 
 This was the surprise I never expected.
 
-![Looking through arches to a domed building and wide lawn at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-arch.webp "Kota Iskandar in the evening, the surprise of the trip")
+![Looking through arches to a domed building and wide lawn at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-arch.webp?v=2 "Kota Iskandar in the evening, the surprise of the trip")
 
 Cream Moorish buildings line a wide lawn, with rows of palm trees. The arches along the walkways become picture frames for the domes across the way.
 
-![A tower and cream Moorish buildings at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-1.webp)
-![A cream domed building and palm trees at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-2.webp)
+![A tower and cream Moorish buildings at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-1.webp?v=2)
+![A cream domed building and palm trees at Kota Iskandar](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/kota-2.webp?v=2)
 
 The evening light was gorgeous. Few people, quiet, and I could walk slowly the way I like. After a full day of rides, this quiet walk became the most fun part of the day.
 
 Dinner was at Tomyam Ikhwah, the closest place to the hotel, then a stop at 99 Speedmart for snacks to pack for tomorrow, since we'd heard food inside Universal is very expensive.
 
 ## Day 2 · Across the border to Universal Studios Singapore
+
+![Day 2 map: hotel → JB Sentral → ETS train → Woodlands CIQ → bus 905 → MRT → HarbourFront → Universal Studios → Chinatown](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day2.webp?v=2)
 
 Today was all about timing.
 
@@ -121,7 +125,7 @@ Before the trip you need to register online for both countries (SG Arrival Card 
 
 We reached the Universal globe around 9–10 a.m., right on time for opening.
 
-![Tan standing in front of the Universal Studios Singapore globe](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-globe.webp)
+![Tan standing in front of the Universal Studios Singapore globe](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-globe.webp?v=2)
 
 My “must-ride” list: Transformers, Mummy, Jurassic Park (guaranteed soaking) and Canopy Flyer.
 
@@ -131,9 +135,9 @@ If I had to pick one, it's **Canopy Flyer**. Your feet dangle above the treetops
 
 We weren't ready to go home after Universal, so we stopped at Chinatown before heading back to Johor.
 
-![Colourful gopuram of a Hindu temple in Chinatown, Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp)
-![Orange lanterns and crowds on a Chinatown street](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp)
-![Tan checking his phone outside a shop in Chinatown](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-tan.webp)
+![Colourful gopuram of a Hindu temple in Chinatown, Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp?v=2)
+![Orange lanterns and crowds on a Chinatown street](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
+![Tan checking his phone outside a shop in Chinatown](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-tan.webp?v=2)
 
 We walked among the lights and old buildings, had dinner there, and found a Hindu temple right in the middle of Chinatown, its tall gateway tower stacked with brightly painted deities. A preview of the multicultural city we'd see much more of the next day.
 
@@ -141,14 +145,16 @@ In the evening we took the same route back, then a Grab from JB Sentral to the h
 
 ## Day 3 · A city where cultures walk side by side
 
+![Day 3 map: hotel → Glass Temple → Johor Ancient Temple → Tan Hiok Nee → Senai Airport](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/map-day3.webp?v=2)
+
 On our last morning we explored old Johor Bahru before flying home.
 
 First stop, the **Glass Temple, Arulmigu Sri Rajakaliamman**. Inside, the whole room is glass, with light bouncing everywhere (shoes off, and there's an entry fee). Then we walked on to the Taoist **Johor Ancient Temple** (柔佛古庙).
 
-![Colourful bunting strung above a Hindu temple in Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp)
-![Brightly painted deity on a Hindu temple gateway](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp)
-![A Hindu temple tower seen through a glass roof](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp)
-![Gate of the Johor Ancient Temple with gold Chinese characters](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-taoist.webp)
+![Colourful bunting strung above a Hindu temple in Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp?v=2)
+![Brightly painted deity on a Hindu temple gateway](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp?v=2)
+![A Hindu temple tower seen through a glass roof](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp?v=2)
+![Gate of the Johor Ancient Temple with gold Chinese characters](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-taoist.webp?v=2)
 
 Triangle flags in every colour are strung over the Hindu temple roof, painted deities sit in rows on the gateway. A short walk on, the Taoist temple has pale blue walls, red wooden doors and a gold-lettered sign.
 
@@ -156,7 +162,7 @@ Triangle flags in every colour are strung over the Hindu temple roof, painted de
 
 At the Taoist temple I drew lot number 3. The back was a **summary table** of every part of life, from travel, business and career to money and moving house, with “best” ticked all the way down.
 
-![Fortune slip no. 3 from Johor Ancient Temple, its back a table ticked best in every row](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/fortune-back.webp "A summary table, easier to read than the fortune itself")
+![Fortune slip no. 3 from Johor Ancient Temple, its back a table ticked best in every row](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/fortune-back.webp?v=2 "A summary table, easier to read than the fortune itself")
 
 As a Product Designer, I have to give it a thumbs up.
 
@@ -170,18 +176,18 @@ Hindu temples, Chinese temples and mosques are within walking distance of each o
 
 The meal I have to recommend is **Yi He Feng Food & Tea** (壹禾豐·人文茶館): braised pork rice with egg, glass noodles topped with fried wontons, and seaweed soup. Delicious, highly recommended.
 
-![Braised pork rice, glass noodles with fried wontons and seaweed soup at Yi He Feng Food & Tea](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/yi-he-feng.webp)
+![Braised pork rice, glass noodles with fried wontons and seaweed soup at Yi He Feng Food & Tea](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/yi-he-feng.webp?v=2)
 
-![A mural of a child on a tall building in Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp)
-![Graffiti on shipping containers by the road](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp)
-![Jalan Tan Hiok Nee street sign](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-tanhioknee.webp)
-![Old white and blue shophouses on Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-shophouse.webp)
+![A mural of a child on a tall building in Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp?v=2)
+![Graffiti on shipping containers by the road](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp?v=2)
+![Jalan Tan Hiok Nee street sign](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-tanhioknee.webp?v=2)
+![Old white and blue shophouses on Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-shophouse.webp?v=2)
 
 We strolled around Tan Hiok Nee and the Heritage Walk. Many walls are covered in bold murals, old shophouses are painted white and blue, with small cafés tucked in between.
 
-![A white wooden café in old Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-cafe-in.webp)
-![Big windows looking out over Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-window.webp)
-![Zebra crossing in front of Galleria, Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-crosswalk.webp)
+![A white wooden café in old Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-cafe-in.webp?v=2)
+![Big windows looking out over Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-window.webp?v=2)
+![Zebra crossing in front of Galleria, Johor Bahru](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-crosswalk.webp?v=2)
 
 Then we bought souvenirs near JB Sentral, left at noon, and finished with Rotiboy at Senai Airport before FD511 back to Don Mueang at 15:45.
 
