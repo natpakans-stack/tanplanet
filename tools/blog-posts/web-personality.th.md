@@ -88,11 +88,7 @@ Ahmad ลองสั่ง Claude ทำหน้าแรกเว็บธน
 
 **ยุคแรก (ปลาย 90s – ต้น 2000s)** เว็บคือรายการลิงก์เรียงกัน เพราะเน็ตช้ากับจอเล็ก แล้ว Apple ก็เริ่มเอาภาพใหญ่ขึ้นหัวเว็บ ทุกคนตามกัน แต่ตอนนั้นทุกเว็บ "มีเหตุผล" ว่าจะให้คนเห็นอะไรก่อน และไม่มีเว็บไหนหน้าเหมือนกัน
 
-![หน้าแรก Amazon ปี 1999](https://myfolio.tanplanet.work/blog/img/web-personality/a-amazon-1999.webp)
-![หน้าแรก Apple ปี 2000](https://myfolio.tanplanet.work/blog/img/web-personality/a-apple-2000.webp)
-![หน้าแรก LEGO ปี 2003](https://myfolio.tanplanet.work/blog/img/web-personality/a-lego-2003.webp)
-
-*Amazon 1999 · Apple 2000 · LEGO 2003 — ยุคเดียวกันแต่ไม่มีเว็บไหนหน้าตาเหมือนกัน (ภาพจาก ishadeed.com)*
+![หน้าแรก Amazon 1999 · Apple 2000 · LEGO 2003](https://myfolio.tanplanet.work/blog/img/web-personality/a-early-web.webp "Amazon 1999 · Apple 2000 · LEGO 2003 — ยุคเดียวกันแต่ไม่มีเว็บไหนหน้าตาเหมือนกัน (ภาพจาก ishadeed.com)")
 
 **ยุค Bootstrap (2010 – 2020)** ทุกคนได้ชิ้นส่วนชุดเดียวกัน ไม่เปลี่ยนธีม = หน้าตาเหมือนคนอื่น บวกกับเทมเพลตราคาไม่ถึง 50 ดอลลาร์ที่แค่เปลี่ยนโลโก้กับสี ปี 2015 ก็มีคนเขียนบ่นแล้วว่าเว็บกลายเป็นสูตรสำเร็จ — หัวเว็บใหญ่ + ปุ่ม → บล็อกฟีเจอร์ 3 ช่อง → ปุ่มอีกที
 
@@ -121,9 +117,8 @@ Ahmad ลองสั่ง Claude ทำหน้าแรกเว็บธน
 **ถามคำถามเรื่องแบรนด์** — ถ้าแบรนด์เป็นคน จะหน้าตาแบบไหน? เดินเข้าร้านแล้วรู้สึกยังไง? ถุงกาแฟเป็นกระดาษหรือฟอยล์? เขาเอาผนังร้านจริงมาเป็นพื้นกระดาษของเว็บ แล้วสเก็ตช์จนได้ไอเดียให้หัวเว็บเป็นทรงถุงกาแฟ — ใช้เวลาใน Figma ไม่ถึงชั่วโมง
 
 ![ภาพบรรยากาศร้านกาแฟจริงและถุงกาแฟกระดาษ](https://myfolio.tanplanet.work/blog/img/web-personality/a-cafe.webp)
-![สเก็ตช์หัวเว็บรูปถุงกาแฟบนสมุด](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp)
 
-*ร้านจริงและถุงกาแฟ → สเก็ตช์หัวเว็บรูปถุงกาแฟ (ภาพจาก ishadeed.com)*
+![สเก็ตช์หัวเว็บรูปถุงกาแฟบนสมุด](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp "ร้านจริงและถุงกาแฟ → สเก็ตช์หัวเว็บรูปถุงกาแฟ (ภาพจาก ishadeed.com)")
 
 ![หน้าแรก Kahwa ฉบับสุดท้าย พื้นผนังร้าน หัวเว็บรูปถุงกาแฟ](https://myfolio.tanplanet.work/blog/img/web-personality/a-kahwa-final.webp "ผลลัพธ์: เว็บที่บอกได้ทันทีว่าเป็นร้านกาแฟร้านนี้ (ภาพจาก ishadeed.com)")
 

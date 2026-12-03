@@ -88,11 +88,7 @@ To me this is the heart of the article: how we got here.
 
 **The early web (late 90s – early 2000s)** was a list of links, because of slow internet and small screens. Then Apple put a big image at the top and everyone followed. But each site had a *reason* for what to show first, and no two looked alike.
 
-![Amazon homepage in 1999](https://myfolio.tanplanet.work/blog/img/web-personality/a-amazon-1999.webp)
-![Apple homepage in 2000](https://myfolio.tanplanet.work/blog/img/web-personality/a-apple-2000.webp)
-![LEGO homepage in 2003](https://myfolio.tanplanet.work/blog/img/web-personality/a-lego-2003.webp)
-
-*Amazon 1999 · Apple 2000 · LEGO 2003 — same era, yet none of them look alike (images from ishadeed.com)*
+![Amazon 1999, Apple 2000 and LEGO 2003 homepages](https://myfolio.tanplanet.work/blog/img/web-personality/a-early-web.webp "Amazon 1999 · Apple 2000 · LEGO 2003 — same era, yet none of them look alike (images from ishadeed.com)")
 
 **The Bootstrap era (2010 – 2020)** gave everyone the same building blocks. Don’t change the theme, and you look like everyone else. Add templates under $50 where you just swap the logo and colors. By 2015 people were already complaining that web design had become a formula: big hero + button → three feature blocks → another button.
 
@@ -121,9 +117,8 @@ His approach comes down to four steps.
 **Ask brand questions** — If the brand were a person, what would they look like? How does it feel to walk into the shop? Is the coffee bag paper or foil? He used the café’s real walls as a paper texture, then sketched until he found the idea of a coffee-bag-shaped header — in under an hour in Figma.
 
 ![The real café interior and a paper coffee bag](https://myfolio.tanplanet.work/blog/img/web-personality/a-cafe.webp)
-![A notebook sketch of a coffee-bag-shaped header](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp)
 
-*The real café and coffee bag → a sketch of a coffee-bag header (images from ishadeed.com)*
+![A notebook sketch of a coffee-bag-shaped header](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp "The real café and coffee bag → a sketch of a coffee-bag header (images from ishadeed.com)")
 
 ![The final Kahwa homepage with café-wall texture and a coffee-bag header](https://myfolio.tanplanet.work/blog/img/web-personality/a-kahwa-final.webp "The result: a site that is unmistakably this coffee shop (image from ishadeed.com)")
 
