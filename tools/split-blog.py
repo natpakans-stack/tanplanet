@@ -126,6 +126,18 @@ def run_myfolio(root):
     print(f"split-blog myfolio: แก้ {n} ไฟล์")
 
 
+LLMS = """# Natpakan Sirirat Blog — บล็อกของ ณัฐปคัลภ์ ศิริรัตน์ (แทน)
+
+> บทความของ Product Designer ชาวไทย เรื่องการทำงานออกแบบ UX/UI, AI, ความคิดระหว่างทาง และบันทึกการเดินทาง · มีฉบับภาษาอังกฤษที่ /en
+
+## บทความ
+"""
+LLMS_TAIL = f"""
+
+## เว็บที่เกี่ยวข้อง
+- [พอร์ตโฟลิโอ / เกี่ยวกับ / ติดต่อ]({MF}/)
+- [ผลงาน case study](https://projects.tanplanet.work/)
+"""
 ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: " + BLOG + "/sitemap.xml\n"
 
 
@@ -143,6 +155,10 @@ def run_blog(root, out):
     sm = fix_abs(open(os.path.join(root, "sitemap.xml"), encoding="utf8").read())
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf8").write(split_sitemap(sm, keep_blog=True))
     open(os.path.join(out, "robots.txt"), "w").write(ROBOTS)
+    # llms.txt ของบล็อก (ตรวจคุณภาพ GEO) — ดึงรายการบทความจาก llms.txt ของ myfolio (URL แปลงเป็น blog แล้ว)
+    src = open(os.path.join(root, "llms.txt"), encoding="utf8").read() if os.path.isfile(os.path.join(root, "llms.txt")) else ""
+    items = [fix_abs(l) for l in src.splitlines() if l.startswith("- [") and (MF + "/blog") in l]
+    open(os.path.join(out, "llms.txt"), "w", encoding="utf8").write(LLMS + "\n".join(items) + LLMS_TAIL)
     for f in ("favicon.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(root, f), out)
     print(f"split-blog blog: {len(pages)} หน้า → {out}")
@@ -174,7 +190,7 @@ def selftest():
         f'<a href="{MF}/"><a href="/#x"><a href="/category/notion"><a href="{MF}/blog/gone.html">'
         f'<link href="{MF}/blog/article.css?v=2"><video poster="{MF}/blog/article.css"><a href="{MF}/en"><a href="/"><a href="{MF}/about">'
         f'<link rel="canonical" href="{BLOG}/a">'), got
-    assert sorted(os.listdir(out)) == ["404.html", "a.html", "apple-touch-icon.png", "category", "en", "favicon.png", "index.html", "robots.txt", "sitemap.xml"], os.listdir(out)
+    assert sorted(os.listdir(out)) == ["404.html", "a.html", "apple-touch-icon.png", "category", "en", "favicon.png", "index.html", "llms.txt", "robots.txt", "sitemap.xml"], os.listdir(out)
     assert os.path.isfile(os.path.join(out, "en/index.html"))
     assert f"<loc>{BLOG}/a</loc>" in open(os.path.join(out, "sitemap.xml")).read() and MF not in open(os.path.join(out, "sitemap.xml")).read()
     run_myfolio(d)
