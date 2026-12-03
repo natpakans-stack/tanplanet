@@ -63,6 +63,8 @@ def md_to_html(md: str, figs: list[str]) -> str:
         lines = block.split("\n")
         if block.strip() == "---":
             out.append("<hr/>")
+        elif block.startswith("### "):  # หัวข้อย่อย (ไม่นับในทางลัด #sN)
+            out.append(f"<h3>{inline(block[4:].strip())}</h3>")
         elif block.startswith("## "):
             out.append(f'<h2 id="s{h2 + 1}">{inline(block[3:].strip())}</h2>')
             if h2 < len(figs) and figs[h2]:
@@ -264,6 +266,7 @@ def selftest():
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
     v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
     assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" muted loop autoplay playsinline preload="metadata" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
+    assert md_to_html("### ย่อย", []) == "<h3>ย่อย</h3>"
     assert 'md-gallery--4' in md_to_html('![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n![4](/4.webp)', []), 'strip'
     g = md_to_html('![ค](/c.mp4)\n![ร](/r.webp)', [])
     assert '<div class="md-gallery md-gallery--2"><video src="/c.mp4" poster="/c.jpg" muted loop autoplay playsinline' in g, g
