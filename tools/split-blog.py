@@ -43,7 +43,7 @@ def fix_abs(s):
     return ABS.sub(sub, s)
 
 
-ATTR = re.compile(r'(href|src)="(?!https?:|//|mailto:|tel:|#|data:|javascript:)([^"#?]*)([#?][^"]*)?"')
+ATTR = re.compile(r'(href|src|poster)="(?!https?:|//|mailto:|tel:|#|data:|javascript:)([^"#?]*)([#?][^"]*)?"')
 
 
 def fix_rel(s, root, rel, mode):
@@ -162,7 +162,7 @@ def selftest():
         os.makedirs(os.path.dirname(os.path.join(d, p)) or d, exist_ok=True)
         open(os.path.join(d, p), "w").write("<html><head></head></html>")
     art = ('<a href="../index.html"><a href="../blog.html#x"><a href="../blog-category/notion.html"><a href="./gone.html">'
-           '<link href="./article.css?v=2"><a href="../en/index.html"><a href="../blog"><a href="../about.html">'
+           '<link href="./article.css?v=2"><video poster="./article.css"><a href="../en/index.html"><a href="../blog"><a href="../about.html">'
            f'<link rel="canonical" href="{MF}/blog/a">')
     open(os.path.join(d, "blog/a.html"), "w").write(art)
     open(os.path.join(d, "index.html"), "w").write('<a href="./blog/a.html"><a href="./about.html"><img src="./blog/img/x.webp">')
@@ -172,7 +172,7 @@ def selftest():
     got = open(os.path.join(out, "a.html")).read()
     assert got.endswith(
         f'<a href="{MF}/"><a href="/#x"><a href="/category/notion"><a href="{MF}/blog/gone.html">'
-        f'<link href="{MF}/blog/article.css?v=2"><a href="{MF}/en"><a href="/"><a href="{MF}/about">'
+        f'<link href="{MF}/blog/article.css?v=2"><video poster="{MF}/blog/article.css"><a href="{MF}/en"><a href="/"><a href="{MF}/about">'
         f'<link rel="canonical" href="{BLOG}/a">'), got
     assert sorted(os.listdir(out)) == ["404.html", "a.html", "apple-touch-icon.png", "category", "en", "favicon.png", "index.html", "robots.txt", "sitemap.xml"], os.listdir(out)
     assert os.path.isfile(os.path.join(out, "en/index.html"))
