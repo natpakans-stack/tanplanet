@@ -19,4 +19,5 @@ OUT=($(printf "%s\n" "${OUT[@]}" | grep -v "^claude-skills-registry/"))  # ViteP
 python3 tools/fix-headings.py "${OUT[@]}"
 python3 tools/fix-img-size.py "${OUT[@]}"
 python3 tools/faq-ld.py "${OUT[@]}"  # หัวข้อคำถาม → FAQPage JSON-LD (AEO)
+python3 tools/page-image-ld.py "${OUT[@]}"  # og:image → primaryImageOfPage (รูปย่อในผลค้นหา Google)
 echo "build เสร็จ ${L:-(URL จริง)}"
