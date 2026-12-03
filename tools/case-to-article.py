@@ -270,7 +270,7 @@ def build(slug, cards, lang="th"):
            + f'<link rel="stylesheet" href="{BASE}/blog/article.css"/><link rel="stylesheet" href="../common/closing.css">'
            + ''
            + f"<style>{css_urls(scope_css(page_css), slug, en, R)}</style>"
-           + '<link rel="stylesheet" href="../common/components.css?v=21"/><link rel="stylesheet" href="../pj/case.css?v=13"/></head>'  # หลัง CSS ของหน้า → ของกลางชนะเสมอ
+           + '<link rel="stylesheet" href="../common/components.css?v=22"/><link rel="stylesheet" href="../pj/case.css?v=13"/></head>'  # หลัง CSS ของหน้า → ของกลางชนะเสมอ
            + absolutize(top, "blog/") + article + absolutize(foot, "blog/").replace("</body>", f'<div class="cs cs-extras">{extras}</div>' + scripts + "</body>", 1))
     out = re.sub(r'<script src="[^"]*/blog/article\.js"', f'<script src="{BASE}/blog/article.js"', out)
     # ปุ่มสลับภาษา → หน้านี้อีกภาษา (ไม่มีฉบับอังกฤษ = หน้ารวมภาษาอังกฤษ)
