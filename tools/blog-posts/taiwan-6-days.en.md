@@ -46,7 +46,7 @@ Hi, I’m "Tan" 👋🏻 My brother and I each carried one backpack and one phon
 ↳ 5. Day 4 · South to Kaohsiung and Cijin Island  
 ↳ 6. Days 5–6 · Last days in Kaohsiung  
 ↳ 7. The soft power I saw  
-↳ 8. If you go
+↳ 8. Going to Taiwan for the first time: what should you prepare?
 
 ## Before we left: one phone
 
@@ -323,7 +323,7 @@ After six days, the soft power I saw in Taiwan wasn’t anything grand. It was s
 
 As a Product Designer, what I want to bring home is thinking about people from the very first step — not waiting for users to get lost and then adding a sign, but laying out the right path from the start. Taiwan shows that across a whole city.
 
-## If you go
+## Going to Taiwan for the first time: what should you prepare?
 
 - **One EasyCard** works on the MRT, TRA and buses
 - **Shoes with deep grip + a packable rain jacket** early May is the start of plum rain season (梅雨): full waterfalls, slippery paths

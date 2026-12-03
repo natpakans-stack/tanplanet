@@ -18,4 +18,5 @@ OUT=(tanplanet-sites/myfolio/*.html tanplanet-sites/myfolio/en/*.html tanplanet-
 OUT=($(printf "%s\n" "${OUT[@]}" | grep -v "^claude-skills-registry/"))  # VitePress คุมขนาดโลโก้ด้วย CSS เอง — ใส่ width/height แล้วโลโก้บาน 720px
 python3 tools/fix-headings.py "${OUT[@]}"
 python3 tools/fix-img-size.py "${OUT[@]}"
+python3 tools/faq-ld.py "${OUT[@]}"  # หัวข้อคำถาม → FAQPage JSON-LD (AEO)
 echo "build เสร็จ ${L:-(URL จริง)}"

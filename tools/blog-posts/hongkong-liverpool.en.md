@@ -201,7 +201,7 @@ The sun set behind the airport glass just as we waited to board. A closing scene
 
 Sitting there watching the sky change colour, the four days played back in my head. The red street, the 20th minute, the mist on the mountain, the signs overhead. Tired, yes, but the kind of tired you want to keep.
 
-## What to eat (the introvert edition)
+## The introvert edition: what to eat in Hong Kong?
 
 Food in Hong Kong is expensive. You can find anything you want, but it doesn’t come cheap.
 
