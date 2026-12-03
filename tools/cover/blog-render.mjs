@@ -1,3 +1,4 @@
+import { execFileSync } from 'child_process'
 // engine ปกบล็อก: ภาพวาด (AI · ไม่มีตัวหนังสือ) + หัวข้อไทยวางทับ → blog/covers/<slug>.png
 // 1) node tools/cover/blog-render.mjs --next          → ชุดสีถัดไป (ไม่ซ้ำ 3 ปกล่าสุด) + ประโยคสีสำหรับใส่ใน prompt วาดภาพ
 // 2) วาดภาพด้วย AI ตาม prompt นั้น (ดู docs/voice-tan.md › ปกบทความ)
@@ -26,7 +27,7 @@ if (process.argv[2] === '--next') {
   const name = Object.keys(PALETTES).find((k) => !used.some((u) => u.palette === k)) // ชุดที่ยังไม่เคยใช้ก่อน
     ?? Object.keys(PALETTES).find((k) => !recent.includes(k))
   const p = PALETTES[name]
-  console.log(JSON.stringify({ palette: name, ...p, prompt: `the LEFT 45% is EMPTY flat background color ${p.bg}; a ${p.blob} hand-painted blob behind the characters` }, null, 1))
+  console.log(JSON.stringify({ palette: name, ...p, prompt: `background color ${p.bg} everywhere; keep roughly the LEFT 45% free of objects for the title, but do NOT paint a flat panel, box or container there and never cut the scene with a straight vertical edge — the ${p.blob} hand-painted blob and the scene end in an organic, irregular gouache silhouette that fades into the background, small bits (clouds, splashes, a pillar, a pet) may spill a little past it; do not post-process or fill any rectangle` }, null, 1))
   process.exit(0)
 }
 
@@ -38,12 +39,19 @@ const out = (process.argv[3] && !process.argv[3].startsWith('--')) ? process.arg
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const title = esc(spec.title).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>')
 const html = fs.readFileSync(path.join(HERE, 'blog-template.html'), 'utf8')
-  .replaceAll('{{LANG}}', LANG).replaceAll('{{BG}}', spec.bg || pal.bg).replaceAll('{{INK}}', spec.ink || '#1d1d1f')
+  .replaceAll('{{LANG}}', LANG).replaceAll('{{BG}}', artBg() || spec.bg || pal.bg).replaceAll('{{INK}}', spec.ink || '#1d1d1f')
   .replaceAll('{{ACCENT}}', spec.accent || pal.accent).replace('{{SIZE}}', spec.size || 64).replace('{{SUBSIZE}}', spec.subSize || 31)
   .replace('{{ART}}', pathToFileURL(path.resolve(path.dirname(process.argv[2]), spec.art)).href)
   .replace('{{LOGO}}', pathToFileURL(path.join(ROOT, 'tanplanet-sites/myfolio/logo-header.png')).href)
   .replace('{{TEAR}}', tear()).replace('{{ARTSIZE}}', spec.artSize || 'cover')
   .replace('{{TITLE}}', title).replace('{{SUB}}', esc(spec.sub || ''))
+// พื้นหลัง = สีมุมซ้ายบนของภาพวาดจริง → ไม่มีรอยต่อสีระหว่างพื้นกับภาพ (ผู้ใช้ 4 ธ.ค. 2026: ห้ามมีกรอบ/ขอบตรง)
+function artBg() {
+  try {
+    const f = path.resolve(path.dirname(process.argv[2]), spec.art)
+    return execFileSync('python3', ['-I', '-c', 'import sys;from PIL import Image;print("#%02x%02x%02x"%Image.open(sys.argv[1]).convert("RGB").getpixel((8,8)))', f]).toString().trim()
+  } catch { return null } // ponytail: ไม่มี PIL → ใช้ spec.bg
+}
 // ขอบกระดาษฉีก: ซ้าย/ขวาหยักถี่ บน/ล่างหยักห่าง · สุ่มจาก slug ให้ปกเดิม render ซ้ำได้หน้าตาเดิม
 function tear() {
   let s = [...spec.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
