@@ -139,7 +139,7 @@ def build(lang):
     art = "".join(section(i, *it) for i, it in enumerate(ARTICLE_ITEMS, n_case + 1))
     page = f'''<!DOCTYPE html>{html_tag}<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preset — คอมโพเนนต์ชุดเดียวของ tanplanet</title><meta name="robots" content="noindex, nofollow"><meta property="og:title" content="Preset — คอมโพเนนต์ชุดเดียวของ tanplanet"><meta property="og:image" content="https://projects.tanplanet.work/pj/covers/site-preset-{"en" if en else "th"}-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://projects.tanplanet.work/pj/covers/site-preset-{"en" if en else "th"}-og.jpg">{links}
-<link rel="stylesheet" href="{BASE}/blog/article.css"/><link rel="stylesheet" href="../common/components.css?v=21"/>
+<link rel="stylesheet" href="{BASE}/blog/article.css"/><link rel="stylesheet" href="../common/components.css?v=22"/>
 <style>
 .pv-page {{ max-width: var(--tp-container, 1120px); margin: 0 auto; padding: var(--tp-page-top, 100px) 24px 96px; }}
 .pv-title {{ margin: 0; font-family: var(--tp-font-display); font-size: 48px; line-height: 1.15; color: var(--tp-text); }}

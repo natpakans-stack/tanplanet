@@ -233,3 +233,12 @@ p.title.category { margin-top: 0; font-family: var(--tp-font-display, "Google Sa
 /* เมนูของหน้าปัจจุบัน/หมวดที่อยู่ = ตัวเข้ม (ชุดเดียวกับ myfolio ข้อ 22) · เปิดเมนูมือถือ = ซ่อนปุ่มกลับขึ้นบนสุดที่ลอยทับ */
 .header .nav-link[aria-current] { color: var(--tp-text); }
 body:has(.w-nav-button.w--open) .back-to-top { display: none; }
+
+/* แบ่งหน้า — ชุดเดียวใช้ทั้งหน้าผลงาน (pj/projects.js) และหน้าบล็อก (blog-search.js) */
+.pj-pager { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+.pj-pager:empty { display: none; }
+.pj-pg { min-width: 40px; height: 40px; padding: 0 12px; border: 1px solid var(--tp-border-strong); border-radius: 999px; background: var(--tp-surface); font: inherit; font-size: 14px; font-weight: 500; color: var(--tp-text-2); cursor: pointer; }
+.pj-pg:hover:not(:disabled):not(.on) { border-color: var(--tp-text); color: var(--tp-text); }
+.pj-pg.on { background: var(--tp-text); border-color: var(--tp-text); color: var(--tp-on-brand); }
+.pj-pg:disabled { opacity: .35; cursor: default; }
+.pj-pg-nav { font-size: 18px; }
