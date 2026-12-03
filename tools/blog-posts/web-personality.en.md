@@ -12,6 +12,8 @@ Recently **Ahmad Shadeed** — a Design Engineer whose CSS articles many web fol
 
 Ahmad opens with a row of cartoon faces and asks: “Can you spot the unique one?”
 
+![Nine identical cartoon faces](https://myfolio.tanplanet.work/blog/img/web-personality/a-faces.webp "“Can you spot the unique face?” (image from ishadeed.com)")
+
 The answer is… none. They’re all the same.
 
 That’s the web of 2026 as he sees it. People prompt AI to build a page and believe they got something original, when it’s really a copy of what the AI has already seen a million times.
@@ -22,13 +24,19 @@ My favorite line from the piece:
 
 He compares it to coffee. We all drink it differently. Someone starts with Turkish coffee and ends up a home barista. Taste changes with life, and that’s what makes human work feel human.
 
+![Four characters, each with their own coffee order](https://myfolio.tanplanet.work/blog/img/web-personality/a-coffee.webp "Everyone likes their coffee differently (image from ishadeed.com)")
+
 AI doesn’t have a life like that, so it always picks what “most people use.”
+
+![A unique human background next to an LLM background made of scraped data](https://myfolio.tanplanet.work/blog/img/web-personality/a-background.webp "Left: a human background is unique · Right: an LLM’s background is what it scraped (image from ishadeed.com)")
 
 ## What do you get from a one-shot?
 
 Ahmad asked Claude to one-shot the homepage of a business bank. Looked at on its own, the result looks fine.
 
 Then he kept the same layout, swapped the content for a coffee roaster, changed the colors and blurred the screen… and you can’t tell what the site is selling.
+
+![The Kahwa coffee roaster homepage one-shot by AI](https://myfolio.tanplanet.work/blog/img/web-personality/a-kahwa-ai.webp "The Kahwa coffee site one-shot by AI — eyebrow, gradient headline, three stats, the full recipe (image from ishadeed.com)")
 
 I made a similar picture: one layout, three businesses.
 
@@ -80,9 +88,19 @@ To me this is the heart of the article: how we got here.
 
 **The early web (late 90s – early 2000s)** was a list of links, because of slow internet and small screens. Then Apple put a big image at the top and everyone followed. But each site had a *reason* for what to show first, and no two looked alike.
 
+![Amazon homepage in 1999](https://myfolio.tanplanet.work/blog/img/web-personality/a-amazon-1999.webp)
+![Apple homepage in 2000](https://myfolio.tanplanet.work/blog/img/web-personality/a-apple-2000.webp)
+![LEGO homepage in 2003](https://myfolio.tanplanet.work/blog/img/web-personality/a-lego-2003.webp)
+
+*Amazon 1999 · Apple 2000 · LEGO 2003 — same era, yet none of them look alike (images from ishadeed.com)*
+
 **The Bootstrap era (2010 – 2020)** gave everyone the same building blocks. Don’t change the theme, and you look like everyone else. Add templates under $50 where you just swap the logo and colors. By 2015 people were already complaining that web design had become a formula: big hero + button → three feature blocks → another button.
 
+![The Bootstrap Hello, world! template on a laptop](https://myfolio.tanplanet.work/blog/img/web-personality/a-bootstrap.webp "Bootstrap’s “Hello, world!” page, seen all over the web back then (image from ishadeed.com)")
+
 **Tailwind and shadcn (2021 – now)** made building much faster, but everyone starts from the same defaults, and you can copy whole sections.
+
+![Image search results of Linear-style landing pages that all look alike](https://myfolio.tanplanet.work/blog/img/web-personality/a-linear-like.webp "Search “Linear landing page” and everything looks the same (image from ishadeed.com)")
 
 And what did AI learn from? Templates, UI kits, component libraries, SaaS sites that copy Linear, and every “boost conversions” recipe out there.
 
@@ -98,7 +116,16 @@ His approach comes down to four steps.
 
 **Content first** — write it yourself, as a sketch or a list. AI can write it, but then you won’t really understand it.
 
+![The Kahwa homepage as plain content, no design yet](https://myfolio.tanplanet.work/blog/img/web-personality/a-kahwa-content.webp "Start with plain content, no styling yet (image from ishadeed.com)")
+
 **Ask brand questions** — If the brand were a person, what would they look like? How does it feel to walk into the shop? Is the coffee bag paper or foil? He used the café’s real walls as a paper texture, then sketched until he found the idea of a coffee-bag-shaped header — in under an hour in Figma.
+
+![The real café interior and a paper coffee bag](https://myfolio.tanplanet.work/blog/img/web-personality/a-cafe.webp)
+![A notebook sketch of a coffee-bag-shaped header](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp)
+
+*The real café and coffee bag → a sketch of a coffee-bag header (images from ishadeed.com)*
+
+![The final Kahwa homepage with café-wall texture and a coffee-bag header](https://myfolio.tanplanet.work/blog/img/web-personality/a-kahwa-final.webp "The result: a site that is unmistakably this coffee shop (image from ishadeed.com)")
 
 **Don’t make everything unusual** — navigation, buttons and familiar patterns shouldn’t change just to look different. What should change is typography, imagery and illustration that show the brand’s character.
 
@@ -144,4 +171,4 @@ Thanks to Ahmad Shadeed for a great article, and thank you for reading this far.
 
 ---
 
-*Original: Ahmad Shadeed, “The web is losing its personality” — [ishadeed.com/article/web-personality](https://ishadeed.com/article/web-personality/) · All illustrations on this page are my own.*
+*Original: Ahmad Shadeed, “The web is losing its personality” — [ishadeed.com/article/web-personality](https://ishadeed.com/article/web-personality/) · Images marked “image from ishadeed.com” belong to Ahmad Shadeed · all other illustrations are my own.*
