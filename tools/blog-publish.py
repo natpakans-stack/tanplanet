@@ -148,6 +148,7 @@ def main(spec_path):
         if lang == "en" and (MF / f"blog/covers/{slug}-en.webp").exists():  # ปกอังกฤษ (blog-render.mjs --en)
             t = t.replace(f"covers/{slug}.webp", f"covers/{slug}-en.webp").replace(f"covers/{slug}-og.jpg", f"covers/{slug}-en-og.jpg")
         (MF / f"{pre}blog/{slug}.html").write_text(t)
+        import subprocess; subprocess.run([sys.executable, str(ROOT / "tools/faq-ld.py"), str(MF / f"{pre}blog/{slug}.html")], check=True)  # หัวข้อคำถาม → FAQPage
         print("หน้า", f"{pre}blog/{slug}.html")
 
         # การ์ด: โคลนการ์ดต้นแบบในแต่ละหน้ารวม แทรกเป็นใบแรก
@@ -166,6 +167,8 @@ def main(spec_path):
                    .replace(tl, esc(L["title"])).replace(ex, esc(L["excerpt"])))
             new = re.sub(r'(class="bp-cover" src="[^"]*" alt=")[^"]*"', lambda m: m.group(1) + esc(alt_cover) + '"', new, count=1)
             new = re.sub(r'(blog-category/)[a-z]+(\.html" class="blog-post-category">)[^<]*', lambda m: m.group(1) + sp["category"] + m.group(2) + (cat_th if lang == "th" else cat_en), new, count=1)  # ป้ายหมวดตามบทความ ไม่ใช่ของการ์ดต้นแบบ
+            if "blog-category/" in page:  # การ์ดโคลนจากหน้าอื่นมี ./blog-category/ → ในหน้าหมวดกลายเป็น blog-category/blog-category/ (ลิงก์เสีย)
+                new = new.replace('href="./blog-category/', 'href="./')
             new = re.sub(r'<div class="blog-post-date">[^<]*</div>', f'<div class="blog-post-date">{EN_MONTH[mo - 1] if "index" in page else EN_MON[mo - 1]} {d}, {y}</div>', new, count=1)
             new = re.sub(r"<div>\d+</div><div>([\s\xa0])(นาที|min read)</div>", lambda m: f"<div>{mins}</div><div>{m.group(1)}{m.group(2)}</div>", new, count=1)  # ช่องว่างหน้า "นาที" เป็น NBSP
             first = s.index('<div role="listitem" class="w-dyn-item">', s.index(card) - 20000 if False else 0)
