@@ -92,7 +92,7 @@ Orca’s site quotes a number of users. Here are three angles I liked.
 
 ## So how has it been for me?
 
-I use Orca on real work every day — the tanplanet sites (portfolio · blog · projects) and the admin I’m writing this post in.
+I use Orca on real work every day — the tanplanet sites (portfolio · blog · projects) and the admin I’m writing this post in. (How a designer like me ended up coding with AI is in [My First Year at an AI Company](https://blog.tanplanet.work/en/one-year-ai-company).)
 
 The biggest change: I stopped waiting.
 

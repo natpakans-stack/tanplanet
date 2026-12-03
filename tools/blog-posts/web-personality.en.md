@@ -116,7 +116,7 @@ His approach comes down to four steps.
 
 **Ask brand questions** — If the brand were a person, what would they look like? How does it feel to walk into the shop? Is the coffee bag paper or foil? He used the café’s real walls as a paper texture, then sketched until he found the idea of a coffee-bag-shaped header — in under an hour in Figma.
 
-![The real café interior and a paper coffee bag](https://myfolio.tanplanet.work/blog/img/web-personality/a-cafe.webp)
+![A café with bare concrete walls and a bicycle by the counter, next to paper coffee bags on a shelf](https://myfolio.tanplanet.work/blog/img/web-personality/a-cafe.webp)
 
 ![A notebook sketch of a coffee-bag-shaped header](https://myfolio.tanplanet.work/blog/img/web-personality/a-sketch.webp "The real café and coffee bag → a sketch of a coffee-bag header (images from ishadeed.com)")
 
@@ -153,6 +153,8 @@ If I had to boil it down to my own method, it’s three things.
 - **Let AI do the heavy lifting, you do the thinking** — structure, data, repetitive code: let it go. Content, brand and the “why” are yours to answer.
 - **Tell it what makes you *you*, not just what you want** — “make a nice website” gets you the average. Real photos, your handwriting, brand colors or your mascot are things AI can never guess.
 - **Don’t stop at round one** — use the seven signs above as a checklist. For each one you find, ask “why is this here?” If you can’t answer, delete it.
+
+If you want to read more, I wrote about designers and AI in [Why Devs Embrace AI but Product Designers Hesitate](https://blog.tanplanet.work/en/designer-vs-dev-ai), and how I run several AIs on real work in [my Orca review](https://blog.tanplanet.work/en/orca-review).
 
 ## Wrapping up
 
