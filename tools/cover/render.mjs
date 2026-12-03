@@ -3,9 +3,11 @@
 import { chromium } from '/Users/natpakansirirat/.claude/skills/playwright-skill/node_modules/playwright/index.mjs';
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'pj/covers.json'), 'utf8'));
+// COVERS=tools/cover/blog-covers.json → ปกบล็อกด้วย engine เดียวกัน (มี desc แทนแถบ meta · out = โฟลเดอร์ปลายทาง · image นับจาก ROOT)
+const SRC = process.env.COVERS || 'pj/covers.json';
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, SRC), 'utf8'));
 const dDir = path.join(ROOT, 'pj/covers.d');   // ส่วนที่ agent แต่ละตัวเขียนแยกไฟล์ (รวมทับ covers.json)
-if (fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter(f => f.endsWith('.json'))) Object.assign(data, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')));
+if (!process.env.COVERS && fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter(f => f.endsWith('.json'))) Object.assign(data, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')));
 const tpl = fs.readFileSync(path.join(ROOT, 'tools/cover/template.html'), 'utf8');
 const BG = { magenta:'linear-gradient(135deg,#fce7f3,#fbcfe8)', blue:'linear-gradient(135deg,#dbeafe,#bfdbfe)', cyan:'linear-gradient(135deg,#cffafe,#a5f3fc)',
   green:'linear-gradient(135deg,#d1fae5,#a7f3d0)', orange:'linear-gradient(135deg,#ffedd5,#fed7aa)', purple:'linear-gradient(135deg,#ede9fe,#ddd6fe)',
@@ -17,12 +19,12 @@ const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const L = { th:{ type:'ประเภท', status:'สถานะ', me:'ผู้ออกแบบ', done:'เสร็จแล้ว', wip:'กำลังทำ' }, en:{ type:'Type', status:'Status', me:'Designer', done:'Complete', wip:'In progress' } };
 const avatar = pathToFileURL(path.join(ROOT, 'tanplanet-sites/myfolio/_ext/cdn.prod.website-files.com/608d62778637273e1880cb8d/688f5899cad39483c4e11c49_Profile_Webflow.webp')).href;
 const only = process.argv.slice(2);
-const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: process.env.COVERS ? 1.5 : 1 }); // ปกบล็อกใช้ 2400 กว้าง
 for (const [slug, c] of Object.entries(data)) {
   if (only.length && !only.includes(slug)) continue;
   for (const lang of ['th', 'en']) {
     const t = c[lang]; if (!t) continue;
-    const img = pathToFileURL(path.join(ROOT, slug, c.image)).href;
+    const img = pathToFileURL(c.out ? path.join(ROOT, c.image) : path.join(ROOT, slug, c.image)).href;
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     const html = tpl.replaceAll('{{BG}}', BG[c.color] || BG.green).replaceAll('{{LANG}}', lang)
       .replace('{{TAGS}}', t.tags.map(x => `<span class="tag">${esc(x)}</span>`).join(''))
@@ -31,9 +33,10 @@ for (const [slug, c] of Object.entries(data)) {
       .replace('{{TYPE_ICON}}', svg(ICON[c.type] || ICON['Web App'])).replace('{{TYPE}}', c.type)
       .replace('{{STATUS_CLS}}', c.status === 'wip' ? 'wip' : '').replace('{{STATUS}}', L[lang][c.status === 'wip' ? 'wip' : 'done'])
       .replace('{{AVATAR}}', avatar).replace('{{IMAGE}}', img).replace('{{SHOT_CLS}}', c.phone ? 'phone' : '');
-    const tmp = path.join(ROOT, `tools/cover/.tmp-${slug}-${lang}.html`); fs.writeFileSync(tmp, html);
+    const page = t.desc ? html.replace(/<div class="meta">[\s\S]*?\n<\/div>/, `<p class="desc">${esc(t.desc)}</p>`) : html;
+    const tmp = path.join(ROOT, `tools/cover/.tmp-${slug}-${lang}.html`); fs.writeFileSync(tmp, page);
     await p.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-    await p.screenshot({ path: path.join(ROOT, `pj/covers/${slug}-${lang}.png`) });
+    await p.screenshot({ path: path.join(ROOT, c.out || 'pj/covers', `${slug}-${lang}.png`) });
     fs.unlinkSync(tmp); console.log('ok', slug, lang);
   }
 }
