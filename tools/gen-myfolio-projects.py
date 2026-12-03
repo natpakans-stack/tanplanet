@@ -7,6 +7,7 @@
 - เปลือกหน้า (navbar · footer · CSS/JS) ยืมจาก myfolio/blog.html ของภาษานั้น · CSS/JS ของหน้านี้อยู่ที่ pj/
 - เมนู "ผลงาน"/"Portfolio" ทุกหน้า myfolio ชี้มาที่นี่
 """
+import html
 import posixpath
 import re
 import sys
@@ -175,7 +176,7 @@ def update_hero(cs):
         for old, it in zip(olds, latest):
             style = re.search(r'style="([^"]*)"', old).group(1)
             new = (f'<a class="fh-card" href="{PROJ}/{it["slug"]}/" style="{style}">'
-                   f'<img src="{proj_base}/pj/covers/{it["slug"]}-{lang}.webp" alt="" loading="eager" decoding="async"/>'
+                   f'<img src="{proj_base}/pj/covers/{it["slug"]}-{lang}.webp" alt="{html.escape(html.unescape((en_map.get(it["slug"] + "/") or {}).get("title", it["title"]) if lang == "en" else it["title"]))}" loading="eager" decoding="async"/>'
                    f'<span class="fh-ava" style="--c:{COLOR.get(it["color"], "#1f1f1f")}" aria-hidden="true">{it["icon"]}</span>'
                    f'<b>{(en_map.get(it["slug"] + "/") or {}).get("title", it["title"]) if lang == "en" else it["title"]}</b>'
                    f'<span>{(en_map.get(it["slug"] + "/") or {}).get("type", it["type"]) if lang == "en" else it["type"]}</span></a>')
