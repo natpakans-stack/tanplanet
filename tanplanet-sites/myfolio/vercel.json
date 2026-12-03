@@ -1,5 +1,5 @@
 {
-  "buildCommand": "python3 ../../tools/clean-links.py .",
+  "buildCommand": "python3 ../../tools/split-blog.py myfolio .",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
@@ -16,13 +16,43 @@
       "permanent": true
     },
     {
+      "source": "/blog",
+      "destination": "https://blog.tanplanet.work/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([A-Za-z0-9-]+)",
+      "destination": "https://blog.tanplanet.work/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "https://blog.tanplanet.work/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/:slug([A-Za-z0-9-]+)",
+      "destination": "https://blog.tanplanet.work/en/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog-category/:slug([A-Za-z0-9-]+)",
+      "destination": "https://blog.tanplanet.work/category/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog-category/:slug([A-Za-z0-9-]+)",
+      "destination": "https://blog.tanplanet.work/en/category/:slug",
+      "permanent": true
+    },
+    {
       "source": "/portfolio",
       "destination": "https://projects.tanplanet.work/",
       "permanent": true
     },
     {
       "source": "/category/:slug",
-      "destination": "/blog",
+      "destination": "https://blog.tanplanet.work/",
       "permanent": true
     },
     {

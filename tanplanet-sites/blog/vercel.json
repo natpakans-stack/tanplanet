@@ -1,0 +1,18 @@
+{
+  "buildCommand": "python3 ../../tools/split-blog.py blog ../myfolio out",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/blog/:slug([A-Za-z0-9-]+)",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
