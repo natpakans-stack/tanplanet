@@ -10,7 +10,7 @@ const INK = '#1d1d1f', DAY = ['#E2572B', '#2F5BD3', '#1E8E5A']
 const P = {
   air: [103.6697, 1.6413], hotel: [103.648, 1.441], lego: [103.6297, 1.4268], kota: [103.6370, 1.4300],
   jbs: [103.7646, 1.4627], wdl: [103.7695, 1.4450], wmrt: [103.7865, 1.4370], outram: [103.8396, 1.2803],
-  harbour: [103.8217, 1.2653], uss: [103.8238, 1.2540], china: [103.8443, 1.2833],
+  harbour: [103.8217, 1.2653], uss: [103.8238, 1.2540], china: [103.8443, 1.2833], merlion: [103.8545, 1.2868],
   glass: [103.7524, 1.4723], ancient: [103.7636, 1.4614], thn: [103.7612, 1.4628],
 }
 // วิวพอร์ต: พอดีกับจุดชุดหนึ่ง (หรือกรอบที่กำหนด) ในกรอบ w×h
@@ -58,12 +58,12 @@ function overview() {
   const W = 694, H = 640
   const M = view([], W, H, 0, [103.57, 103.93, 1.215, 1.675])
   const thin = (pts, col, bend) => pts.slice(1).map((p, k) => route(M(pts[k]), M(p), col, '', bend).replace('stroke-width="4"', 'stroke-width="3.5"')).join('')
-  const routes = thin([P.air, P.hotel, P.lego], DAY[0], -0.15) + thin([P.hotel, P.jbs, P.wdl, P.wmrt, P.outram, P.uss], DAY[1], -0.1) + thin([P.uss, P.china], DAY[1], 0.4)
+  const routes = thin([P.air, P.hotel, P.lego], DAY[0], -0.15) + thin([P.hotel, P.jbs, P.wdl, P.wmrt, P.outram, P.uss], DAY[1], -0.1) + thin([P.uss, P.merlion, P.china], DAY[1], 0.4)
     + thin([P.hotel, P.thn, P.air], DAY[2], 0.12)
   const S = [
     [P.air, '✈', INK, 'สนามบินเซไน', [22, 6]], [P.lego, 1, DAY[0], 'LEGOLAND', [0, 30, 'middle']],
     [P.jbs, 3, DAY[2], 'ย่านเก่า JB', [22, -6]], [P.wdl, 2, DAY[1], 'ด่าน Woodlands', [22, 22]],
-    [P.uss, 2, DAY[1], 'Universal Studios', [-22, 8, 'end']], [P.china, 2, DAY[1], 'ไชน่าทาวน์', [22, -8]],
+    [P.uss, 2, DAY[1], 'Universal Studios', [-22, 8, 'end']], [P.china, 2, DAY[1], 'ไชน่าทาวน์', [-22, -14, 'end']], [P.merlion, 2, DAY[1], 'Merlion', [22, 6]],
   ]
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${land(M)}${routes}
 ${label(M([103.70, 1.56]), 'ยะโฮร์ · มาเลเซีย', [0, 0, 'middle'], 19)}${label(M([103.80, 1.36]), 'สิงคโปร์', [0, 0, 'middle'], 19)}${label(M([103.71, 1.30]), 'ช่องแคบยะโฮร์', [0, 0, 'middle'], 15)}
@@ -71,7 +71,7 @@ ${S.map(([ll, n, c, t, l]) => pin(M(ll), n, c, 0.85) + label(M(ll), t, l, 18)).j
 ${home(M(P.hotel))}${label(M(P.hotel), 'ที่พัก', [-20, -14, 'end'], 18)}</svg>`
   const cards = [
     card(1, DAY[0], 'วันที่ 1', 'LEGOLAND', 'เซไน → ที่พัก → LEGOLAND → Kota Iskandar'),
-    card(2, DAY[1], 'วันที่ 2', 'สิงคโปร์', 'ETS ข้ามด่าน → Universal → ไชน่าทาวน์'),
+    card(2, DAY[1], 'วันที่ 2', 'สิงคโปร์', 'ETS ข้ามด่าน → Universal → Merlion → ไชน่าทาวน์'),
     card(3, DAY[2], 'วันที่ 3', 'ย่านเก่า JB', 'วัดกระจก · วัดเต๋า · Tan Hiok Nee → บินกลับ'),
   ].join('')
   return page(`<h3>3 วัน 2 ประเทศ <em>เราไปไหนบ้าง</em></h3><div class="sub">นอนนูซาจายา ฝั่งมาเลเซียทั้ง 2 คืน · สีเส้น = วัน</div>
@@ -85,9 +85,9 @@ const DAYS = [
     stops: [[P.air, 'สนามบินเซไน · FD512', [22, 6]], [P.hotel, 'ฝากกระเป๋าที่พัก', [-22, -18, 'end']], [P.lego, 'LEGOLAND · Sea Life', [-8, 30, 'middle']], [P.kota, 'Kota Iskandar', [22, -18]]],
     legs: [['Grab', 0.15, [-10, 0]], ['', -0.3], ['', -0.4]] },
   { t: 'วันที่ 2', h: 'ข้ามด่านไป Universal', H: 700, pad: 60, fit: [P.hotel, P.jbs, P.uss, [103.92, 1.28]],
-    z: { box: [103.805, 103.855, 1.244, 1.304], rect: [24, 380, 320, 300], name: 'ซูมเซนโตซ่า · ไชน่าทาวน์' },
-    stops: [[P.jbs, 'JB Sentral', [-22, -16, 'end']], [P.wdl, 'Woodlands CIQ', [-22, 22, 'end']], [P.wmrt, 'Woodlands MRT', [22, 4]], [P.outram, 'Outram Park', [22, 8]], [P.harbour, 'HarbourFront', [22, 6]], [P.uss, 'Universal Studios', [22, 4]], [P.china, 'ไชน่าทาวน์', [-30, 8, 'end']]],
-    legs: [['Grab', -0.15, [-40, 16]], ['ETS', 0.5, [-44, 0]], ['บัส 905', -0.3, [96, -34]], ['MRT', -0.15, [40, 0]], ['', -0.5], ['', 0.6], ['', 0.4]], start: P.hotel },
+    z: { box: [103.812, 103.862, 1.247, 1.297], rect: [24, 380, 320, 300], name: 'ซูมเซนโตซ่า · Marina Bay', bottom: 1 },
+    stops: [[P.jbs, 'JB Sentral', [-22, -16, 'end']], [P.wdl, 'Woodlands CIQ', [-22, 22, 'end']], [P.wmrt, 'Woodlands MRT', [22, 4]], [P.outram, 'Outram Park', [-20, 8, 'end']], [P.harbour, 'HarbourFront', [22, 6]], [P.uss, 'Universal Studios', [22, 4]], [P.merlion, 'Merlion', [-22, -34, 'end']], [P.china, 'ไชน่าทาวน์', [0, 32, 'middle']]],
+    legs: [['Grab', -0.15, [-40, 16]], ['ETS', 0.5, [-44, 0]], ['บัส 905', -0.3, [96, -34]], ['MRT', -0.15, [40, 0]], ['', -0.5], ['', 0.6], ['', 0.4], ['', 0.4]], start: P.hotel },
   { t: 'วันที่ 3', h: 'วัด ของกิน แล้วบินกลับ', H: 520, pad: 60, fit: [P.air, P.hotel, [103.80, 1.45]],
     z: { box: [103.746, 103.770, 1.457, 1.477], rect: [370, 200, 300, 260], name: 'ซูมย่านเก่า JB' },
     stops: [[P.glass, 'วัดกระจก', [0, 28, 'middle']], [P.ancient, 'วัดเต๋า · เซียมซี', [-4, 30, 'end']], [P.thn, 'Tan Hiok Nee', [-20, -24, 'end']], [P.air, 'สนามบินเซไน · FD511', [22, 6]]],
@@ -117,7 +117,7 @@ function dayMap(d, i) {
 <defs><clipPath id="zc"><rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="18"/></clipPath></defs>
 <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="18" fill="#DDEFF7"/><g clip-path="url(#zc)">${land(Z)}${zoomR}${inBox(box, P.hotel) ? home(Z(P.hotel)) : ''}</g>
 <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="18" fill="none" stroke="${INK}" stroke-width="3"/>
-<text x="${rx + rw - 14}" y="${ry + 28}" text-anchor="end" font-size="16" font-weight="700" fill="${col}">${d.z.name || 'ซูมจิมซาจุ่ย'}</text>`
+<text x="${rx + rw - 14}" y="${ry + (d.z.bottom ? rh - 14 : 28)}" text-anchor="end" font-size="16" font-weight="700" fill="${col}">${d.z.name || 'ซูมจิมซาจุ่ย'}</text>`
   }
   const svg = `<svg width="${W}" height="${d.H}" viewBox="0 0 ${W} ${d.H}">${land(V)}${mainR}${d.z ? '' : home(V(P.hotel))}${zoom}${d.z ? '' : zoomR}${pins}</svg>`
   return page(`<h3>${d.t} · <em>${d.h}</em></h3><div class="map">${svg}</div>
