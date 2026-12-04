@@ -6,6 +6,8 @@
 
 และถ้าจะไปทั้งที ก็ต้องสองสวนไปเลย
 
+แต่พอกลับมาไล่ดูรูป นอกจากสองสวนนี้แล้ว เวลาที่เหลือเกือบทั้งหมดคือการ **เดินเมือง** ไปวัด ดูสถาปัตยกรรม ดูบ้านเมืองของเขาไปเรื่อย ๆ ซึ่งก็คือการเที่ยวแบบที่ผมชอบนั่นแหละครับ (ฮ่า ฮ่า)
+
 **ทริปนี้สั้น ๆ**
 
 - 3 วัน 2 คืน · 10–12 ส.ค. 2567 · 2 คน
@@ -77,10 +79,13 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ![ม้าน้ำเกาะสาหร่ายในตู้สีเขียว](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-horse.webp?v=2)
 ![แมงกะพรุนเรืองแสงในตู้มืด](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-jelly.webp?v=2)
+
+ม้าน้ำเกาะสาหร่ายนิ่ง ๆ แมงกะพรุนลอยเรืองแสงอยู่ในตู้มืด
+
 ![ฝูงปลาสีเหลืองใต้แสงไฟสีม่วง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-fish.webp?v=2)
 ![ปูยักษ์ขายาวบนพื้นทรายสีส้ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sea-crab.webp?v=2)
 
-ม้าน้ำเกาะสาหร่ายนิ่ง ๆ แมงกะพรุนลอยเรืองแสงอยู่ในตู้มืด ฝูงปลาสีเหลืองว่ายผ่านแสงไฟสีม่วง แล้วก็ปูยักษ์ขายาวบนทรายสีส้ม ตู้ละนิดละหน่อย เดินไม่นานก็ครบ
+ฝูงปลาสีเหลืองว่ายผ่านแสงไฟสีม่วง แล้วก็ปูยักษ์ขายาวบนทรายสีส้ม ตู้ละนิดละหน่อย เดินไม่นานก็ครบ
 
 ![ตู้ปลาสีม่วงใน SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4?v=2)
 ![ปลาเก๋ายักษ์ว่ายผ่านซากเรือในตู้ใหญ่](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4?v=2)
@@ -153,6 +158,21 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ถ้าต้องเลือกตัวเดียว ผมยกให้ **Canopy Flyer** ขาลอยเหนือยอดไม้ หวาดเสียวกำลังดี วิวสวย แถมคิวสั้น เลยวนกลับไปเล่นซ้ำได้หลายรอบ
 
+ระหว่างคิวแต่ละตัว เราเดินไล่ไปทีละโซน
+
+![ซุ้มประตู Hollywood ใต้หลังคากระจก ทางเข้าโซนแรกของ Universal](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/hollywood-gate.webp)
+
+![ปราสาท Far Far Away สีครีมยอดแหลมใต้ฟ้าครึ้ม](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/far-far-away.webp)
+![รางรถไฟเหาะสองสายพันกันในโซน Sci-Fi City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/scifi-coaster.webp)
+![มินเนียนตัวโตห้อยอยู่หน้าตึกโซน New York](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/minion.webp)
+
+จากถนน Hollywood ไปปราสาท Far Far Away ของเชร็ค ผ่านรางรถไฟเหาะที่พันกันยุ่งในโซน Sci-Fi แล้วก็เจอมินเนียนตัวเท่าตึกห้อยอยู่ที่โซน New York
+
+![สองพี่น้องเซลฟี่กลางถนน Hollywood Boulevard ใน Universal](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-selfie.webp)
+![โคมไฟสีส้มห้อยเต็มเพดานหน้า Resorts World Sentosa ก่อนออกจาก Universal](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
+
+ตอนแรกส่วนนี้ผมเขียนไว้แค่ไม่กี่บรรทัด แต่พอย้อนกลับไปไล่ดูรูปทีละรูป ถึงได้เห็นว่าวันนั้นเราสนุกกับ Universal กันมากจริง ๆ
+
 ### วิดีโอคอลหาแม่ที่ Merlion
 
 ออกจาก Universal แล้วยังไม่อยากกลับ เรานั่ง MRT ต่อไปที่ Marina Bay
@@ -172,7 +192,6 @@ Merlion คือแลนด์มาร์กที่เกือบทุก
 จาก Marina Bay เราไปต่อที่ไชน่าทาวน์ก่อนย้อนกลับยะโฮร์
 
 ![โคปุรัมวัดฮินดูสีสดย่านไชน่าทาวน์ สิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp?v=2)
-![โคมไฟสีส้มและคนเดินเต็มถนนไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
 ![แทนยืนดูมือถือหน้าร้านในย่านไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-tan.webp?v=2)
 
 เดินดูไฟกับตึกเก่า กินข้าวเย็นกันตรงนั้น แล้วก็เจอวัดฮินดูตั้งอยู่กลางไชน่าทาวน์ ซุ้มประตูสูงหลายชั้นมีรูปปั้นเทพสีสดเรียงซ้อนกันจนเต็ม เป็นภาพตัวอย่างของเมืองหลายวัฒนธรรม ที่จะตามมาให้เห็นอีกเยอะในวันพรุ่งนี้
@@ -187,7 +206,7 @@ Merlion คือแลนด์มาร์กที่เกือบทุก
 
 เริ่มที่ **วัดกระจก Arulmigu Sri Rajakaliamman** ข้างในเป็นกระจกทั้งห้อง แสงสะท้อนไปมาสวยมาก (ต้องถอดรองเท้า และมีค่าเข้า) 
 
-![สองพี่น้องยืนหน้าภาพเทพหน้าสีฟ้าที่ประดับด้วยกระจกทั้งผนัง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-temple.webp)
+![ภาพเทพหน้าสีฟ้าบนผนังที่ประดับด้วยกระจกทั้งผนัง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-temple.webp?v=2)
 ![ภาพบุคคลจากหลายศาสนาประดับกระจกบนผนังวัด](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-mural.webp)
 ![โถงวัดกระจกสะท้อนแสงไฟระยิบระยับ](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-hall.webp)
 
@@ -195,12 +214,15 @@ Merlion คือแลนด์มาร์กที่เกือบทุก
 
 จากนั้นเดินต่อไป **วัดเต๋า Johor Ancient Temple** (柔佛古庙)
 
+![โคปุรัมวัดฮินดูมองผ่านหลังคากระจก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp?v=2)
 ![ธงสามเหลี่ยมหลากสีขึงเหนือวัดฮินดูในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp?v=2)
 ![เทวรูปสีสดบนซุ้มประตูวัดฮินดู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp?v=2)
-![โคปุรัมวัดฮินดูมองผ่านหลังคากระจก](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-gopuram.webp?v=2)
+
+ธงสามเหลี่ยมหลากสีขึงพาดเหนือหลังคาวัดฮินดู รูปปั้นเทพสีสดนั่งเรียงอยู่บนซุ้ม
+
 ![ประตูวัดเต๋า Johor Ancient Temple ป้ายอักษรจีนสีทอง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-taoist.webp?v=2)
 
-ธงสามเหลี่ยมหลากสีขึงพาดเหนือหลังคาวัดฮินดู รูปปั้นเทพสีสดนั่งเรียงอยู่บนซุ้ม เดินไปอีกนิดก็เป็นวัดเต๋าผนังฟ้าอ่อน ประตูไม้สีแดง กับป้ายอักษรจีนสีทอง
+เดินไปอีกนิดก็เป็นวัดเต๋าผนังฟ้าอ่อน ประตูไม้สีแดง กับป้ายอักษรจีนสีทอง
 
 ### เซียมซีที่ทำตารางสรุปให้เสร็จ
 
@@ -216,18 +238,23 @@ Merlion คือแลนด์มาร์กที่เกือบทุก
 
 สิ่งที่ทริปนี้ทิ้งไว้ในหัวผมมากที่สุด ไม่ใช่เครื่องเล่น แต่เป็นความหลากหลายของเมือง
 
+นอกจากสวนสนุก ทริปนี้คือการเดินล้วน ๆ เดินเข้าวัด เดินดูตึกเก่า ดูว่าบ้านเมืองเขาหน้าตาเป็นยังไง แล้วก็ค่อย ๆ เห็นว่ามันสวยในแบบของมัน
+
 วัดฮินดู วัดจีน มัสยิด อยู่ห่างกันแค่เดินถึง ในย่านที่เราเดิน ผมเห็นคนอินเดียเยอะกว่าที่คิดไว้มาก และเจอคนสิงคโปร์ข้ามมาพักฝั่งยะโฮร์เยอะมาก
 
 มื้อที่ต้องบอกต่อคือ **Yi He Feng Food & Tea** (壹禾豐·人文茶館) ข้าวหมูพะโล้ราดไข่ วุ้นเส้นโปะเกี๊ยวทอด กับซุปสาหร่าย อร่อยมาก แนะนำครับ
 
 ![ข้าวหมูพะโล้ วุ้นเส้นเกี๊ยวทอด และซุปสาหร่ายที่ Yi He Feng Food & Tea](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/yi-he-feng.webp?v=2)
 
-![มิวรัลรูปเด็กบนผนังตึกสูงในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp?v=2)
-![กราฟฟิตีบนตู้คอนเทนเนอร์ริมทาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp?v=2)
 ![ป้ายถนน Jalan Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-tanhioknee.webp?v=2)
 ![ตึกแถวเก่าสีขาวฟ้าย่าน Tan Hiok Nee](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-shophouse.webp?v=2)
 
-เดินเล่นแถว Tan Hiok Nee กับ Heritage Walk ผนังตึกหลายหลังมีภาพวาดสีจัด ตึกแถวเก่าทาสีขาวสลับฟ้า แทรกด้วยคาเฟ่เล็ก ๆ
+เดินเล่นแถว Tan Hiok Nee กับ Heritage Walk ตึกแถวเก่าทาสีขาวสลับฟ้า แทรกด้วยคาเฟ่เล็ก ๆ
+
+![มิวรัลรูปเด็กบนผนังตึกสูงในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-mural.webp?v=2)
+![กราฟฟิตีบนตู้คอนเทนเนอร์ริมทาง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-street-art.webp?v=2)
+
+ผนังตึกหลายหลังมีภาพวาดสีจัด บางผนังสูงเกือบเท่าตึก
 
 ![คาเฟ่ไม้โทนขาวในย่านเก่ายะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-cafe-in.webp?v=2)
 ![หน้าต่างบานใหญ่มองออกไปเห็นเมืองยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-window.webp?v=2)
