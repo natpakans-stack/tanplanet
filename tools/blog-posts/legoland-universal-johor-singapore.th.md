@@ -40,6 +40,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ![เรือเลโก้สีเหลืองและสีน้ำเงินจอดเรียงที่ท่าในโซน LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-boats.webp?v=2)
 ![รถตำรวจและรถดับเพลิงเลโก้จอดเรียงหน้าสถานีดับเพลิงสีแดง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-city-trucks.webp?v=2)
+![รถเลโก้คันเล็กสีเหลืองวิ่งบนถนนจำลองในโซน LEGO City](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/lego-driving.webp)
 
 ฝั่ง LEGO City เหมือนเดินเข้าไปในกล่องเลโก้ เรือลำเล็กสีเหลืองกับสีน้ำเงินจอดเรียงรอที่ท่าไม้ ส่วนรถดับเพลิงกับรถตำรวจจอดเข้าแถวหน้าสถานีสีแดงที่มีหอนาฬิกา
 
@@ -53,7 +54,10 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 แต่ก็มีมุมให้คนไทยยิ้ม เพราะในเมืองจิ๋วมี **วัดอรุณ** กับ **เรือพระที่นั่ง** ต่อจากเลโก้ลอยอยู่ด้วย
 
-![วัดอรุณและเรือพระที่นั่งสุพรรณหงส์ต่อจากเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-thai-barge.webp?v=2 "วัดอรุณกับเรือพระที่นั่งฉบับเลโก้ใน MINILAND (ภาพ: KTC)")
+![วัดอรุณฉบับเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-wat-arun.webp)
+![เรือพระที่นั่งสีทองต่อจากเลโก้ลอยอยู่ในคลองจำลอง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-barge.webp)
+
+*เจอวัดอรุณกลางมาเลเซีย ต้องชี้ให้กล้องเห็นหน่อย*
 
 พระปรางค์สีขาวตั้งเด่นอยู่ริมน้ำ ข้างหน้ามีเรือพระที่นั่งสีทอง หัวเรือเป็นหงส์ ฝีพายชุดแดงนั่งเรียงเต็มลำ ทั้งหมดต่อจากตัวต่อชิ้นเล็ก ๆ
 
@@ -80,6 +84,8 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ![ตู้ปลาสีม่วงใน SEA LIFE Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-tunnel.mp4?v=2)
 ![ปลาเก๋ายักษ์ว่ายผ่านซากเรือในตู้ใหญ่](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sealife-grouper.mp4?v=2)
+
+มีอุโมงค์ใต้น้ำให้เดินลอดเหมือนกัน แต่ถ้าให้เทียบ ผมว่า Sea Life ที่กรุงเทพฯ บ้านเราดีกว่า
 
 > “ไหน ๆ ก็มาแล้ว ซึมซับบรรยากาศให้เต็มที่”
 
@@ -119,6 +125,9 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 - **VivoCity → Resorts World:** Sentosa Express ราว 15 นาที ลงชั้น 3 ทางออก E
 - ขากลับย้อนเส้นเดิม ใช้เวลาราว 1 ชั่วโมงครึ่ง
 
+![ทางเดินหลังข้ามด่าน Woodlands ป้ายชี้ทางไปฝั่งสิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/woodlands-walk.webp)
+![ห้องคนขับ Sentosa Express ระหว่างทางเข้าเกาะเซ็นโตซา](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sentosa-express.webp)
+
 ก่อนเดินทางต้องลงทะเบียนเข้าเมืองออนไลน์ทั้งสองประเทศ (SG Arrival Card และ MDAC ของมาเลเซีย) ผมปริ้นเก็บไว้ด้วย กันพลาด
 
 ### Universal Studios Singapore
@@ -127,13 +136,40 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ![แทนยืนหน้าลูกโลก Universal Studios Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-globe.webp?v=2)
 
-ลิสต์ที่จดไว้ว่า “ต้องเล่น” มี Transformers, Mummy, Jurassic Park (เปียกแน่นอน) และ Canopy Flyer
+ลิสต์ที่จดไว้ว่า “ต้องเล่น” มี Transformers, Mummy, Jurassic Park (เปียกแน่นอน) และ Canopy Flyer พร้อมโน้ตตัวแดงตัวโตกำกับไว้บนสุดว่า “โหลด app ด้วยย”
+
+![โน้ตลิสต์เครื่องเล่นที่ต้องเล่นใน Universal Studios Singapore](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-list.webp)
+![แอป Universal Studios Singapore โชว์เวลารอคิว Transformers 60 นาที](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-app.webp)
+
+*แอปบอกเวลารอคิวทุกเครื่องเล่น ดูแล้วค่อยเลือกว่าจะไปตัวไหนก่อน*
 
 ผลคือ… **เล่นทุกอย่างครับ** หลายรอบด้วย (ฮ่า ฮ่า)
 
+![ทางเดินเข้าคิว Transformers ใต้ไฟสีแดง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/transformers-queue.webp)
+![รูปปั้นฟาโรห์ในทางเข้าเครื่องเล่น Revenge of the Mummy](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mummy.webp)
+![เรือยางกลมสีเหลืองของ Jurassic Park Rapids Adventure](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jurassic-raft.webp)
+
+ตัวที่สนุกเกินคาดคือ **Jurassic Park** เรือยางกลมหมุนไปตามน้ำ เปียกตามที่จดไว้จริง แต่สนุกมาก
+
 ถ้าต้องเลือกตัวเดียว ผมยกให้ **Canopy Flyer** ขาลอยเหนือยอดไม้ หวาดเสียวกำลังดี วิวสวย แถมคิวสั้น เลยวนกลับไปเล่นซ้ำได้หลายรอบ
 
-ออกจาก Universal แล้วยังไม่อยากกลับ เราเลยแวะไชน่าทาวน์ก่อนย้อนกลับยะโฮร์
+### วิดีโอคอลหาแม่ที่ Merlion
+
+ออกจาก Universal แล้วยังไม่อยากกลับ เรานั่ง MRT ต่อไปที่ Marina Bay
+
+Merlion คือแลนด์มาร์กที่เกือบทุกคนมาสิงคโปร์แล้วต้องมีรูปด้วย เราก็เหมือนกัน
+
+![สองพี่น้องเซลฟี่หน้า Merlion กับตึกสูงย่าน Marina Bay](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-selfie.webp)
+![ยกมือถือขึ้นถ่าย Merlion ที่กำลังพ่นน้ำ](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-phone.webp)
+![Merlion พ่นน้ำ มี Marina Bay Sands อยู่ด้านหลัง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-mbs.webp)
+
+ตรงนั้นผมกดวิดีโอคอลหาแม่
+
+> “ลูกอยู่สิงคโปร์นะ ดูสิ มีเมอร์ไลออนกำลังพ่นน้ำอยู่”
+
+พอนึกย้อนกลับไป ครั้งหน้าน่าจะชวนแม่มาด้วย น่าจะสนุกเหมือนกัน แต่ทริปนี้สั้นมาก และสองเมืองนี้ก็ไม่ได้มีที่เที่ยวเยอะขนาดนั้น เลยไม่อยากให้เขามาเหนื่อยรอเราเล่นเครื่องเล่น
+
+จาก Marina Bay เราไปต่อที่ไชน่าทาวน์ก่อนย้อนกลับยะโฮร์
 
 ![โคปุรัมวัดฮินดูสีสดย่านไชน่าทาวน์ สิงคโปร์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/sg-temple.webp?v=2)
 ![โคมไฟสีส้มและคนเดินเต็มถนนไชน่าทาวน์](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
@@ -149,7 +185,15 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 เช้าวันสุดท้ายเราเก็บย่านเก่าของยะโฮร์บาห์รูก่อนบินกลับ
 
-เริ่มที่ **วัดกระจก Arulmigu Sri Rajakaliamman** ข้างในเป็นกระจกทั้งห้อง แสงสะท้อนไปมาสวยมาก (ต้องถอดรองเท้า และมีค่าเข้า) แล้วเดินต่อไป **วัดเต๋า Johor Ancient Temple** (柔佛古庙)
+เริ่มที่ **วัดกระจก Arulmigu Sri Rajakaliamman** ข้างในเป็นกระจกทั้งห้อง แสงสะท้อนไปมาสวยมาก (ต้องถอดรองเท้า และมีค่าเข้า) 
+
+![สองพี่น้องยืนหน้าภาพเทพหน้าสีฟ้าที่ประดับด้วยกระจกทั้งผนัง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-temple.webp)
+![ภาพบุคคลจากหลายศาสนาประดับกระจกบนผนังวัด](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-mural.webp)
+![โถงวัดกระจกสะท้อนแสงไฟระยิบระยับ](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/mirror-hall.webp)
+
+ถึงจะเป็นวัดฮินดู แต่ข้างในมีงานศิลปะจากหลายศาสนารวมอยู่ด้วยกัน เดินดูแล้วรู้สึกว่าได้เรียนรู้อะไรใหม่ ๆ
+
+จากนั้นเดินต่อไป **วัดเต๋า Johor Ancient Temple** (柔佛古庙)
 
 ![ธงสามเหลี่ยมหลากสีขึงเหนือวัดฮินดูในยะโฮร์บาห์รู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-flags.webp?v=2)
 ![เทวรูปสีสดบนซุ้มประตูวัดฮินดู](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/jb-hindu-deity.webp?v=2)
@@ -203,6 +247,10 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 ไปเพราะอยากเล่นสวนสนุก แต่สิ่งที่ได้กลับมาคือสามวันที่สนุกกับพี่ชาย
 
-เครื่องเล่นจะเด็กไปบ้าง Sea Life จะสั้นไปหน่อย แต่ทริปพี่น้องแบบนี้ ไปที่ไหนก็สนุกครับ
+เครื่องเล่นจะเด็กไปบ้าง Sea Life จะสั้นไปหน่อย แต่ทริปพี่น้องแบบนี้ ไปที่ไหนก็สนุกครับ วันหนึ่งในทริปนี้แอปนับก้าวได้ 26,812 ก้าว เป็นหลักฐานว่าเราเดินกันคุ้มจริง ๆ
+
+ต้องสารภาพว่าทริปนี้ผ่านมานานแล้ว รายละเอียดหลายอย่างผมจำได้ไม่ชัด ที่กลับมาเขียนก็เพราะอยากเรียบเรียงเรื่องราวเก็บไว้ คิดถึงเมื่อไหร่ก็ย้อนกลับมาดูได้
+
+บทความอาจไม่สมบูรณ์ทุกตอน แต่รูปไม่หายไปไหน และแค่เห็นรูปก็ชวนให้นึกถึงบรรยากาศตรงนั้นได้แล้ว
 
 ขอบคุณที่อ่านกันมาถึงตรงนี้ครับ แล้วพบกันใหม่ทริปหน้า สวัสดีครับ! 😊
