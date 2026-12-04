@@ -56,10 +56,10 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 แต่ก็มีมุมให้คนไทยยิ้ม เพราะในเมืองจิ๋วมี **วัดอรุณ** กับ **เรือพระที่นั่ง** ต่อจากเลโก้ลอยอยู่ด้วย
 
-![วัดอรุณฉบับเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-wat-arun.webp)
+![วัดอรุณฉบับเลโก้ใน MINILAND LEGOLAND Malaysia](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-wat-arun.webp?v=2)
 ![เรือพระที่นั่งสีทองต่อจากเลโก้ลอยอยู่ในคลองจำลอง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/miniland-barge.webp)
 
-*เจอวัดอรุณกลางมาเลเซีย ต้องชี้ให้กล้องเห็นหน่อย*
+*เจอวัดอรุณกลางมาเลเซีย คนไทยต้องหยุดดูหน่อย*
 
 พระปรางค์สีขาวตั้งเด่นอยู่ริมน้ำ ข้างหน้ามีเรือพระที่นั่งสีทอง หัวเรือเป็นหงส์ ฝีพายชุดแดงนั่งเรียงเต็มลำ ทั้งหมดต่อจากตัวต่อชิ้นเล็ก ๆ
 
@@ -168,7 +168,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 จากถนน Hollywood ไปปราสาท Far Far Away ของเชร็ค ผ่านรางรถไฟเหาะที่พันกันยุ่งในโซน Sci-Fi แล้วก็เจอมินเนียนตัวเท่าตึกห้อยอยู่ที่โซน New York
 
-![สองพี่น้องเซลฟี่กลางถนน Hollywood Boulevard ใน Universal](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-selfie.webp)
+![ลานหน้าลูกโลก Universal คนแน่นตอนบ่าย](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/universal-selfie.webp?v=2)
 ![โคมไฟสีส้มห้อยเต็มเพดานหน้า Resorts World Sentosa ก่อนออกจาก Universal](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/chinatown-lanterns.webp?v=2)
 
 ตอนแรกส่วนนี้ผมเขียนไว้แค่ไม่กี่บรรทัด แต่พอย้อนกลับไปไล่ดูรูปทีละรูป ถึงได้เห็นว่าวันนั้นเราสนุกกับ Universal กันมากจริง ๆ
@@ -179,7 +179,7 @@ The Dragon เริ่มจากปราสาทหินสีเทาท
 
 Merlion คือแลนด์มาร์กที่เกือบทุกคนมาสิงคโปร์แล้วต้องมีรูปด้วย เราก็เหมือนกัน
 
-![สองพี่น้องเซลฟี่หน้า Merlion กับตึกสูงย่าน Marina Bay](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-selfie.webp)
+![นักท่องเที่ยวยืนเรียงถ่ายรูป Merlion ริมอ่าว Marina Bay](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-selfie.webp?v=2)
 ![ยกมือถือขึ้นถ่าย Merlion ที่กำลังพ่นน้ำ](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-phone.webp)
 ![Merlion พ่นน้ำ มี Marina Bay Sands อยู่ด้านหลัง](https://myfolio.tanplanet.work/blog/img/legoland-universal-johor-singapore/merlion-mbs.webp)
 
