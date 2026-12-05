@@ -44,6 +44,8 @@ export default async function handler(req, res) {
   const ticker = stock?.ticker;
   if (!ticker || !/^[A-Za-z.\-]{1,8}$/.test(ticker))
     return res.status(400).json({ error: "ticker ไม่ถูกต้อง" });
+  if (JSON.stringify(stock).length > 8000)   // จำกัด context ที่ส่งเข้า LLM
+    return res.status(400).json({ error: "ข้อมูลหุ้นยาวเกินไป" });
 
   const url = chartUrl(ticker);
 
@@ -56,7 +58,7 @@ export default async function handler(req, res) {
     if (buf.length < 1000) return res.status(502).json({ error: "กราฟว่าง (ticker อาจไม่มีในระบบ)" });
     dataUrl = "data:image/png;base64," + buf.toString("base64");
   } catch (e) {
-    return res.status(502).json({ error: "ดึงกราฟไม่ได้: " + String(e) });
+    return res.status(502).json({ error: "ดึงกราฟไม่ได้" });
   }
 
   // ปัจจัยที่สกรีนมา (ให้ vision ประสาน)
@@ -89,7 +91,7 @@ export default async function handler(req, res) {
         max_output_tokens: cache ? 200 : 1500,
       }),
     });
-    if (!r.ok) return res.status(502).json({ error: "OpenAI " + r.status, detail: await r.text() });
+    if (!r.ok) return res.status(502).json({ error: "OpenAI " + r.status });
     const data = await r.json();
     const answer = (data.output || [])
       .filter(o => o.type === "message")
@@ -109,6 +111,6 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ answer: answer || "(อ่านกราฟไม่ได้)", chartUrl: url });
   } catch (e) {
-    return res.status(500).json({ error: String(e) });
+    return res.status(500).json({ error: "server error" });   // ไม่ leak รายละเอียด error
   }
 }

@@ -170,7 +170,7 @@ const API_BASE="https://thai-astrology-flame.vercel.app";
 function render(N){
   DATA=N;
   document.getElementById("birthLine").textContent =
-    `${N.ชื่อ} · 28 ต.ค. 2541 · ${N.ข้อมูลเกิด.เวลาเกิด} น. · จ.ตรัง · ลัคนา${N.ลัคนา.ราศี} ${N.ลัคนา.องศาเต็ม}°${String(N.ลัคนา.ลิปดา).padStart(2,"0")}'`;
+    `${N.ชื่อ} · ${N.ข้อมูลเกิด.เวลาเกิด} น. · ลัคนา${N.ลัคนา.ราศี} ${N.ลัคนา.องศาเต็ม}°${String(N.ลัคนา.ลิปดา).padStart(2,"0")}'`;
   drawWheel();
   // planets
   document.getElementById("planets").innerHTML = N.ดาว.map(p=>{

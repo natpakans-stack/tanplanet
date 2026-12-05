@@ -131,7 +131,7 @@ export default async function handler(req, res) {
         tools: [{ type: "web_search" }], max_output_tokens: 2000,
       }),
     });
-    if (!r.ok) return res.status(502).json({ error: "OpenAI " + r.status, detail: await r.text() });
+    if (!r.ok) return res.status(502).json({ error: "OpenAI " + r.status });
     const data = await r.json();
     const answer = stripCitations((data.output || [])
       .filter(o => o.type === "message")
@@ -139,6 +139,6 @@ export default async function handler(req, res) {
       .join("\n").trim());
     return res.status(200).json({ answer: answer || "(ไม่มีคำตอบ)" });
   } catch (e) {
-    return res.status(500).json({ error: String(e) });
+    return res.status(500).json({ error: "server error" });   // ไม่ leak รายละเอียด error
   }
 }
