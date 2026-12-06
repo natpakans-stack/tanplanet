@@ -14,8 +14,8 @@
 
 ## ก่อนออกเดินทาง
 
-![หนังสือเดินทางไทยกับบอร์ดดิ้งพาสก่อนขึ้นเครื่อง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp)
-![กระเป๋าเดินทางลายหมีกองรวมกันก่อนออกเดินทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bear-luggage.webp)
+![หนังสือเดินทางไทยกับบอร์ดดิ้งพาสก่อนขึ้นเครื่อง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp?v=2)
+![กระเป๋าเดินทางลายหมีกองรวมกันก่อนออกเดินทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bear-luggage.webp?v=2)
 
 *กระเป๋าหมีครองเมือง*
 
@@ -23,26 +23,26 @@
 
 ## วันที่ 1 · ดอนเมือง → หยีชาง
 
-![มองจากหน้าต่างเครื่องบิน เห็นปีกเครื่องกับสะพานข้ามแม่น้ำแยงซีก่อนลงหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp)
-![ป้ายชื่อเมืองหยีชาง 宜昌](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp)
+![มองจากหน้าต่างเครื่องบิน เห็นปีกเครื่องกับสะพานข้ามแม่น้ำแยงซีก่อนลงหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp?v=2)
+![ป้ายชื่อเมืองหยีชาง 宜昌](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp?v=2)
 
 หยีชางเป็นเมืองริมแม่น้ำแยงซี และเป็นประตูสู่เขื่อนสามผา ทัวร์เลยเลือกลงที่นี่ก่อนค่อยนั่งรถไปจางเจียเจี้ย
 
-![ห้องพักโรงแรมเตียงคู่](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-1.webp)
-![ห้องพักโรงแรมอีกมุม](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-3.webp)
+![ห้องพักโรงแรมเตียงคู่](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-1.webp?v=2)
+![ห้องพักโรงแรมอีกมุม](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-3.webp?v=2)
 
 *สนับสนุนให้ที่ฉีดตูดเป็นซอฟต์พาวเวอร์ไทยแลนด์*
 
 โรงแรมสวย สะอาด แต่ขาดสิ่งเดียวที่คนไทยขาดไม่ได้ครับ **สายฉีดชำระ** ทริปหน้าพกแบบพกพาไปด้วยแน่นอน
 
-![โต๊ะกลมอาหารจีนมื้อเย็น มีหม้อซุป ไข่เจียว ผักผัด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dinner-table.webp)
+![โต๊ะกลมอาหารจีนมื้อเย็น มีหม้อซุป ไข่เจียว ผักผัด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dinner-table.webp?v=2)
 
 อาหารทัวร์เป็นโต๊ะกลมจีนแบบหมุนได้ มีหม้อซุป ไข่เจียว ผักผัด กินแล้ว **อร่อยกว่าที่คิด** ครับ
 
 ## วันที่ 2 · เขื่อนสามผา · ศาลกวีชวีหยวน · สวนดอกท้อ
 
-![กำแพงคอนกรีตสูงริมเขื่อน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp)
-![เรือสีแดงลอยอยู่หน้าเขื่อนริมแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp)
+![กำแพงคอนกรีตสูงริมเขื่อน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
+![เรือสีแดงลอยอยู่หน้าเขื่อนริมแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp?v=2)
 
 ที่นี่ผมได้นั่งเรือข้ามเขื่อนจริง ๆ ครับ
 
@@ -50,7 +50,7 @@
 
 ตอนนั้นผมไม่ค่อยเข้าใจหลักการเท่าไหร่ แต่ก็แปลกใจดี เลยกลับมาหาข้อมูลต่อ
 
-![หุ่นยนต์แขนกลทำไอศกรีมบนเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4)
+![หุ่นยนต์แขนกลทำไอศกรีมบนเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
 
 *ขนาดไอติมบนเรือยังมีหุ่นยนต์ทำให้*
 
@@ -65,48 +65,48 @@
 
 เรือลอยอยู่ในน้ำตลอดทาง น้ำกับเรือขึ้นไปด้วยกันทั้งก้อน คนบนเรือเลยแทบไม่รู้สึกอะไร นอกจากวิวที่ค่อย ๆ สูงขึ้น
 
-![อาคารหลังคาจีนริมแม่น้ำ ท้องฟ้าใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp)
-![ประตูไม้เปิดออกไปเห็นภูเขากับแม่น้ำ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp)
-![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp)
+![อาคารหลังคาจีนริมแม่น้ำ ท้องฟ้าใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
+![ประตูไม้เปิดออกไปเห็นภูเขากับแม่น้ำ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp?v=2)
+![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 
 ใกล้เขื่อนมี **ศาลกวีชวีหยวน** กวีเมืองฉู่ผู้เป็นที่มาของเทศกาลไหว้บ๊ะจ่างและแข่งเรือมังกร บ้านเกิดของเขาอยู่แถบนี้เอง
 
 จากศาลชวีหยวน ทัวร์พาต่อไป **สวนดอกท้อ** ก่อนปิดวันที่ริมแม่น้ำแยงซี
 
-![เรือไม้ลำเล็กกลางแม่น้ำแยงซี มีสะพานแขวนอยู่ไกล ๆ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp)
+![เรือไม้ลำเล็กกลางแม่น้ำแยงซี มีสะพานแขวนอยู่ไกล ๆ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp?v=2)
 
 ## วันที่ 3 · จางเจียเจี้ย · ภาพหินทราย · เมืองโบราณฝูหรง
 
-![ปั๊มน้ำมันริมทางด่วนระหว่างทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp)
-![มองผ่านหน้าต่างรถบัสเห็นหน้าผาหิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp)
+![ปั๊มน้ำมันริมทางด่วนระหว่างทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp?v=2)
+![มองผ่านหน้าต่างรถบัสเห็นหน้าผาหิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp?v=2)
 
 วันนี้นั่งรถบัสยาวจากหยีชางเข้าจางเจียเจี้ย วิวนอกหน้าต่างเริ่มเปลี่ยนจากเมืองเป็นหน้าผาหิน
 
-![ก้อนหินระบายสีกองเต็มลาน ใต้ป้ายผ้าตัวอักษรจีน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/painted-stones.webp)
-![ตัวอักษรจีนเรืองแสงฉายบนพื้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/floor-text.webp)
+![ก้อนหินระบายสีกองเต็มลาน ใต้ป้ายผ้าตัวอักษรจีน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/painted-stones.webp?v=2)
+![ตัวอักษรจีนเรืองแสงฉายบนพื้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/floor-text.webp?v=2)
 
 ถึงจางเจียเจี้ยแล้ว ทัวร์พาแวะ **พิพิธภัณฑ์ภาพหินทราย** ก่อน งานศิลปะที่ใช้หินกับทรายสีของท้องถิ่นมาทำเป็นภาพทิวทัศน์
 
-![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp)
-![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp)
+![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
+![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
 
 ตกค่ำไป **เมืองโบราณฝูหรง** เมืองที่สร้างเกาะหน้าผาข้างน้ำตก กลางคืนเปิดไฟสีทองทั้งเมือง เห็นของจริงแล้วใช้ได้คำเดียวครับ **อลังการ**
 
 ## วันที่ 4 · ตึก 72 ชั้น · กระเช้า · ระเบียงกระจก · ประตูสวรรค์
 
-![ตึก 72 ชั้นสไตล์ชนเผ่าถู่เจีย มีช่องโหว่ตรงกลาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tujia-72.webp)
+![ตึก 72 ชั้นสไตล์ชนเผ่าถู่เจีย มีช่องโหว่ตรงกลาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tujia-72.webp?v=2)
 
 เช้านี้แวะ **ตึก 72 ชั้น** ตึกสไตล์บ้านชนเผ่าถู่เจียในตัวเมือง มีช่องโหว่กลางตึกให้นึกถึงประตูสวรรค์ที่เรากำลังจะไป
 
-![กระเช้าลอยขึ้นเขาเทียนเหมิน เห็นถนนคดเคี้ยวด้านล่าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-up.mp4)
+![กระเช้าลอยขึ้นเขาเทียนเหมิน เห็นถนนคดเคี้ยวด้านล่าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-up.mp4?v=2)
 
 จากนั้นนั่ง **กระเช้าขึ้นเขาเทียนเหมิน** ลอยข้ามถนนคดเคี้ยวขึ้นไปเรื่อย ๆ
 
-![เดินบนระเบียงกระจกริมหน้าผา มองทะลุพื้นลงไปเห็นป่า](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/glass-walk.mp4)
+![เดินบนระเบียงกระจกริมหน้าผา มองทะลุพื้นลงไปเห็นป่า](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/glass-walk.mp4?v=2)
 
 แล้วก็ถึง **ระเบียงกระจก** ทางเดินที่เกาะข้างหน้าผา พื้นใสจนมองลงไปเห็นป่าข้างล่าง ทั้งกระเช้าและกระจก **หวาดเสียวทั้งคู่** ครับ
 
-![ประตูสวรรค์ ช่องหินกลางภูเขาเทียนเหมิน กับบันได 999 ขั้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tianmen-gate.webp)
+![ประตูสวรรค์ ช่องหินกลางภูเขาเทียนเหมิน กับบันได 999 ขั้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tianmen-gate.webp?v=2)
 
 *ไหนบอกทริปสบายห๊ะ*
 
@@ -120,20 +120,20 @@
 
 ส่วนผมเลือก **เดินบันได 999 ขั้น** ครับ
 
-![บันไดลงเขามีผู้คนเดินเรียงกัน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/mountain-stairs.webp)
-![หน้าผาหินตั้งตรงมีศาลาอยู่บนยอด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-peak.webp)
+![บันไดลงเขามีผู้คนเดินเรียงกัน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/mountain-stairs.webp?v=2)
+![หน้าผาหินตั้งตรงมีศาลาอยู่บนยอด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-peak.webp?v=2)
 
-![กระเช้าขาลงตอนพลบค่ำ เห็นไฟเมืองจางเจียเจี้ย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-dusk.mp4)
+![กระเช้าขาลงตอนพลบค่ำ เห็นไฟเมืองจางเจียเจี้ย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-dusk.mp4?v=2)
 
 *ขาลงตอนพลบค่ำ ไฟเมืองเริ่มเปิดทีละดวง*
 
 ## วันที่ 5 · ทะเลสาบเป่าเฟิง · แส้ม้าทอง · ขุนเขาอวตาร
 
-![รถบัสไต่ถนนขึ้นเขาในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bus-uphill.mp4)
+![รถบัสไต่ถนนขึ้นเขาในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bus-uphill.mp4?v=2)
 
 วันนี้เข้า **อุทยานอู่หลิงหยวน** ด้วยรถบัสของอุทยาน ไต่ถนนขึ้นเขาไปทีละโค้ง
 
-![ทางเข้าอุทยานอู่หลิงหยวน มีเขาหินแท่งสูงสองข้าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/wulingyuan-gate.webp)
+![ทางเข้าอุทยานอู่หลิงหยวน มีเขาหินแท่งสูงสองข้าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/wulingyuan-gate.webp?v=2)
 
 *ถึงปั๊บ ฟ้าร้องปุ๊บ ปล่อยคิวเป๊ะเกิน*
 
@@ -141,17 +141,17 @@
 
 เห็นของจริงแล้วก็คำเดียวกับฝูหรงเลยครับ **อลังการ** เสาหินตั้งเรียงกันเป็นป่า สูงจนต้องเงยคอดู
 
-![ลำธารใสในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-stream.webp)
-![สะพานไม้ทอดไปศาลาริมเขา](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-bridge.webp)
-![ปลาคาร์พว่ายในบ่อน้ำใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp)
+![ลำธารใสในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-stream.webp?v=2)
+![สะพานไม้ทอดไปศาลาริมเขา](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-bridge.webp?v=2)
+![ปลาคาร์พว่ายในบ่อน้ำใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp?v=2)
 
 ในวันเดียวกันยังได้ไป **ทะเลสาบเป่าเฟิง** ทะเลสาบกลางหุบเขา และเดินเลียบ **ลำธารแส้ม้าทอง** เส้นทางเดินริมน้ำใสที่ลอดผ่านเสาหินในอุทยาน
 
 ## วันที่ 6 · หยีชาง → ดอนเมือง
 
-![วิวจากหน้าต่างโรงแรมเช้าวันกลับ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-window.mp4)
-![มองผ่านกระจกสนามบินหยีชางซานเสีย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-airport.webp)
-![เจ้าหน้าที่ชุด PPE ยืนบนลานจอดเครื่องบิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/airport-ppe.webp)
+![วิวจากหน้าต่างโรงแรมเช้าวันกลับ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-window.mp4?v=2)
+![มองผ่านกระจกสนามบินหยีชางซานเสีย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-airport.webp?v=2)
+![เจ้าหน้าที่ชุด PPE ยืนบนลานจอดเครื่องบิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/airport-ppe.webp?v=2)
 
 ก่อนขึ้นเครื่องเจอเจ้าหน้าที่ใส่ **ชุด PPE เต็มยศ** ยืนอยู่บนลานจอด ไม่ได้ทำอะไร แค่ยืนเฉย ๆ แต่ก็ดูแปลกตาดีครับ
 

@@ -1,177 +1,177 @@
-> “ไหนบอกทริปสบาย”
+> “Wasn't this supposed to be an easy trip?”
 
-ผมพิมพ์ประโยคนี้แปะไว้ในสตอรี่ ตอนยืนมองบันได 999 ขั้นที่ทอดขึ้นไปหาประตูสวรรค์
+I typed that onto my Instagram story while staring up at the 999 steps leading to Heaven's Gate.
 
-ทริปนี้ผมไม่ได้เป็นคนเลือกครับ **ครอบครัวเลือก** ผมแค่ตามไป เป็นทัวร์ มีไกด์ มีรถบัสพาไปทุกที่ หน้าที่เดียวของผมคือเดินตามแล้วถ่ายรูป
+I didn't pick this trip. **My family did**, and I just came along. It was a tour, with a guide and a bus that took us everywhere. My only job was to follow and take photos.
 
-แต่พอกลับมาไล่ดูรูป สิ่งที่ผมจำได้ไม่ใช่แค่วิวสวย ๆ ครับ ผมจำได้ว่าที่นี่ **คิดเผื่อคนทุกแบบ** ตั้งแต่เขื่อนที่ยกเรือขึ้นได้ทั้งลำ ไปจนถึงภูเขาที่ใครจะเดินหรือจะนั่งบันไดเลื่อนก็ขึ้นไปถึงยอดได้เหมือนกัน
+But looking back through the photos, what stayed with me wasn't just the views. It was how this place **plans for every kind of visitor**, from a dam that lifts whole boats to a mountain where you can walk or ride an escalator and still reach the same top.
 
-**ทริปนี้สั้น ๆ**
+**The trip in short**
 
-- 6 วัน 5 คืน · 22–27 พ.ค. 2567 · ไปกับครอบครัว
-- ทัวร์ บิน AirAsia ดอนเมือง ↔ หยีชาง (Yichang Sanxia)
-- หยีชาง → เขื่อนสามผา → จางเจียเจี้ย (เขาเทียนเหมิน · อุทยานอู่หลิงหยวน) → กลับหยีชาง
+- 6 days, 5 nights · 22–27 May 2024 · with my family
+- Tour · AirAsia from Don Mueang ↔ Yichang (Sanxia)
+- Yichang → Three Gorges Dam → Zhangjiajie (Tianmen Mountain · Wulingyuan) → back to Yichang
 
-## ก่อนออกเดินทาง
+## Before we left
 
-![หนังสือเดินทางไทยกับบอร์ดดิ้งพาสก่อนขึ้นเครื่อง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp)
-![กระเป๋าเดินทางลายหมีกองรวมกันก่อนออกเดินทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bear-luggage.webp)
+![Thai passports and boarding passes before the flight](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp?v=2)
+![A pile of suitcases with bear covers before departure](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bear-luggage.webp?v=2)
 
-*กระเป๋าหมีครองเมือง*
+*The bear suitcases take over*
 
-ไปจีนต้องเตรียม **แอปจีน** ไว้ก่อน ทั้งจ่ายเงินและเรียกรถ และต้องมี **VPN** เพราะ LINE กับ Google ใช้ในจีนไม่ได้
+For China, set up **Chinese apps** before you go, for paying and getting around, and bring a **VPN**, because LINE and Google don't work there.
 
-## วันที่ 1 · ดอนเมือง → หยีชาง
+## Day 1 · Don Mueang → Yichang
 
-![มองจากหน้าต่างเครื่องบิน เห็นปีกเครื่องกับสะพานข้ามแม่น้ำแยงซีก่อนลงหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp)
-![ป้ายชื่อเมืองหยีชาง 宜昌](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp)
+![View from the plane window: the wing and a bridge over the Yangtze before landing in Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp?v=2)
+![Yichang 宜昌 city sign](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp?v=2)
 
-หยีชางเป็นเมืองริมแม่น้ำแยงซี และเป็นประตูสู่เขื่อนสามผา ทัวร์เลยเลือกลงที่นี่ก่อนค่อยนั่งรถไปจางเจียเจี้ย
+Yichang sits on the Yangtze and is the gateway to the Three Gorges Dam, so the tour landed here first before driving on to Zhangjiajie.
 
-![ห้องพักโรงแรมเตียงคู่](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-1.webp)
-![ห้องพักโรงแรมอีกมุม](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-3.webp)
+![Hotel twin room](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-1.webp?v=2)
+![Another angle of the hotel room](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-room-3.webp?v=2)
 
-*สนับสนุนให้ที่ฉีดตูดเป็นซอฟต์พาวเวอร์ไทยแลนด์*
+*Let's make the bidet spray Thailand's next soft power*
 
-โรงแรมสวย สะอาด แต่ขาดสิ่งเดียวที่คนไทยขาดไม่ได้ครับ **สายฉีดชำระ** ทริปหน้าพกแบบพกพาไปด้วยแน่นอน
+The hotel was nice and clean, but missing the one thing Thais can't live without: **a bidet spray**. Next time I'm packing a portable one.
 
-![โต๊ะกลมอาหารจีนมื้อเย็น มีหม้อซุป ไข่เจียว ผักผัด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dinner-table.webp)
+![Round Chinese dinner table with soup pot, omelette and stir-fried greens](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dinner-table.webp?v=2)
 
-อาหารทัวร์เป็นโต๊ะกลมจีนแบบหมุนได้ มีหม้อซุป ไข่เจียว ผักผัด กินแล้ว **อร่อยกว่าที่คิด** ครับ
+Tour meals were served on a round Chinese lazy-Susan table: soup pot, omelette, stir-fried greens. They turned out **better than I expected**.
 
-## วันที่ 2 · เขื่อนสามผา · ศาลกวีชวีหยวน · สวนดอกท้อ
+## Day 2 · Three Gorges Dam · Qu Yuan Shrine · Peach Garden
 
-![กำแพงคอนกรีตสูงริมเขื่อน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp)
-![เรือสีแดงลอยอยู่หน้าเขื่อนริมแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp)
+![Tall concrete wall at the dam](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
+![A red boat on the Yangtze in front of the dam](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp?v=2)
 
-ที่นี่ผมได้นั่งเรือข้ามเขื่อนจริง ๆ ครับ
+Here I actually rode a boat over the dam.
 
-ตัวเรือก็เหมือนเรือปกติ มีสองชั้น มีดาดฟ้าข้างบนกับห้องข้างล่าง ตอนแรกผมไม่ได้ตื่นเต้นอะไร แต่พอ **ลิฟต์เริ่มยก** เรือก็ค่อย ๆ สูงขึ้นเรื่อย ๆ จนพ้นขึ้นไป แล้วเรือก็แล่นต่อได้
+It looked like a normal two-deck boat, with an open deck on top and a cabin below. At first I wasn't excited at all. Then **the lift started rising**, and the boat kept going up and up until it cleared the top, and simply sailed on.
 
-ตอนนั้นผมไม่ค่อยเข้าใจหลักการเท่าไหร่ แต่ก็แปลกใจดี เลยกลับมาหาข้อมูลต่อ
+I didn't really understand how it worked at the time, but it was fascinating, so I looked it up afterwards.
 
-![หุ่นยนต์แขนกลทำไอศกรีมบนเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4)
+![A robotic arm making ice cream on the boat](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
 
-*ขนาดไอติมบนเรือยังมีหุ่นยนต์ทำให้*
+*Even the ice cream on the boat is made by a robot*
 
-### เขื่อนสามผายกเรือขึ้นได้ยังไง
+### How does the Three Gorges Dam lift a ship?
 
-เขื่อนสามผาสร้างขวางแม่น้ำแยงซีเพื่อสามอย่าง คือ **กันน้ำท่วม** **ผลิตไฟฟ้า** และ **ให้เรือใหญ่แล่นทวนน้ำขึ้นไปได้ไกลขึ้น** เพราะพอกั้นน้ำแล้ว แก่งหินที่เคยอันตรายก็จมอยู่ใต้อ่างเก็บน้ำ
+The Three Gorges Dam blocks the Yangtze for three reasons: **flood control**, **electricity**, and **letting large ships travel much further upstream**, since the once-dangerous rapids now lie under the reservoir.
 
-แต่ระดับน้ำเหนือเขื่อนกับใต้เขื่อนต่างกันราว **113 เมตร** สูงพอ ๆ กับตึก 30 กว่าชั้น เรือจึงมีทางข้ามสองแบบ
+But the water above and below the dam differs by about **113 metres**, roughly a 30-plus-storey building. So ships have two ways across.
 
-- **ประตูน้ำ 5 ขั้น** ปิดประตูทีละช่องแล้วเติมน้ำ เรือลอยสูงขึ้นทีละขั้นเหมือนเดินขึ้นบันได ใช้เวลาหลายชั่วโมง
-- **ลิฟต์ยกเรือ** อ่างน้ำยักษ์ที่เรือลอยอยู่ข้างใน ทั้งอ่างไต่ขึ้นตามรางฟันเฟือง ยกเรือหนักได้ถึง 3,000 ตัน สูง 113 เมตรในราว 40 นาที
+- **The five-step locks.** Gates close one chamber at a time and water fills in, raising the ship step by step like climbing stairs. It takes hours.
+- **The ship lift.** A giant tank of water with the ship floating inside climbs a toothed rack as one piece. It can lift ships of up to 3,000 tonnes the full 113 metres in about 40 minutes.
 
-เรือลอยอยู่ในน้ำตลอดทาง น้ำกับเรือขึ้นไปด้วยกันทั้งก้อน คนบนเรือเลยแทบไม่รู้สึกอะไร นอกจากวิวที่ค่อย ๆ สูงขึ้น
+The ship stays afloat the whole time, rising together with its water, so people on board barely feel anything except the view slowly climbing.
 
-![อาคารหลังคาจีนริมแม่น้ำ ท้องฟ้าใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp)
-![ประตูไม้เปิดออกไปเห็นภูเขากับแม่น้ำ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp)
-![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp)
+![Chinese-roofed building by the river under a clear sky](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
+![A wooden doorway opening onto mountains and river](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp?v=2)
+![A tall multi-storey traditional Chinese tower](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 
-ใกล้เขื่อนมี **ศาลกวีชวีหยวน** กวีเมืองฉู่ผู้เป็นที่มาของเทศกาลไหว้บ๊ะจ่างและแข่งเรือมังกร บ้านเกิดของเขาอยู่แถบนี้เอง
+Near the dam is the **Qu Yuan Shrine**, honouring the Chu poet behind the Dragon Boat Festival, who was born in this area.
 
-จากศาลชวีหยวน ทัวร์พาต่อไป **สวนดอกท้อ** ก่อนปิดวันที่ริมแม่น้ำแยงซี
+From the shrine, the tour moved on to the **Peach Garden** before ending the day by the Yangtze.
 
-![เรือไม้ลำเล็กกลางแม่น้ำแยงซี มีสะพานแขวนอยู่ไกล ๆ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp)
+![Small wooden boats on the Yangtze with a suspension bridge in the distance](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp?v=2)
 
-## วันที่ 3 · จางเจียเจี้ย · ภาพหินทราย · เมืองโบราณฝูหรง
+## Day 3 · Zhangjiajie · Sand Painting Museum · Furong Ancient Town
 
-![ปั๊มน้ำมันริมทางด่วนระหว่างทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp)
-![มองผ่านหน้าต่างรถบัสเห็นหน้าผาหิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp)
+![A highway service station on the way](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp?v=2)
+![Rock cliffs seen through the bus window](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp?v=2)
 
-วันนี้นั่งรถบัสยาวจากหยีชางเข้าจางเจียเจี้ย วิวนอกหน้าต่างเริ่มเปลี่ยนจากเมืองเป็นหน้าผาหิน
+A long bus ride from Yichang into Zhangjiajie. The view outside slowly turned from city to cliffs.
 
-![ก้อนหินระบายสีกองเต็มลาน ใต้ป้ายผ้าตัวอักษรจีน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/painted-stones.webp)
-![ตัวอักษรจีนเรืองแสงฉายบนพื้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/floor-text.webp)
+![Painted stones piled across a courtyard under Chinese calligraphy banners](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/painted-stones.webp?v=2)
+![Glowing Chinese characters projected on the floor](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/floor-text.webp?v=2)
 
-ถึงจางเจียเจี้ยแล้ว ทัวร์พาแวะ **พิพิธภัณฑ์ภาพหินทราย** ก่อน งานศิลปะที่ใช้หินกับทรายสีของท้องถิ่นมาทำเป็นภาพทิวทัศน์
+In Zhangjiajie the tour first stopped at the **Sand Painting Museum**, where local stone and coloured sand are turned into landscape pictures.
 
-![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp)
-![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp)
+![Furong Ancient Town at night, golden lights along the cliff beside the waterfall](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
+![Stone stairs lit in gold in the old town](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
 
-ตกค่ำไป **เมืองโบราณฝูหรง** เมืองที่สร้างเกาะหน้าผาข้างน้ำตก กลางคืนเปิดไฟสีทองทั้งเมือง เห็นของจริงแล้วใช้ได้คำเดียวครับ **อลังการ**
+In the evening we went to **Furong Ancient Town**, built clinging to a cliff beside a waterfall and lit up in gold at night. Seeing it in person, there's only one word: **spectacular**.
 
-## วันที่ 4 · ตึก 72 ชั้น · กระเช้า · ระเบียงกระจก · ประตูสวรรค์
+## Day 4 · The 72-Storey Building · Cable Car · Glass Skywalk · Heaven's Gate
 
-![ตึก 72 ชั้นสไตล์ชนเผ่าถู่เจีย มีช่องโหว่ตรงกลาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tujia-72.webp)
+![The 72-storey Tujia-style building with a hole in the middle](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tujia-72.webp?v=2)
 
-เช้านี้แวะ **ตึก 72 ชั้น** ตึกสไตล์บ้านชนเผ่าถู่เจียในตัวเมือง มีช่องโหว่กลางตึกให้นึกถึงประตูสวรรค์ที่เรากำลังจะไป
+In the morning we stopped at the **72-storey building**, a Tujia-style tower in town with a hole through the middle that echoes Heaven's Gate, where we were heading next.
 
-![กระเช้าลอยขึ้นเขาเทียนเหมิน เห็นถนนคดเคี้ยวด้านล่าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-up.mp4)
+![Cable car rising up Tianmen Mountain over a winding road](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-up.mp4?v=2)
 
-จากนั้นนั่ง **กระเช้าขึ้นเขาเทียนเหมิน** ลอยข้ามถนนคดเคี้ยวขึ้นไปเรื่อย ๆ
+Then the **cable car up Tianmen Mountain**, floating over the switchback road below.
 
-![เดินบนระเบียงกระจกริมหน้าผา มองทะลุพื้นลงไปเห็นป่า](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/glass-walk.mp4)
+![Walking on the glass skywalk along the cliff, forest visible through the floor](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/glass-walk.mp4?v=2)
 
-แล้วก็ถึง **ระเบียงกระจก** ทางเดินที่เกาะข้างหน้าผา พื้นใสจนมองลงไปเห็นป่าข้างล่าง ทั้งกระเช้าและกระจก **หวาดเสียวทั้งคู่** ครับ
+Then the **glass skywalk**, a path bolted to the cliff face with a clear floor that shows the forest far below. Both the cable car and the glass were **properly scary**.
 
-![ประตูสวรรค์ ช่องหินกลางภูเขาเทียนเหมิน กับบันได 999 ขั้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tianmen-gate.webp)
+![Heaven's Gate, the stone arch on Tianmen Mountain, with its 999 steps](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/tianmen-gate.webp?v=2)
 
-*ไหนบอกทริปสบายห๊ะ*
+*Wasn't this supposed to be an easy trip?*
 
-### ประตูสวรรค์ ขึ้นได้ทุกวัย
+### Heaven's Gate, for every age
 
-สิ่งที่ผมประทับใจที่สุดของทั้งทริปอยู่ตรงนี้ครับ และไม่ใช่วิวอย่างเดียว
+This was the part of the whole trip that impressed me most, and not only for the view.
 
-ผมมองไปถึงเรื่องที่เขา **วางแผนให้ทุกคนเข้าถึงพื้นที่ได้** ใครอยากเดินก็เดินบันได 999 ขั้นขึ้นไป ส่วนผู้สูงอายุก็มี **บันไดเลื่อนเจาะทะลุภูเขา** ที่เขาว่ากันว่ายาวที่สุดในโลก
+What struck me was how they **planned for everyone to reach the place**. If you want to climb, there are the 999 steps. If you're older, there's an **escalator tunnelled through the mountain**, said to be the longest in the world.
 
-เขาคิดมาเสร็จสรรพว่าทั้งหมดนี้ทำเพื่อจุดเดียว คือให้นักท่องเที่ยวทุกคนขึ้นไปถึงแล้วประทับใจ ไม่ว่าอายุเท่าไหร่ก็ไปถึงจุดหมายเดียวกันได้ แค่มีประสบการณ์ระหว่างทางต่างกัน
+Everything was designed around one goal: every visitor gets to the top and leaves impressed. Whatever your age, you reach the same destination, just with a different journey on the way.
 
-ส่วนผมเลือก **เดินบันได 999 ขั้น** ครับ
+As for me, I chose to **climb the 999 steps**.
 
-![บันไดลงเขามีผู้คนเดินเรียงกัน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/mountain-stairs.webp)
-![หน้าผาหินตั้งตรงมีศาลาอยู่บนยอด](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-peak.webp)
+![Stairs down the mountain with people walking in line](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/mountain-stairs.webp?v=2)
+![A sheer rock cliff with a pavilion on top](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-peak.webp?v=2)
 
-![กระเช้าขาลงตอนพลบค่ำ เห็นไฟเมืองจางเจียเจี้ย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-dusk.mp4)
+![Cable car going down at dusk with the lights of Zhangjiajie city](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-dusk.mp4?v=2)
 
-*ขาลงตอนพลบค่ำ ไฟเมืองเริ่มเปิดทีละดวง*
+*Heading down at dusk as the city lights come on one by one*
 
-## วันที่ 5 · ทะเลสาบเป่าเฟิง · แส้ม้าทอง · ขุนเขาอวตาร
+## Day 5 · Baofeng Lake · Golden Whip Stream · The Avatar Mountains
 
-![รถบัสไต่ถนนขึ้นเขาในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bus-uphill.mp4)
+![Bus climbing the mountain road inside the park](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/bus-uphill.mp4?v=2)
 
-วันนี้เข้า **อุทยานอู่หลิงหยวน** ด้วยรถบัสของอุทยาน ไต่ถนนขึ้นเขาไปทีละโค้ง
+Today we entered **Wulingyuan** on the park's own buses, climbing the mountain one bend at a time.
 
-![ทางเข้าอุทยานอู่หลิงหยวน มีเขาหินแท่งสูงสองข้าง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/wulingyuan-gate.webp)
+![Wulingyuan entrance with tall stone pillars on both sides](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/wulingyuan-gate.webp?v=2)
 
-*ถึงปั๊บ ฟ้าร้องปุ๊บ ปล่อยคิวเป๊ะเกิน*
+*We arrive, thunder rolls. Perfect timing.*
 
-**ขุนเขาอวตาร** คือไฮไลต์ของทริปนี้ครับ เสาหินสูงชันที่เป็นแรงบันดาลใจให้ภูเขาลอยฟ้าในหนัง Avatar
+**The Avatar mountains** were the highlight of this trip: towering stone pillars that inspired the floating mountains in the film Avatar.
 
-เห็นของจริงแล้วก็คำเดียวกับฝูหรงเลยครับ **อลังการ** เสาหินตั้งเรียงกันเป็นป่า สูงจนต้องเงยคอดู
+In person, it's the same word as Furong: **spectacular**. A forest of stone columns, so tall you have to tilt your head right back.
 
-![ลำธารใสในอุทยาน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-stream.webp)
-![สะพานไม้ทอดไปศาลาริมเขา](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-bridge.webp)
-![ปลาคาร์พว่ายในบ่อน้ำใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp)
+![A clear stream in the park](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-stream.webp?v=2)
+![A wooden bridge leading to a pavilion by the mountain](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-bridge.webp?v=2)
+![Koi swimming in a clear pond](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp?v=2)
 
-ในวันเดียวกันยังได้ไป **ทะเลสาบเป่าเฟิง** ทะเลสาบกลางหุบเขา และเดินเลียบ **ลำธารแส้ม้าทอง** เส้นทางเดินริมน้ำใสที่ลอดผ่านเสาหินในอุทยาน
+The same day we also visited **Baofeng Lake**, a lake tucked between the peaks, and walked along **Golden Whip Stream**, a clear-water trail winding between the stone pillars.
 
-## วันที่ 6 · หยีชาง → ดอนเมือง
+## Day 6 · Yichang → Don Mueang
 
-![วิวจากหน้าต่างโรงแรมเช้าวันกลับ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-window.mp4)
-![มองผ่านกระจกสนามบินหยีชางซานเสีย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-airport.webp)
-![เจ้าหน้าที่ชุด PPE ยืนบนลานจอดเครื่องบิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/airport-ppe.webp)
+![View from the hotel window on the morning we left](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/hotel-window.mp4?v=2)
+![Looking out through the glass at Yichang Sanxia Airport](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-airport.webp?v=2)
+![Staff in full PPE standing on the apron](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/airport-ppe.webp?v=2)
 
-ก่อนขึ้นเครื่องเจอเจ้าหน้าที่ใส่ **ชุด PPE เต็มยศ** ยืนอยู่บนลานจอด ไม่ได้ทำอะไร แค่ยืนเฉย ๆ แต่ก็ดูแปลกตาดีครับ
+Before boarding we spotted staff in **full PPE suits** standing on the apron. They weren't doing anything, just standing there, but it was an odd sight.
 
-## ในสายตาผม
+## Through my eyes
 
-กลับมาจากทริปนี้ ผมสรุปได้ประโยคเดียวว่า **จีนไปไกลกว่าที่คิด**
+Coming back from this trip, I can sum it up in one line: **China is further ahead than I thought**.
 
-ไม่ใช่แค่ตึกสูงหรือของใหญ่ แต่เป็นการคิดเผื่อคนทุกแบบ เขื่อนที่ยกเรือได้ทั้งลำ ภูเขาที่มีทั้งบันไดและบันไดเลื่อน ไอติมที่หุ่นยนต์ทำ ทุกอย่างถูกออกแบบมาให้คนจำนวนมาก **ไปถึงจุดหมายได้ง่ายที่สุด**
+Not just tall buildings or big things, but planning for every kind of person. A dam that lifts whole ships, a mountain with both stairs and an escalator, ice cream made by a robot. Everything is designed to get huge numbers of people **to their destination as easily as possible**.
 
-## ทิปถ้าจะไปจางเจียเจี้ย
+## Tips for Zhangjiajie
 
-- **รองเท้าดี ๆ** เดินเยอะมาก บันได 999 ขั้นรออยู่
-- **ร่มหรือเสื้อกันฝน** บนเขาอากาศเปลี่ยนเร็ว ฟ้าร้องได้ทุกเมื่อ
-- **สายฉีดชำระแบบพกพา** โรงแรมไม่มี
-- **แอปจีนกับ VPN** เตรียมก่อนบิน ทั้งจ่ายเงินและติดต่อที่บ้าน
+- **Good shoes.** You'll walk a lot, and the 999 steps are waiting.
+- **An umbrella or raincoat.** Mountain weather changes fast and thunder can roll in any time.
+- **A portable bidet.** The hotels don't have one.
+- **Chinese apps and a VPN.** Set them up before you fly, for paying and for keeping in touch with home.
 
-## ปิดทริป
+## Wrapping up
 
-ทริปนี้ผมไม่ได้วางแผนเอง ไม่ได้เลือกที่ไป แค่ตามครอบครัวไป
+I didn't plan this trip or choose where to go. I just followed my family.
 
-แต่กลับได้ของติดมือกลับมาเยอะกว่าที่คิดครับ ทั้งวิวอลังการที่เห็นแล้วต้องหยุดมอง และมุมมองของคนทำงานออกแบบที่เห็นว่า เขาคิดเผื่อคนทุกวัยให้ไปถึงจุดหมายเดียวกันได้
+But I came home with more than I expected: views so spectacular you have to stop and stare, and, as someone who works in design, a lesson in planning for every age so that everyone can reach the same destination.
 
-ถ้าใครกำลังลังเลว่าจะพาครอบครัวไปจางเจียเจี้ยดีไหม ผมว่าไปเถอะครับ แค่เตรียมรองเท้าดี ๆ ไว้สำหรับบันได 999 ขั้น
+If you're wondering whether to take your family to Zhangjiajie, I'd say go. Just bring good shoes for those 999 steps.
