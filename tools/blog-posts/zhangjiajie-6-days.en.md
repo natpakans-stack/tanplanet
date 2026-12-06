@@ -10,9 +10,9 @@ But looking back through the photos, what stayed with me wasn't just the views. 
 
 - 6 days, 5 nights · 22–27 May 2024 · with my family
 - Tour · AirAsia from Don Mueang ↔ Yichang (Sanxia)
-- Yichang → Three Gorges Dam → Zhangjiajie (Tianmen Mountain · Wulingyuan) → back to Yichang
+- Yichang → Gezhouba Dam · Three Gorges Dam → Zhangjiajie (Tianmen Mountain · Wulingyuan) → back to Yichang
 
-![Route map of the 6 days: fly into Yichang → Three Gorges Dam → coach south to Zhangjiajie city → Furong old town → Tianmen Mountain → Wulingyuan → fly home from Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/map-route-en.webp?v=1)
+![Route map of the 6 days: fly into Yichang → Three Gorges Dam → coach south to Zhangjiajie city → Furong old town → Tianmen Mountain → Wulingyuan → fly home from Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/map-route-en.webp?v=2)
 
 ## Before we left
 
@@ -47,6 +47,8 @@ Tour meals were served on a round Chinese lazy-Susan table: soup pot, omelette, 
 Here I actually rode a boat over the dam.
 
 It looked like a normal two-deck boat, with an open deck on top and a cabin below. At first I wasn't excited at all. Then **the lift started rising**, and the boat kept going up and up until it cleared the top, and simply sailed on.
+
+That day the boat actually crossed **two dams**. Besides the lift at the Three Gorges Dam, we went through the **Gezhouba Dam** in Yichang itself, which uses a ship lock: the gates close and the water level shifts to float the boat up or down. Standing on deck watching those giant gates slowly open was fun in its own way.
 
 ![Gezhouba Dam ship lock No. 2 in Yichang, seen from the boat deck](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/gezhouba-lock.webp?v=1)
 ![The boat passing under a bridge over the Yangtze](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-bridge.mp4?v=1)

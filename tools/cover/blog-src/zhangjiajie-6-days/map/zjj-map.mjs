@@ -52,7 +52,7 @@ const T = {
     h: '6 วัน <em>เราไปไหนบ้าง</em>', sub: 'ทัวร์ครอบครัว · บินเข้า-ออกหยีชาง · สีหมุด = วัน',
     hubei: 'มณฑลหูเป่ย์', hunan: 'มณฑลหูหนาน', yangtze: 'แม่น้ำแยงซี', fly: '✈ บินจากดอนเมือง', bus: 'รถบัส',
     air: 'สนามบินหยีชาง', yc: 'หยีชาง', dam: 'เขื่อนสามผา', zjj: 'เมืองจางเจียเจี้ย', tianmen: 'เขาเทียนเหมิน', wly: 'อู่หลิงหยวน', furong: 'เมืองโบราณฝูหรง',
-    cards: [['วันที่ 1–2', 'หยีชาง', 'ลงหยีชาง → นั่งเรือข้ามเขื่อนสามผา · ศาลชวีหยวน'], ['วันที่ 3', 'ถึงจางเจียเจี้ย', 'รถบัสลงใต้ → ภาพหินทราย → ฝูหรงยามค่ำ'],
+    cards: [['วันที่ 1–2', 'หยีชาง', 'ล่องเรือผ่าน 2 เขื่อนบนแม่น้ำแยงซี · ศาลชวีหยวน'], ['วันที่ 3', 'ถึงจางเจียเจี้ย', 'รถบัสลงใต้ → ภาพหินทราย → ฝูหรงยามค่ำ'],
       ['วันที่ 4', 'เทียนเหมิน', 'กระเช้า · ระเบียงกระจก · ประตูสวรรค์'], ['วันที่ 5–6', 'อู่หลิงหยวน', 'ทะเลสาบเป่าเฟิง · ขุนเขาอวตาร → บินกลับ']],
     note: 'ตำแหน่งโดยประมาณ · แผนที่ © Natural Earth',
     lh: 'ลิฟต์ยกเรือ <em>ทำงานยังไง</em>', lsub: 'เขื่อนสามผา · เรือลอยอยู่ในอ่างน้ำ แล้วยกขึ้นไปทั้งอ่าง',
@@ -65,7 +65,7 @@ const T = {
     h: '6 days: <em>where we went</em>', sub: 'Family tour · in and out of Yichang · pin colour = day',
     hubei: 'Hubei', hunan: 'Hunan', yangtze: 'Yangtze River', fly: '✈ from Bangkok', bus: 'Coach',
     air: 'Yichang airport', yc: 'Yichang', dam: 'Three Gorges Dam', zjj: 'Zhangjiajie city', tianmen: 'Tianmen Mountain', wly: 'Wulingyuan', furong: 'Furong old town',
-    cards: [['Days 1–2', 'Yichang', 'Land in Yichang → boat over the Three Gorges Dam · Qu Yuan shrine'], ['Day 3', 'To Zhangjiajie', 'Coach south → sandstone art → Furong at night'],
+    cards: [['Days 1–2', 'Yichang', 'Boat through two dams: Gezhouba · Three Gorges · Qu Yuan shrine'], ['Day 3', 'To Zhangjiajie', 'Coach south → sandstone art → Furong at night'],
       ['Day 4', 'Tianmen', 'Cable car · glass skywalk · Heaven’s Gate'], ['Days 5–6', 'Wulingyuan', 'Baofeng Lake · Avatar peaks → fly home']],
     note: 'Approximate locations · map © Natural Earth',
     lh: 'How the ship lift <em>works</em>', lsub: 'Three Gorges Dam · the boat floats in a water tank that rises as one piece',
@@ -87,7 +87,7 @@ function overview(L) {
   const S = [['dam', 1, DAY[0], L.dam, [-20, -12, 'end']], ['yc', 1, DAY[0], L.yc, [-14, 28, 'end']], ['furong', 3, DAY[1], L.furong, [0, 28, 'middle']],
     ['zjj', 3, DAY[1], L.zjj, [20, 6]], ['tianmen', 4, DAY[2], L.tianmen, [22, 14]], ['wly', 5, DAY[3], L.wly, [20, 8]]]
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${prov}${rivers}
-${label(M([110.25, 30.55]), L.hubei, [0, 0, 'middle'], 20, '#6b6b6b')}${label(M([111.3, 29.05]), L.hunan, [0, 0, 'middle'], 20, '#6b6b6b')}${label(M([110.55, 30.98]), L.yangtze, [0, 0, 'middle'], 17, '#2b78a8')}
+${label(M([110.25, 30.55]), L.hubei, [0, 0, 'middle'], 20, '#6b6b6b')}${label(M([111.35, 29.4]), L.hunan, [0, 0, 'middle'], 20, '#6b6b6b')}${label(M([110.55, 30.98]), L.yangtze, [0, 0, 'middle'], 17, '#2b78a8')}
 ${routes}${S.map(([k, n, c, t, l]) => pin(m(k), n, c) + label(m(k), t, l)).join('')}
 ${pin(m('air'), '✈', INK)}${label(m('air'), L.air, [16, 22])}${label(m('air'), L.fly, [16, 46], 16, '#4a4a4a')}</svg>`
   return page(`<h3>${L.h}</h3><div class="sub">${L.sub}</div><div class="map">${svg}</div>
