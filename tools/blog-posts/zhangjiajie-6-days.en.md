@@ -46,11 +46,15 @@ Tour meals were served on a round Chinese lazy-Susan table: soup pot, omelette, 
 
 Here I actually rode a boat over the dam.
 
+![The tour boat deck with orange lifeboats above](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/boat-deck.webp?v=1)
+![The boat lobby with a curved staircase and chandelier](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/boat-lobby.webp?v=1)
+
 It looked like a normal two-deck boat, with an open deck on top and a cabin below. At first I wasn't excited at all. Then **the lift started rising**, and the boat kept going up and up until it cleared the top, and simply sailed on.
 
 That day the boat actually crossed **two dams**. Besides the lift at the Three Gorges Dam, we went through the **Gezhouba Dam** in Yichang itself, which uses a ship lock: the gates close and the water level shifts to float the boat up or down. Standing on deck watching those giant gates slowly open was fun in its own way.
 
 ![Gezhouba Dam ship lock No. 2 in Yichang, seen from the boat deck](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/gezhouba-lock.webp?v=1)
+![Tall concrete walls inside the Gezhouba lock chamber, the gate at the far end](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lock-chamber.webp?v=1)
 ![The boat passing under a bridge over the Yangtze](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-bridge.mp4?v=1)
 
 I didn't really understand how it worked at the time, but it was fascinating, so I looked it up afterwards.
@@ -85,7 +89,10 @@ From the shrine, the tour moved on to the **Peach Garden** before ending the day
 
 ## Day 3 · Zhangjiajie · Sand Painting Museum · Furong Ancient Town
 
+![An introduction panel inside the sand painting museum, next to a vase of dry branches](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-museum-sign.webp?v=1)
 ![Taking a photo of a snowy water-town landscape inside the sandstone painting museum](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-gallery.webp?v=1)
+
+![A Zhangjiajie landscape of cliffs and mist in a wooden frame on the museum wall](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-painting.webp?v=1)
 
 ![A highway service station on the way](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp?v=2)
 ![Rock cliffs seen through the bus window](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp?v=2)
