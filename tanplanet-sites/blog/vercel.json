@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "echo \"$VERCEL_GIT_COMMIT_MESSAGE\" | grep -qF \"[no-deploy]\" && exit 0; B=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git cat-file -e \"$B^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$B\" HEAD -- . ../myfolio ../../tools/split-blog.py",
   "buildCommand": "python3 ../../tools/split-blog.py blog ../myfolio out",
   "outputDirectory": "out",
   "cleanUrls": true,
