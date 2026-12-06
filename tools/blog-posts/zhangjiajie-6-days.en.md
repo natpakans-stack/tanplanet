@@ -12,6 +12,8 @@ But looking back through the photos, what stayed with me wasn't just the views. 
 - Tour · AirAsia from Don Mueang ↔ Yichang (Sanxia)
 - Yichang → Three Gorges Dam → Zhangjiajie (Tianmen Mountain · Wulingyuan) → back to Yichang
 
+![Route map of the 6 days: fly into Yichang → Three Gorges Dam → coach south to Zhangjiajie city → Furong old town → Tianmen Mountain → Wulingyuan → fly home from Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/map-route-en.webp?v=1)
+
 ## Before we left
 
 ![Thai passports and boarding passes before the flight](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp?v=2)
@@ -46,6 +48,9 @@ Here I actually rode a boat over the dam.
 
 It looked like a normal two-deck boat, with an open deck on top and a cabin below. At first I wasn't excited at all. Then **the lift started rising**, and the boat kept going up and up until it cleared the top, and simply sailed on.
 
+![Gezhouba Dam ship lock No. 2 in Yichang, seen from the boat deck](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/gezhouba-lock.webp?v=1)
+![The boat passing under a bridge over the Yangtze](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-bridge.mp4?v=1)
+
 I didn't really understand how it worked at the time, but it was fascinating, so I looked it up afterwards.
 
 ![A robotic arm making ice cream on the boat](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
@@ -64,6 +69,8 @@ But the water above and below the dam differs by about **113 metres**, roughly a
 
 The ship stays afloat the whole time, rising together with its water, so people on board barely feel anything except the view slowly climbing.
 
+![Infographic of the Three Gorges ship lift: the boat sails into a water tank at the bottom, the whole tank climbs a toothed rack helped by counterweights for 113 metres, and the boat sails out at reservoir level](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/ship-lift-en.webp?v=1)
+
 ![A tall multi-storey traditional Chinese tower](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 ![Chinese-roofed building by the river under a clear sky](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
 ![A wooden doorway opening onto mountains and river](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp?v=2)
@@ -75,6 +82,8 @@ From the shrine, the tour moved on to the **Peach Garden** before ending the day
 ![Small wooden boats on the Yangtze with a suspension bridge in the distance](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats-wide.webp?v=2)
 
 ## Day 3 · Zhangjiajie · Sand Painting Museum · Furong Ancient Town
+
+![Taking a photo of a snowy water-town landscape inside the sandstone painting museum](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-gallery.webp?v=1)
 
 ![A highway service station on the way](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/highway-stop.webp?v=2)
 ![Rock cliffs seen through the bus window](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cliff-window.webp?v=2)
@@ -146,6 +155,9 @@ In person, it's the same word as Furong: **spectacular**. A forest of stone colu
 ![Koi swimming in a clear pond](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp?v=2)
 
 The same day we also visited **Baofeng Lake**, a lake tucked between the peaks, and walked along **Golden Whip Stream**, a clear-water trail winding between the stone pillars.
+
+![Cruising past a lakeside pavilion on Baofeng Lake beneath the cliffs](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/baofeng-lake.mp4?v=1)
+![A monkey snacking on a wooden fence in Wulingyuan park](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-monkey.mp4?v=1)
 
 ## Day 6 · Yichang → Don Mueang
 

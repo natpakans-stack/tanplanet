@@ -156,7 +156,12 @@ def main(spec_path):
         # การ์ด: โคลนการ์ดต้นแบบในแต่ละหน้ารวม แทรกเป็นใบแรก
         for page, keep in ((f"{pre}blog.html", None), (f"{pre}index.html", 3), (f"{pre}blog-category/{sp['category']}.html", None)):
             p = MF / page; s = p.read_text()
-            if f"blog/{slug}.html" in s:
+            if f"blog/{slug}.html" in s:  # การ์ดมีแล้ว (เช่นจากร่างแรก) → อัปเดตชื่อ/คำโปรยตาม spec ไม่งั้นค้าง "[EN draft]"
+                c = card_values(s, f"blog/{slug}.html")
+                if c:
+                    nc = re.sub(r'(<h3 class="title blog-post">).*?(</h3>)', lambda m: m.group(1) + esc(L["title"]) + m.group(2), c, count=1)
+                    nc = re.sub(r'(<p class="paragraph blog-post">).*?(</p>)', lambda m: m.group(1) + esc(L["excerpt"]) + m.group(2), nc, count=1)
+                    if nc != c: p.write_text(s.replace(c, nc)); print("อัปเดตการ์ด", page)
                 continue
             src = TEMPLATE if card_values(s, TEMPLATE) else (re.search(r'class="blog-post-wrapper"><a href="[^"]*blog/([a-z0-9-]+)\.html', s) or [None, None])[1]  # ต้นแบบหลุดจากหน้า → ใช้การ์ดใบแรก
             card = card_values(s, src) if src else None
