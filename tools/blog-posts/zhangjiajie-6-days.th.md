@@ -23,8 +23,7 @@
 
 ## วันที่ 1 · ดอนเมือง → หยีชาง
 
-![มองจากหน้าต่างเครื่องบิน เห็นปีกเครื่องกับสะพานข้ามแม่น้ำแยงซีก่อนลงหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp?v=2)
-![ป้ายชื่อเมืองหยีชาง 宜昌](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp?v=2)
+![มองจากหน้าต่างเครื่องบิน เห็นปีกเครื่องกับสะพานข้ามแม่น้ำแยงซีก่อนลงหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze-wide.webp?v=2)
 
 หยีชางเป็นเมืองริมแม่น้ำแยงซี และเป็นประตูสู่เขื่อนสามผา ทัวร์เลยเลือกลงที่นี่ก่อนค่อยนั่งรถไปจางเจียเจี้ย
 
@@ -41,7 +40,6 @@
 
 ## วันที่ 2 · เขื่อนสามผา · ศาลกวีชวีหยวน · สวนดอกท้อ
 
-![กำแพงคอนกรีตสูงริมเขื่อน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
 ![เรือสีแดงลอยอยู่หน้าเขื่อนริมแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp?v=2)
 
 ที่นี่ผมได้นั่งเรือข้ามเขื่อนจริง ๆ ครับ
@@ -51,6 +49,7 @@
 ตอนนั้นผมไม่ค่อยเข้าใจหลักการเท่าไหร่ แต่ก็แปลกใจดี เลยกลับมาหาข้อมูลต่อ
 
 ![หุ่นยนต์แขนกลทำไอศกรีมบนเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
+![กำแพงคอนกรีตสูงริมเขื่อน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
 
 *ขนาดไอติมบนเรือยังมีหุ่นยนต์ทำให้*
 
@@ -65,15 +64,15 @@
 
 เรือลอยอยู่ในน้ำตลอดทาง น้ำกับเรือขึ้นไปด้วยกันทั้งก้อน คนบนเรือเลยแทบไม่รู้สึกอะไร นอกจากวิวที่ค่อย ๆ สูงขึ้น
 
+![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 ![อาคารหลังคาจีนริมแม่น้ำ ท้องฟ้าใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
 ![ประตูไม้เปิดออกไปเห็นภูเขากับแม่น้ำ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp?v=2)
-![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 
 ใกล้เขื่อนมี **ศาลกวีชวีหยวน** กวีเมืองฉู่ผู้เป็นที่มาของเทศกาลไหว้บ๊ะจ่างและแข่งเรือมังกร บ้านเกิดของเขาอยู่แถบนี้เอง
 
 จากศาลชวีหยวน ทัวร์พาต่อไป **สวนดอกท้อ** ก่อนปิดวันที่ริมแม่น้ำแยงซี
 
-![เรือไม้ลำเล็กกลางแม่น้ำแยงซี มีสะพานแขวนอยู่ไกล ๆ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp?v=2)
+![เรือไม้ลำเล็กกลางแม่น้ำแยงซี มีสะพานแขวนอยู่ไกล ๆ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats-wide.webp?v=2)
 
 ## วันที่ 3 · จางเจียเจี้ย · ภาพหินทราย · เมืองโบราณฝูหรง
 
@@ -89,6 +88,7 @@
 
 ![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
 ![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
+![ถนนคนเดินยามค่ำ ป้ายไฟนีออนกับลูกโป่งเรืองแสง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/night-market.webp?v=2)
 
 ตกค่ำไป **เมืองโบราณฝูหรง** เมืองที่สร้างเกาะหน้าผาข้างน้ำตก กลางคืนเปิดไฟสีทองทั้งเมือง เห็นของจริงแล้วใช้ได้คำเดียวครับ **อลังการ**
 
@@ -169,6 +169,8 @@
 - **แอปจีนกับ VPN** เตรียมก่อนบิน ทั้งจ่ายเงินและติดต่อที่บ้าน
 
 ## ปิดทริป
+
+![พระอาทิตย์ตกหลังยอดเขา มองจากในกระเช้าขาลง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-sunset-wide.webp?v=2)
 
 ทริปนี้ผมไม่ได้วางแผนเอง ไม่ได้เลือกที่ไป แค่ตามครอบครัวไป
 
