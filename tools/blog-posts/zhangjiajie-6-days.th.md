@@ -12,6 +12,8 @@
 - ทัวร์ บิน AirAsia ดอนเมือง ↔ หยีชาง (Yichang Sanxia)
 - หยีชาง → เขื่อนสามผา → จางเจียเจี้ย (เขาเทียนเหมิน · อุทยานอู่หลิงหยวน) → กลับหยีชาง
 
+![แผนที่เส้นทาง 6 วัน: บินลงสนามบินหยีชาง → เขื่อนสามผา → รถบัสลงใต้ไปเมืองจางเจียเจี้ย → เมืองโบราณฝูหรง → เขาเทียนเหมิน → อุทยานอู่หลิงหยวน → บินกลับจากหยีชาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/map-route-th.webp?v=1)
+
 ## ก่อนออกเดินทาง
 
 ![หนังสือเดินทางไทยกับบอร์ดดิ้งพาสก่อนขึ้นเครื่อง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/passports.webp?v=2)
@@ -46,6 +48,9 @@
 
 ตัวเรือก็เหมือนเรือปกติ มีสองชั้น มีดาดฟ้าข้างบนกับห้องข้างล่าง ตอนแรกผมไม่ได้ตื่นเต้นอะไร แต่พอ **ลิฟต์เริ่มยก** เรือก็ค่อย ๆ สูงขึ้นเรื่อย ๆ จนพ้นขึ้นไป แล้วเรือก็แล่นต่อได้
 
+![ประตูเรือหมายเลข 2 ของเขื่อนเก๋อโจวป้าที่หยีชาง มองจากดาดฟ้าเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/gezhouba-lock.webp?v=1)
+![เรือแล่นลอดใต้สะพานข้ามแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-bridge.mp4?v=1)
+
 ตอนนั้นผมไม่ค่อยเข้าใจหลักการเท่าไหร่ แต่ก็แปลกใจดี เลยกลับมาหาข้อมูลต่อ
 
 ![หุ่นยนต์แขนกลทำไอศกรีมบนเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
@@ -63,6 +68,8 @@
 - **ลิฟต์ยกเรือ** อ่างน้ำยักษ์ที่เรือลอยอยู่ข้างใน ทั้งอ่างไต่ขึ้นตามรางฟันเฟือง ยกเรือหนักได้ถึง 3,000 ตัน สูง 113 เมตรในราว 40 นาที
 
 เรือลอยอยู่ในน้ำตลอดทาง น้ำกับเรือขึ้นไปด้วยกันทั้งก้อน คนบนเรือเลยแทบไม่รู้สึกอะไร นอกจากวิวที่ค่อย ๆ สูงขึ้น
+
+![อินโฟกราฟิกลิฟต์ยกเรือเขื่อนสามผา: เรือแล่นเข้าอ่างน้ำด้านล่าง ทั้งอ่างไต่ขึ้นตามรางฟันเฟืองโดยมีตุ้มถ่วงช่วย สูง 113 เมตร แล้วเรือแล่นออกที่ระดับอ่างเก็บน้ำ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/ship-lift-th.webp?v=1)
 
 ![หอสูงหลายชั้นสไตล์จีนโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 ![อาคารหลังคาจีนริมแม่น้ำ ท้องฟ้าใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
@@ -85,6 +92,8 @@
 ![ตัวอักษรจีนเรืองแสงฉายบนพื้น](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/floor-text.webp?v=2)
 
 ถึงจางเจียเจี้ยแล้ว ทัวร์พาแวะ **พิพิธภัณฑ์ภาพหินทราย** ก่อน งานศิลปะที่ใช้หินกับทรายสีของท้องถิ่นมาทำเป็นภาพทิวทัศน์
+
+![ยืนถ่ายรูปภาพทิวทัศน์เมืองริมน้ำหิมะตกในพิพิธภัณฑ์ภาพหินทราย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-gallery.webp?v=1)
 
 ![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
 ![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
@@ -146,6 +155,9 @@
 ![ปลาคาร์พว่ายในบ่อน้ำใส](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/koi-pond.webp?v=2)
 
 ในวันเดียวกันยังได้ไป **ทะเลสาบเป่าเฟิง** ทะเลสาบกลางหุบเขา และเดินเลียบ **ลำธารแส้ม้าทอง** เส้นทางเดินริมน้ำใสที่ลอดผ่านเสาหินในอุทยาน
+
+![ล่องเรือผ่านศาลาริมทะเลสาบเป่าเฟิง ใต้หน้าผาหิน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/baofeng-lake.mp4?v=1)
+![ลิงนั่งกินของบนรั้วไม้ในอุทยานอู่หลิงหยวน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/park-monkey.mp4?v=1)
 
 ## วันที่ 6 · หยีชาง → ดอนเมือง
 
