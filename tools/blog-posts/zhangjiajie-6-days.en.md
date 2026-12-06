@@ -23,8 +23,7 @@ For China, set up **Chinese apps** before you go, for paying and getting around,
 
 ## Day 1 · Don Mueang → Yichang
 
-![View from the plane window: the wing and a bridge over the Yangtze before landing in Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze.webp?v=2)
-![Yichang 宜昌 city sign](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yichang-arrival.webp?v=2)
+![View from the plane window: the wing and a bridge over the Yangtze before landing in Yichang](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/plane-yangtze-wide.webp?v=2)
 
 Yichang sits on the Yangtze and is the gateway to the Three Gorges Dam, so the tour landed here first before driving on to Zhangjiajie.
 
@@ -41,7 +40,6 @@ Tour meals were served on a round Chinese lazy-Susan table: soup pot, omelette, 
 
 ## Day 2 · Three Gorges Dam · Qu Yuan Shrine · Peach Garden
 
-![Tall concrete wall at the dam](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
 ![A red boat on the Yangtze in front of the dam](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/red-boat.webp?v=2)
 
 Here I actually rode a boat over the dam.
@@ -51,6 +49,7 @@ It looked like a normal two-deck boat, with an open deck on top and a cabin belo
 I didn't really understand how it worked at the time, but it was fascinating, so I looked it up afterwards.
 
 ![A robotic arm making ice cream on the boat](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/robot-icecream.mp4?v=2)
+![Tall concrete wall at the dam](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/dam-wall.webp?v=2)
 
 *Even the ice cream on the boat is made by a robot*
 
@@ -65,15 +64,15 @@ But the water above and below the dam differs by about **113 metres**, roughly a
 
 The ship stays afloat the whole time, rising together with its water, so people on board barely feel anything except the view slowly climbing.
 
+![A tall multi-storey traditional Chinese tower](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 ![Chinese-roofed building by the river under a clear sky](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/riverside-temple.webp?v=2)
 ![A wooden doorway opening onto mountains and river](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/doorway-view.webp?v=2)
-![A tall multi-storey traditional Chinese tower](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/pagoda.webp?v=2)
 
 Near the dam is the **Qu Yuan Shrine**, honouring the Chu poet behind the Dragon Boat Festival, who was born in this area.
 
 From the shrine, the tour moved on to the **Peach Garden** before ending the day by the Yangtze.
 
-![Small wooden boats on the Yangtze with a suspension bridge in the distance](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats.webp?v=2)
+![Small wooden boats on the Yangtze with a suspension bridge in the distance](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-boats-wide.webp?v=2)
 
 ## Day 3 · Zhangjiajie · Sand Painting Museum · Furong Ancient Town
 
@@ -89,6 +88,7 @@ In Zhangjiajie the tour first stopped at the **Sand Painting Museum**, where loc
 
 ![Furong Ancient Town at night, golden lights along the cliff beside the waterfall](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
 ![Stone stairs lit in gold in the old town](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
+![A night walking street with neon signs and glowing balloons](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/night-market.webp?v=2)
 
 In the evening we went to **Furong Ancient Town**, built clinging to a cliff beside a waterfall and lit up in gold at night. Seeing it in person, there's only one word: **spectacular**.
 
@@ -169,6 +169,8 @@ Not just tall buildings or big things, but planning for every kind of person. A 
 - **Chinese apps and a VPN.** Set them up before you fly, for paying and for keeping in touch with home.
 
 ## Wrapping up
+
+![Sunset behind the peaks, seen from the cable car on the way down](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/cablecar-sunset-wide.webp?v=2)
 
 I didn't plan this trip or choose where to go. I just followed my family.
 
