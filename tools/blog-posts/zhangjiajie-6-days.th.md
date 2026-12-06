@@ -46,11 +46,15 @@
 
 ที่นี่ผมได้นั่งเรือข้ามเขื่อนจริง ๆ ครับ
 
+![ดาดฟ้าเรือท่องเที่ยว มีเรือชูชีพสีส้มอยู่ด้านบน](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/boat-deck.webp?v=1)
+![ล็อบบี้ในเรือ มีบันไดวนกับโคมไฟระย้า](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/boat-lobby.webp?v=1)
+
 ตัวเรือก็เหมือนเรือปกติ มีสองชั้น มีดาดฟ้าข้างบนกับห้องข้างล่าง ตอนแรกผมไม่ได้ตื่นเต้นอะไร แต่พอ **ลิฟต์เริ่มยก** เรือก็ค่อย ๆ สูงขึ้นเรื่อย ๆ จนพ้นขึ้นไป แล้วเรือก็แล่นต่อได้
 
 วันนั้นเรือผ่าน **สองเขื่อน** เลยครับ นอกจากลิฟต์ที่เขื่อนสามผา ยังผ่าน **เขื่อนเก๋อโจวป้า** ในเมืองหยีชางด้วย ตัวนี้ใช้ประตูน้ำ ปิดประตูแล้วปล่อยน้ำให้เรือลอยขึ้นลงเอา ยืนรอบนดาดฟ้าดูประตูยักษ์ค่อย ๆ เปิดก็เพลินไปอีกแบบ
 
 ![ประตูเรือหมายเลข 2 ของเขื่อนเก๋อโจวป้าที่หยีชาง มองจากดาดฟ้าเรือ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/gezhouba-lock.webp?v=1)
+![ผนังคอนกรีตสูงสองข้างในอ่างประตูน้ำเขื่อนเก๋อโจวป้า ประตูอยู่สุดทาง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lock-chamber.webp?v=1)
 ![เรือแล่นลอดใต้สะพานข้ามแม่น้ำแยงซี](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/yangtze-bridge.mp4?v=1)
 
 ตอนนั้นผมไม่ค่อยเข้าใจหลักการเท่าไหร่ แต่ก็แปลกใจดี เลยกลับมาหาข้อมูลต่อ
@@ -95,7 +99,10 @@
 
 ถึงจางเจียเจี้ยแล้ว ทัวร์พาแวะ **พิพิธภัณฑ์ภาพหินทราย** ก่อน งานศิลปะที่ใช้หินกับทรายสีของท้องถิ่นมาทำเป็นภาพทิวทัศน์
 
+![ป้ายแนะนำในพิพิธภัณฑ์ภาพหินทราย ข้างแจกันกิ่งไม้แห้ง](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-museum-sign.webp?v=1)
 ![ยืนถ่ายรูปภาพทิวทัศน์เมืองริมน้ำหิมะตกในพิพิธภัณฑ์ภาพหินทราย](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-gallery.webp?v=1)
+
+![ภาพทิวทัศน์จางเจียเจี้ย หน้าผาหินกับสายหมอก ในกรอบไม้บนผนังพิพิธภัณฑ์](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/sand-painting.webp?v=1)
 
 ![เมืองโบราณฝูหรงยามค่ำ ไฟสีทองเรียงตามหน้าผาริมน้ำตก](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/furong-night.webp?v=2)
 ![บันไดหินเปิดไฟสีทองในเมืองโบราณ](https://myfolio.tanplanet.work/blog/img/zhangjiajie-6-days/lit-stairs.webp?v=2)
