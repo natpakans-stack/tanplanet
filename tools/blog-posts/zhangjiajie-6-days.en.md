@@ -161,7 +161,7 @@ Coming back from this trip, I can sum it up in one line: **China is further ahea
 
 Not just tall buildings or big things, but planning for every kind of person. A dam that lifts whole ships, a mountain with both stairs and an escalator, ice cream made by a robot. Everything is designed to get huge numbers of people **to their destination as easily as possible**.
 
-## Tips for Zhangjiajie
+## What should you bring to Zhangjiajie?
 
 - **Good shoes.** You'll walk a lot, and the 999 steps are waiting.
 - **An umbrella or raincoat.** Mountain weather changes fast and thunder can roll in any time.
