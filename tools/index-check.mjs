@@ -5,7 +5,7 @@
 // env: GSC_SA_KEY (JSON key ของ gsc-reader@tanplanet-seo · สิทธิ์ Full ใน Search Console — ต้อง Full ถึงส่ง sitemap ได้) · TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID · DRY=1
 import { execFileSync } from 'node:child_process'
 import { createSign } from 'node:crypto'
-import { toUrl, MYFOLIO, PROJECTS } from './index-notify.mjs'
+import { toUrl, MYFOLIO, PROJECTS, BLOG } from './index-notify.mjs'
 
 const SITE = 'sc-domain:tanplanet.work'
 const CHECK_DAYS = [3, 7, 14]
@@ -51,7 +51,7 @@ if (!tok.access_token) throw new Error(`ขอ token ไม่ได้: ${tok.e
 
 // ทุกเช้าส่ง sitemap ให้ Google อ่านใหม่ (lastmod ในไฟล์บอกว่าหน้าไหนเปลี่ยน) — ทางอัตโนมัติที่ Google เปิดให้
 // ponytail: ส่งทุกวันแม้ไม่เปลี่ยน (ไม่มีผลเสีย) · ปุ่ม "Request indexing" ไม่มี API สำหรับหน้าบล็อก
-const SITEMAPS = [`${MYFOLIO}/sitemap.xml`, `${PROJECTS}/sitemap.xml`]
+const SITEMAPS = [`${MYFOLIO}/sitemap.xml`, `${PROJECTS}/sitemap.xml`, `${BLOG}/sitemap.xml`]
 const smFail = []
 if (!process.env.PROBE && !process.env.DRY) for (const sm of SITEMAPS) {
   const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/sitemaps/${encodeURIComponent(sm)}`, { method: 'PUT', headers: { authorization: `Bearer ${tok.access_token}` } })
