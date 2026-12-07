@@ -40,7 +40,7 @@ ${LL.map((p, i) => { const [x, y] = P(p), [dx, dy, a] = LAB[i]; return pin([x, y
   fs.writeFileSync('map.html', `<html><head><style>@font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-Bold.ttf);font-weight:700}
 @font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
 *{margin:0;box-sizing:border-box}body{width:760px;font-family:Plex,sans-serif;background:#fff;color:#1d1d1f}
-.wrap{position:relative;width:760px;height:1062px;background:#FEF7EA;border-radius:28px;overflow:hidden}
+.wrap{position:relative;width:760px;height:1120px;background:#FEF7EA;border-radius:28px;overflow:hidden}
 h3{position:absolute;left:30px;top:26px;font-weight:700;font-size:34px;background:#FEF7EA;border:3px solid #1d1d1f;border-radius:16px;padding:4px 16px}svg{position:absolute;left:0;top:0}svg text{font-family:Plex,sans-serif}
 .g{position:absolute;left:30px;right:30px;top:728px;display:flex;flex-direction:column;gap:14px}
 .c{position:relative;background:#fff;border:3px solid #1d1d1f;border-radius:18px;box-shadow:5px 5px 0 #1d1d1f;padding:12px 16px 12px 66px}
