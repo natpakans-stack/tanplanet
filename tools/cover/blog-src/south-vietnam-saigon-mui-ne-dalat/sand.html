@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(../../fonts/IBMPlexSansThai-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../../fonts/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:900px;background:#FEF0D6;font-family:Plex,sans-serif;color:#1d1d1f;padding:56px 64px;display:flex;flex-direction:column}
+h1{font-size:54px;line-height:1.15;font-weight:700}
+h1 em{font-style:normal;color:#2F5BD3}
+.lead{font-size:26px;font-weight:600;margin-top:10px;color:#4a4036}
+.cols{display:flex;gap:40px;margin-top:36px;flex:1}
+.col{flex:1;border-radius:36px;padding:30px 32px;display:flex;flex-direction:column;gap:18px;border:3px solid #1d1d1f}
+.red{background:#F6C9A9}.white{background:#FFFaf2}
+.top{display:flex;align-items:center;gap:22px}
+.photo{width:132px;height:132px;border-radius:50%;border:3px solid #1d1d1f;background-size:cover;flex:none}
+.name{font-size:34px;font-weight:700;line-height:1.2}
+.name small{display:block;white-space:nowrap;font-size:20px;font-weight:600;color:#5c5046}
+.grain{display:flex;align-items:center;gap:16px;font-size:23px;font-weight:600}
+ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+li{font-size:25px;font-weight:600;line-height:1.35;padding-left:30px;position:relative}
+li:before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:12px;border-radius:50%;background:#1d1d1f}
+.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.base{font-size:26px;font-weight:700;background:#1d1d1f;color:#FEF0D6;padding:12px 22px;border-radius:999px}
+.src{font-size:17px;font-weight:600;color:#6b5e52;text-align:right;line-height:1.4}
+</style>
+<body>
+<h1 id="t"></h1><p class="lead" id="l"></p>
+<div class="cols">
+ <div class="col red">
+  <div class="top"><div class="photo" style="background-image:url(../../../../tanplanet-sites/myfolio/blog/img/south-vietnam-saigon-mui-ne-dalat/red-dunes.webp);background-position:50% 99%;background-size:300%"></div>
+   <div class="name" id="rn"></div></div>
+  <div class="grain"><svg width="92" height="92" viewBox="0 0 92 92"><path d="M46 6c20 2 38 16 38 38S68 86 44 86 6 70 8 46 24 4 46 6z" fill="#C8582E" stroke="#1d1d1f" stroke-width="3"/><path d="M46 22c12 1 22 10 22 23S58 70 45 70 24 60 25 46s9-25 21-24z" fill="#F7F2EA" stroke="#1d1d1f" stroke-width="2.5" stroke-dasharray="5 4"/></svg><span id="rg"></span></div>
+  <ul id="ru"></ul>
+ </div>
+ <div class="col white">
+  <div class="top"><div class="photo" style="background-image:url(../../../../tanplanet-sites/myfolio/blog/img/south-vietnam-saigon-mui-ne-dalat/white-dunes.webp);background-position:50% 62%;background-size:300%"></div>
+   <div class="name" id="wn"></div></div>
+  <div class="grain"><svg width="92" height="92" viewBox="0 0 92 92"><path d="M46 22c12 1 22 10 22 23S58 70 45 70 24 60 25 46s9-25 21-24z" fill="#F7F2EA" stroke="#1d1d1f" stroke-width="3"/></svg><span id="wg"></span></div>
+  <ul id="wu"></ul>
+ </div>
+</div>
+<div class="foot"><div class="base" id="b"></div><div class="src" id="s"></div></div>
+<script>
+const T={th:{t:'ทำไมทรายมุยเน่<em>มีสองสี?</em>',l:'เม็ดทรายตั้งต้นเป็นควอตซ์สีขาวเหมือนกัน ที่ต่างคืออายุและ "สนิม" ที่เคลือบผิว',
+rn:'ทะเลทรายแดง<small>Red Sand Dunes · มุยเน่</small>',rg:'ควอตซ์ + คราบสนิมเหล็กเคลือบ',
+ru:['ทรายรุ่นเก่า อายุราว 85,000 ปี','ช่วงอากาศแห้ง น้ำใต้ดินขึ้น-ลงซ้ำ ๆ','เหล็กออกไซด์เกาะผิวเม็ด → ส้มแดง'],
+wn:'ทะเลทรายขาว<small>White Sand Dunes · Bàu Trắng</small>',wg:'ควอตซ์ล้วน ไม่มีคราบเคลือบ',
+wu:['ทรายชายฝั่งรุ่นใหม่กว่า','ยังไม่ผ่านช่วงที่ทำให้เกิดคราบสนิม','เห็นสีขาวตามเนื้อควอตซ์'],
+b:'ทรายเดียวกัน ต่างกันที่ "เวลา"',s:'ที่มา: งานวิจัยธรณีวิทยาชายฝั่งบิ่ญถ่วน<br>J. Marine Sci. & Tech. 2017 · J. Asian Earth Sci. (TL dating)'},
+en:{t:'Why does Mui Ne sand<br><em>come in two colours?</em>',l:'Both start as white quartz grains — the difference is age and a coat of "rust"',
+rn:'Red Sand Dunes<small>Mui Ne</small>',rg:'Quartz + iron-oxide coating',
+ru:['Older sand, about 85,000 years old','Dry climate, groundwater rising and falling','Iron oxide coats each grain → red'],
+wn:'White Sand Dunes<small>Bàu Trắng</small>',wg:'Clean quartz, no coating',
+wu:['Younger coastal sand','Never went through the rust-forming phase','Shows the natural white of quartz'],
+b:'Same sand, different time',s:'Sources: Binh Thuan coastal geology studies<br>J. Marine Sci. & Tech. 2017 · J. Asian Earth Sci. (TL dating)'}}
+const d=T[new URLSearchParams(location.search).get('lang')||'th']
+for(const k of['t','l','rn','rg','wn','wg','b','s'])document.getElementById(k).innerHTML=d[k]
+for(const k of['ru','wu'])document.getElementById(k).innerHTML=d[k].map(x=>`<li>${x}</li>`).join('')
+</script>
