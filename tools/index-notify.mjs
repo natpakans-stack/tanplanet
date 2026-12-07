@@ -6,13 +6,16 @@
 import { execFileSync } from 'node:child_process'
 
 const KEY = 'cbe555df5f595db58fac93b0d7b2e858' // ไฟล์ <KEY>.txt อยู่ที่ราก myfolio และ projects แล้ว
-export const MYFOLIO = 'https://myfolio.tanplanet.work', PROJECTS = 'https://projects.tanplanet.work'
+export const MYFOLIO = 'https://myfolio.tanplanet.work', PROJECTS = 'https://projects.tanplanet.work', BLOG = 'https://blog.tanplanet.work'
 const SKIP = /(^|\/)(404|_draft-[^/]*|index\.framer-original)\.html$|^_case-src\/|^tools\//
 
 /** path ในรีโป → URL บนเว็บ · ไม่ใช่หน้าเว็บ = null */
 export function toUrl(f) {
   if (!f.endsWith('.html') || SKIP.test(f)) return null
-  let m = f.match(/^tanplanet-sites\/myfolio\/(.+)\.html$/)
+  // บล็อกย้ายไป blog.tanplanet.work (3 ธ.ค. 2026) · myfolio/blog/x → 301 ไปที่นั่น
+  let m = f.match(/^tanplanet-sites\/myfolio\/(en\/)?blog\/([^/]+)\.html$/)
+  if (m) return `${BLOG}/${m[1] || ''}${m[2]}`
+  m = f.match(/^tanplanet-sites\/myfolio\/(.+)\.html$/)
   if (m) return `${MYFOLIO}/${m[1].replace(/(^|\/)index$/, '$1')}`.replace(/\/$/, '') || MYFOLIO
   if (f === 'index.html' || f === 'en/index.html') return `${PROJECTS}/${f.replace('index.html', '')}`
   m = f.match(/^((?:en\/)?[^/]+)\/index\.html$/) // หน้าผลงาน 1 ชั้น (en/ ได้) · แอปที่ซ้อนลึกกว่านั้นไม่ใช่หน้าที่ต้อง index
@@ -23,7 +26,8 @@ export function toUrl(f) {
 const MAIN = process.argv[1]?.endsWith('index-notify.mjs') // ถูก import จาก index-check.mjs = ใช้แค่ toUrl ไม่รันส่วนล่าง
 if (MAIN && process.argv[2] === '--test') {
   const eq = (a, b) => { if (a !== b) throw new Error(`${a} !== ${b}`) }
-  eq(toUrl('tanplanet-sites/myfolio/blog/dream-faculty.html'), `${MYFOLIO}/blog/dream-faculty`)
+  eq(toUrl('tanplanet-sites/myfolio/blog/dream-faculty.html'), `${BLOG}/dream-faculty`)
+  eq(toUrl('tanplanet-sites/myfolio/en/blog/dream-faculty.html'), `${BLOG}/en/dream-faculty`)
   eq(toUrl('tanplanet-sites/myfolio/en/contact.html'), `${MYFOLIO}/en/contact`)
   eq(toUrl('tanplanet-sites/myfolio/index.html'), MYFOLIO)
   eq(toUrl('tanplanet-sites/myfolio/blog/_draft-x.html'), null)
