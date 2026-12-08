@@ -124,7 +124,6 @@
   /* กรมธรรม์: 2 คอลัมน์ × 2 แถว (จอกว้าง) · ชื่อเต็ม ไม่ตัด … */
   @media (min-width: 768px) { .mc-ins.rfd-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; } }
   .mc-ins .rfd-description-list { --rfd-dl-min: 7.5rem; }   /* รายละเอียดกรมธรรม์ 2 คอลัมน์แม้การ์ดแคบ (DS ยุบที่ < 28rem) */
-  .mc-ins .rfd-card__title-row > .rfd-card__title { white-space: normal; overflow: visible; text-overflow: clip; }
   /* ภาพรวม: ทั้งแถวกดได้ → สลับไปแท็บของข้อนั้น */
   .mc-hc__go { inline-size: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--rf-radius-small); padding-inline: var(--rf-space-100); }
   .mc-hc li + li .mc-hc__go { border-top: 1px solid var(--rf-border); border-radius: 0; }
@@ -168,17 +167,6 @@
   @media (min-width: 768px) { .mc-acc { display: none; } .mc-acc-tbl { display: block; } }
   /* ลิงก์ในข้อความ (เบอร์โทร · แผนที่) บนจอสัมผัส: ขยายพื้นที่กดแนวตั้งโดยไม่ดันบรรทัด (padding ของ inline ไม่เปลี่ยนความสูงบรรทัด) */
   @media (pointer: coarse) { .mc-tap { padding-block: 0.625rem; } }
-  /* DS: ตารางโหมดการ์ด (<768) เป็น display:block แต่ <caption> ยังเป็น table-caption → กว้าง min-content ตัดทีละคำ · แก้ใน DS แล้วลบได้ */
-  @media (max-width: 767px) {
-    .rfd-dynamic-table__table[data-stack='on'] > caption { display: block; }
-    /* โหมดการ์ดไม่ต้องเลื่อนข้าง · พื้นที่กด 44px ของปุ่ม › (::after) ล้นขอบ → เกิด scrollbar · ตัดแทน (เผื่อขอบ 0.5rem) */
-    .rfd-dynamic-table__scroll:has(> .rfd-dynamic-table__table[data-stack='on']) { overflow: clip; overflow-clip-margin: 0.5rem; }
-    .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::before,
-    .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::after { display: none; }
-  }
-  /* DS: แถว RankingChart (__top) กว้างตามเนื้อหา → % ต่อท้ายชื่อสั้นแทนชิดขวา · แก้ใน DS แล้วลบได้ */
-  .rfd-ranking__top { justify-self: stretch; }
-  .rfd-ranking__row > .rfd-ranking__body:only-child { grid-column: 1 / -1; }
   /* ตารางชื่อ · ยอด · › (ค่าลดหย่อน) บนมือถือ: แถวเดียว ไม่ใช่การ์ดป้าย:ค่า */
   @media (max-width: 767px) {
     .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody { gap: 0; padding: 0; }
@@ -191,12 +179,6 @@
     .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:last-child { flex: none; min-inline-size: 2rem; }
     .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:nth-child(2):not(:last-child) { white-space: nowrap; }
   }
-  /* DS ตัด … ป้าย Meter และหัวการ์ดที่มีป้ายข้าง → จอแคบตัดชื่อกลางคำ ("สิทธิลดห…") · ให้ขึ้นบรรทัดใหม่แทน */
-  .rfd-meter-field__label, .rfd-card__title-row > .rfd-card__title { white-space: normal; overflow: visible; text-overflow: clip; }
-  /* ค่ายาว (ใช้ ฿x / เพดาน ฿y · เหลือ ฿z) ไม่เบียดป้ายจนเหลือคำละบรรทัด → ค่าขึ้นบรรทัดใหม่ชิดขวา */
-  .rfd-meter-field__row { flex-wrap: wrap; column-gap: var(--rf-space-150); }
-  .rfd-meter-field__label { flex: 1 1 8rem; min-inline-size: 0; }
-  .rfd-meter-field__value { margin-inline-start: auto; text-align: end; }
   /* ใบเสร็จ (ประมาณการภาษี): ป้ายซ้าย ค่าชิดขวาบรรทัดเดียวกันทุกจอ (DS inline พับเป็นแนวตั้งบนมือถือ) */
   .mc-receipt .rfd-description-list__item { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; }
   .mc-receipt .rfd-description-list__label { flex: 1 1 auto; min-inline-size: 0; }
