@@ -45,16 +45,13 @@ const stripCitations = s => s
 // ประกอบ context พอร์ตจาก entry-signal-data + northstar
 function buildPortfolioContext(esd, ns) {
   const lines = [];
-  if (esd?.updated) lines.push(`[พอร์ต ณ ${esd.updated}]`);
-  if (esd?.note) lines.push(`ภาพรวมตลาด: ${esd.note}`);
+  // ponytail: สัญญาณ/บทวิเคราะห์ในไฟล์นี้ค้างตั้งแต่ ก.ค. → ส่งแค่รายชื่อหุ้น ราคาจริงอยู่ใน zonesContext
   for (const g of esd?.groups || []) {
     const stocks = g.stocks || [];
     if (!stocks.length) continue;
     lines.push(`\n# ${g.title}${g.meta ? ` (${g.meta})` : ""}`);
     for (const s of stocks) {
-      lines.push(`- ${s.ticker} ${s.price || ""}${s.change ? ` (${s.change})` : ""} · ${s.signalLabel || s.signal || ""}`);
-      if (s.signalDesc) lines.push(`  ${s.signalDesc}`);
-      if (s.chartTA?.summary) lines.push(`  กราฟ(TA): ${s.chartTA.verdict} · ${s.chartTA.summary}`);
+      lines.push(`- ${s.ticker}${s.held ? ` (ถืออยู่ ${s.shares ?? ""} หุ้น)` : ""}`);
     }
   }
   return lines.join("\n");
