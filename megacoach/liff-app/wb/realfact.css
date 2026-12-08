@@ -8614,6 +8614,42 @@ h2.rfd-nav-section__heading[class] { margin: 0; font: var(--rf-font-body-small);
 .rfd-page-header__breadcrumb-strip--below { margin-block-end: var(--rf-space-300); }
 @media (width >= 768px) and (width < 1024px) { .rfd-page-header__breadcrumb-strip--below { padding-inline: var(--rf-space-300); } }
 
+/* overlap — ของที่คร่อมเส้นล่างของ band (แถบหลักตามสถานะ · แถวตัวเลขสรุป) · Takra Hub 2 ธ.ค. 2026
+   กลุ่มเป็น grid 3 แถว (หัว · ครึ่งบน · ครึ่งล่าง 1fr เท่ากัน) ชิ้นที่คร่อมกินแถว 2–3
+   พื้นและเส้นล่างของ band ย้ายไปเป็น ::before ของกลุ่มในแถว 1–2 ⇒ เส้นตัดกลางชิ้นพอดีไม่ว่าสูงเท่าไร
+   ชิ้นที่คร่อมอยู่ในแนว gutter ของเนื้อหา (ตรงขอบการ์ด) */
+.rfd-page-header-group {
+  --_gutter: var(--rf-space-200);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  margin: 0 0 var(--rf-space-300);
+}
+.rfd-page-header-group::before {
+  content: '';
+  position: absolute;   /* abspos ใน grid area = ไม่กินช่องของ grid · กล่องอ้างอิงคือแถว 1–2 */
+  inset: 0;
+  grid-area: 1 / 1 / 3 / 2;
+  z-index: -1;
+  background: var(--rfd-page-band-bg, var(--rf-surface));
+  border-bottom: var(--rf-border-width) solid var(--rf-border);
+}
+.rfd-page-header-group > .rfd-page-header--band { margin: 0; background: none; border-bottom: 0; }
+.rfd-page-header-group__overlap { grid-row: 2 / 4; min-width: 0; padding-inline: var(--_gutter); }
+@media (width >= 768px) { .rfd-page-header-group { --_gutter: var(--rf-space-300); } }
+@media (width >= 1024px) { .rfd-page-header-group { --_gutter: var(--rf-space-400); } }
+
+/* tabs — แถบแท็บต่อท้าย band เป็นผืนเดียว · ระยะล่างของ band ย้ายมาเป็นแท็บ · เส้นใต้แท็บ = เส้นล่างของ band (ไม่ซ้อนสองเส้น) */
+.rfd-page-header--band-tabs { padding-bottom: 0; border-bottom: 0; box-shadow: inset 0 calc(-1 * var(--rf-border-width)) 0 var(--rf-border); }
+.rfd-page-header__tabs { margin-block-start: var(--rf-space-200); }
+.rfd-page-header__tabs .rfd-tabs__list { box-shadow: none; }
+
+/* bottomBarPlacement="below" — แถวตัวกรองใต้ band บนพื้นเนื้อหา ในแนว gutter ของเนื้อหา · ระยะล่างของ band ย้ายมาไว้ใต้แถว */
+.rfd-page-header__bottom-bar--below { --_gutter: var(--rf-space-200); margin: 0 0 var(--rf-space-300); padding-inline: var(--_gutter); }
+@media (width >= 768px) { .rfd-page-header__bottom-bar--below { --_gutter: var(--rf-space-300); } }
+@media (width >= 1024px) { .rfd-page-header__bottom-bar--below { --_gutter: var(--rf-space-400); } }
+
 /* จอแคบ (< 768): ปุ่มของหัวหน้าขึ้นบรรทัดใต้ชื่อ · ปุ่มหลักเต็มกว้าง */
 @media (width < 768px) {
   .rfd-page-header--contained { padding: var(--rf-space-200); }
