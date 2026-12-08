@@ -133,7 +133,7 @@
   .mc-hc__to { display: inline-flex; align-items: center; gap: var(--rf-space-050); font: var(--rf-font-body-small); color: var(--rf-text-subtle); }
   .mc-hc__go:hover .mc-hc__to { color: var(--rf-text); }
   /* ⓘ สูตร: ปุ่มข้างชื่อ (แท็บ) / ข้างแถว (ภาพรวม) · ตารางช่วงคะแนนในชีต */
-  .mc-hc__name { display: inline-flex; align-items: center; gap: var(--rf-space-100); }
+  .mc-hc__name { display: inline-flex; align-items: center; gap: var(--rf-space-100); flex: 1; min-inline-size: 0; }
   .mc-hc--compact li { display: flex; align-items: flex-start; }
   .mc-hc--compact li > .mc-hc__go { flex: 1; min-inline-size: 0; }
   .mc-hc__info { padding-block-start: var(--rf-space-100); }
@@ -143,15 +143,82 @@
   /* สูตรแบบเศษส่วน: ตัวเศษ / เส้น / ตัวส่วน */
   .mc-fx { display: grid; gap: var(--rf-space-150); padding: var(--rf-space-200); border-radius: var(--rf-radius-small); background: var(--rf-surface-sunken); }
   /* สองบรรทัดใช้คอลัมน์ร่วมกัน: ป้าย · = · เศษส่วน · = · ผล → ตรงแนวกันทุกบรรทัด */
-  .mc-fx { grid-template-columns: max-content max-content max-content max-content 1fr; column-gap: var(--rf-space-150); align-items: center; }
+  .mc-fx { grid-template-columns: max-content max-content minmax(0, max-content) max-content 1fr; column-gap: var(--rf-space-150); align-items: center; }
   .mc-fx__row { display: contents; }
   .mc-fx__row > :first-child { grid-column: 1; }
+  /* คอลัมน์เศษส่วนหดได้ → ตัวเศษยาวตัดบรรทัดแทนล้นกรอบ (แผงข้าง 480px · มือถือ 320px) */
   .mc-fx .mc-frac { justify-self: stretch; }
   .mc-fx__row--num { font-variant-numeric: tabular-nums; }
   .mc-fx__row > span:first-child { color: var(--rf-text-subtle); }
   .mc-frac { display: inline-grid; text-align: center; vertical-align: middle; }
   .mc-frac__n { padding: 0 var(--rf-space-050) var(--rf-space-050); border-bottom: 1px solid currentColor; }
   .mc-frac__d { padding: var(--rf-space-050) var(--rf-space-050) 0; }
+  /* บัญชี/บัตร บนมือถือ: แถวเดียวต่อบัญชี (แบบเดียวกับ .mc-hc__go) · ≥768 ใช้ตาราง */
+  .mc-acc { list-style: none; margin: 0; padding: 0; }
+  .mc-acc li + li .mc-acc__row { border-top: 1px solid var(--rf-border); }
+  .mc-acc__row { display: flex; align-items: center; gap: var(--rf-space-150); inline-size: 100%; min-block-size: 3.5rem; margin: 0; padding: var(--rf-space-150) var(--rf-space-100); border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .mc-acc__row:hover { background: var(--rf-surface-raised); }
+  .mc-acc__row:focus-visible { outline: 2px solid var(--rf-border-focused); outline-offset: -2px; }
+  .mc-acc__row > .rfd-icon { flex: none; color: var(--rf-text-subtle); }
+  .mc-acc__main { flex: 1; min-inline-size: 0; display: grid; gap: var(--rf-space-025); }
+  .mc-acc__main b { font-weight: 600; }
+  .mc-acc__no { font-variant-numeric: tabular-nums; color: var(--rf-text-subtle); }
+  .mc-acc__use { font: var(--rf-font-body-small); color: var(--rf-text-subtle); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mc-acc-tbl { display: none; }
+  @media (min-width: 768px) { .mc-acc { display: none; } .mc-acc-tbl { display: block; } }
+  /* ลิงก์ในข้อความ (เบอร์โทร · แผนที่) บนจอสัมผัส: ขยายพื้นที่กดแนวตั้งโดยไม่ดันบรรทัด (padding ของ inline ไม่เปลี่ยนความสูงบรรทัด) */
+  @media (pointer: coarse) { .mc-tap { padding-block: 0.625rem; } }
+  /* DS: ตารางโหมดการ์ด (<768) เป็น display:block แต่ <caption> ยังเป็น table-caption → กว้าง min-content ตัดทีละคำ · แก้ใน DS แล้วลบได้ */
+  @media (max-width: 767px) {
+    .rfd-dynamic-table__table[data-stack='on'] > caption { display: block; }
+    /* โหมดการ์ดไม่ต้องเลื่อนข้าง · พื้นที่กด 44px ของปุ่ม › (::after) ล้นขอบ → เกิด scrollbar · ตัดแทน (เผื่อขอบ 0.5rem) */
+    .rfd-dynamic-table__scroll:has(> .rfd-dynamic-table__table[data-stack='on']) { overflow: clip; overflow-clip-margin: 0.5rem; }
+    .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::before,
+    .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::after { display: none; }
+  }
+  /* DS: แถว RankingChart (__top) กว้างตามเนื้อหา → % ต่อท้ายชื่อสั้นแทนชิดขวา · แก้ใน DS แล้วลบได้ */
+  .rfd-ranking__top { justify-self: stretch; }
+  .rfd-ranking__row > .rfd-ranking__body:only-child { grid-column: 1 / -1; }
+  /* ตารางชื่อ · ยอด · › (ค่าลดหย่อน) บนมือถือ: แถวเดียว ไม่ใช่การ์ดป้าย:ค่า */
+  @media (max-width: 767px) {
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody { gap: 0; padding: 0; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr { display: flex; align-items: center; gap: var(--rf-space-100); min-block-size: 3rem; padding: var(--rf-space-100) 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--rf-border); }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr:last-child { border-bottom: 0; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td { display: block; padding: 0; border: 0; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td::before { content: none; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:first-child { flex: 1; min-inline-size: 0; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:nth-child(2) { text-align: end; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:last-child { flex: none; min-inline-size: 2rem; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > .rfd-dynamic-table__td:nth-child(2):not(:last-child) { white-space: nowrap; }
+  }
+  /* DS ตัด … ป้าย Meter และหัวการ์ดที่มีป้ายข้าง → จอแคบตัดชื่อกลางคำ ("สิทธิลดห…") · ให้ขึ้นบรรทัดใหม่แทน */
+  .rfd-meter-field__label, .rfd-card__title-row > .rfd-card__title { white-space: normal; overflow: visible; text-overflow: clip; }
+  /* ค่ายาว (ใช้ ฿x / เพดาน ฿y · เหลือ ฿z) ไม่เบียดป้ายจนเหลือคำละบรรทัด → ค่าขึ้นบรรทัดใหม่ชิดขวา */
+  .rfd-meter-field__row { flex-wrap: wrap; column-gap: var(--rf-space-150); }
+  .rfd-meter-field__label { flex: 1 1 8rem; min-inline-size: 0; }
+  .rfd-meter-field__value { margin-inline-start: auto; text-align: end; }
+  /* ใบเสร็จ (ประมาณการภาษี): ป้ายซ้าย ค่าชิดขวาบรรทัดเดียวกันทุกจอ (DS inline พับเป็นแนวตั้งบนมือถือ) */
+  .mc-receipt .rfd-description-list__item { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; }
+  .mc-receipt .rfd-description-list__label { flex: 1 1 auto; min-inline-size: 0; }
+  .mc-receipt .rfd-description-list__value { flex: 0 1 auto; justify-content: flex-end; text-align: end; max-inline-size: 55%; }
+  /* การ์ดของตารางจอแคบ: ช่องหัวแถว (th) เป็นหัวการ์ดเต็มกว้าง ไม่มีป้าย · ช่องอื่น ป้ายซ้าย ค่าชิดขวา (เดิมป้าย:ค่าชิดซ้ายทุกช่อง เปลืองที่) */
+  @media (max-width: 767px) {
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > th:first-child { display: block; padding-block: var(--rf-space-050) var(--rf-space-100); font-weight: var(--rf-font-weight-semibold); }
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > th:first-child::before { content: none; }
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:not([data-label='']) { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); justify-items: stretch; align-items: baseline; gap: var(--rf-space-200); text-align: end; }
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:has(> .rfd-dynamic-table__none) { display: none; }
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:not([data-label=''])::before { text-align: start; }
+    :not(.mc-rowlist) > .rfd-dynamic-table > .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:not([data-label='']) > * { justify-self: end; }
+  }
+  /* การ์ดของตารางจอแคบ: ช่องท้ายที่มีแค่ปุ่ม › (ไม่มีป้าย) ไปอยู่มุมขวาบน แทนลอยบรรทัดเดียวท้ายการ์ด */
+  @media (max-width: 767px) {
+    .rfd-dynamic-table__table[data-stack='on'] > tbody > tr:has(> td:last-child[data-label=''] > button) { position: relative; }
+    .rfd-dynamic-table__table[data-stack='on'] > tbody > tr:has(> td:last-child[data-label=''] > button) > :first-child { padding-inline-end: var(--rf-space-400); }
+    .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:last-child[data-label='']:has(> button) { position: absolute; inset-block-start: var(--rf-space-100); inset-inline-end: var(--rf-space-100); padding: 0; }
+    /* ตารางแถวเดียว (.mc-rowlist) วาง › ในแถวเอง */
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr:has(> td:last-child[data-label=''] > button) > :first-child { padding-inline-end: 0; }
+    .mc-rowlist .rfd-dynamic-table__table[data-stack='on'] > tbody > tr > td:last-child[data-label='']:has(> button) { position: static; }
+  }
   /* ผลตรวจสุขภาพ: ชื่อ · ค่า · เกณฑ์ · สถานะ */
   .mc-labs { list-style: none; margin: 0; padding: 0; }
   .mc-lab { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem 5rem 4.75rem; align-items: center; gap: var(--rf-space-050) var(--rf-space-150); padding-block: var(--rf-space-100); font-variant-numeric: tabular-nums; }
@@ -191,6 +258,8 @@
   .mc-md p, .mc-md ul { margin: 0; } .mc-md ul { padding-inline-start: var(--rf-space-250); display: grid; gap: var(--rf-space-050); }
   .mc-md__note { font: var(--rf-font-body-small); color: var(--rf-text-subtle); }
   .mc-md a { overflow-wrap: anywhere; }
+  .mc-md hr { inline-size: 100%; margin: var(--rf-space-100) 0; border: 0; border-top: 1px solid var(--rf-border); }
+  .mc-md code { font: inherit; font-weight: var(--rf-font-weight-semibold); padding: 0 var(--rf-space-050); border-radius: var(--rf-radius-small); background: var(--rf-surface-sunken); }
   .mc-md__ic { white-space: nowrap; }
   .mc-md__ic img { object-fit: cover; vertical-align: -0.3em; margin-inline-end: var(--rf-space-075); }
   .mc-md__ic--logo { width: 18px; height: 18px; border-radius: 4px; background: #fff; object-fit: contain !important; }
@@ -238,7 +307,9 @@
   .mc-hc { list-style: none; margin: 0; padding: 0; }
   .mc-hc__item { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--rf-space-150); row-gap: var(--rf-space-050); padding-block: var(--rf-space-150); }
   .mc-hc__item + .mc-hc__item { border-top: 1px solid var(--rf-border); }
-  .mc-hc__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--rf-space-150); }
+  /* ชื่อยาว (Cash Flow (อัตราออม)) ตัดบรรทัดในช่องชื่อ · ค่าชิดขวาเสมอ (เดิม wrap → ค่าหล่นไปซ้ายบรรทัดล่าง) */
+  .mc-hc__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0 var(--rf-space-150); }
+  .mc-hc__head > .mc-val { flex: none; }
   .mc-hc__head > span { font-variant-numeric: tabular-nums; }
   .mc-val { display: grid; justify-items: end; text-align: end; line-height: 1.3; }
   .mc-val b { font-weight: var(--rf-font-weight-semibold); }
