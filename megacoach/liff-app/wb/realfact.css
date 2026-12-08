@@ -4883,25 +4883,18 @@ input.rfd-dynamic-table__check:focus-visible { outline: 2px solid var(--rf-borde
 .rfd-dynamic-table__filtered-title { margin: 0; font: var(--rf-font-heading-small); color: var(--rf-text); }
 .rfd-dynamic-table__filtered-text { margin: 0; color: var(--rf-text-subtle); }
 
-/* แถบ bulk action — แทนที่หัวตาราง (สูงเท่าหัว · พื้น selected) · อยู่ในช่องติ๊กหัว ซึ่งค้างซ้ายระหว่างเลือก */
+/* แถบ bulk action — แทนที่หัวตาราง (สูงเท่าหัว · พื้น selected · เส้นล่างใช้เส้นเทาของแถวหัวต่อกันตลอดแถว ไม่มีเส้นส้มแยก) · อยู่ในช่องติ๊กหัว ซึ่งค้างซ้ายระหว่างเลือก */
 .rfd-dynamic-table__head-row.is-bulk > .rfd-dynamic-table__select { position: sticky; inset-inline-start: 0; z-index: 4; background: var(--rf-background-selected); }
 .rfd-dynamic-table__bulk {
-  position: absolute; top: 0; bottom: calc(-1 * var(--rf-border-width-selected)); inset-inline-start: 100%;
+  position: absolute; top: 0; bottom: 0; inset-inline-start: 100%;
   width: var(--_bulk-w); box-sizing: border-box;
   display: flex; align-items: center; gap: var(--rf-space-100) var(--rf-space-200); flex-wrap: nowrap;
   padding: 0 var(--_edge, var(--rf-space-100)) 0 var(--rf-space-100);
-  border-bottom: var(--rf-border-width-selected) solid var(--rf-border-selected);
   background: var(--rf-background-selected); color: var(--rf-text);
   font: var(--rf-font-body); white-space: nowrap; text-align: start;
 }
 .rfd-dynamic-table__bulk-count { font-weight: var(--rf-font-weight-semibold); color: var(--rf-text-selected); }
 .rfd-dynamic-table__bulk-actions { display: inline-flex; align-items: center; gap: var(--rf-space-100); margin-inline-start: auto; }
-.rfd-dynamic-table__bulk-actions:empty { display: none; }
-.rfd-dynamic-table__bulk-link {
-  padding: 0; border: 0; background: none; color: var(--rf-link); font: inherit; text-decoration: underline; cursor: pointer; border-radius: var(--rf-radius-xsmall);
-}
-.rfd-dynamic-table__bulk-link:focus-visible { outline: var(--rf-focus-ring-width) solid var(--rf-border-focused); outline-offset: var(--rf-focus-ring-offset); }
-.rfd-dynamic-table__bulk-actions:empty + .rfd-dynamic-table__bulk-clear { margin-inline-start: auto; }
 
 /* การกระทำรายแถว — ≤ 1 ปุ่มไอคอน + ⋯ · แสดงตลอด (ไม่ซ่อนรอ hover) */
 .rfd-dynamic-table__actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--rf-space-050); }
