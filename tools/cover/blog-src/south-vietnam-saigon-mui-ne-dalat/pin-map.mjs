@@ -39,9 +39,9 @@ ${LL.map((p, i) => { const [x, y] = P(p), [dx, dy, a] = LAB[i]; return pin([x, y
   const cards = t.pins.map((p, i) => `<div class="c"><i>${i + 1}</i><b>${p[0]}<em>${p[1]}</em></b><span>${p[2]}</span></div>`).join('')
   fs.writeFileSync('map.html', `<html><head><style>@font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-Bold.ttf);font-weight:700}
 @font-face{font-family:Plex;src:url(${FONT}/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
-*{margin:0;box-sizing:border-box}body{width:760px;font-family:Plex,sans-serif;background:#fff;color:#1d1d1f}
+*{margin:0;box-sizing:border-box}body{width:760px;font-family:"Google Sans",Plex,sans-serif;background:#fff;color:#1d1d1f}
 .wrap{position:relative;width:760px;height:1120px;background:#FEF7EA;border-radius:28px;overflow:hidden}
-h3{position:absolute;left:30px;top:26px;font-weight:700;font-size:34px;background:#FEF7EA;border:3px solid #1d1d1f;border-radius:16px;padding:4px 16px}svg{position:absolute;left:0;top:0}svg text{font-family:Plex,sans-serif}
+h3{position:absolute;left:30px;top:26px;font-weight:700;font-size:34px;background:#FEF7EA;border:3px solid #1d1d1f;border-radius:16px;padding:4px 16px}svg{position:absolute;left:0;top:0}svg text{font-family:"Google Sans",Plex,sans-serif}
 .g{position:absolute;left:30px;right:30px;top:728px;display:flex;flex-direction:column;gap:14px}
 .c{position:relative;background:#fff;border:3px solid #1d1d1f;border-radius:18px;box-shadow:5px 5px 0 #1d1d1f;padding:12px 16px 12px 66px}
 .c i{position:absolute;left:14px;top:50%;margin-top:-20px;width:38px;height:38px;border-radius:50%;background:#E2572B;color:#fff;border:3px solid #1d1d1f;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:19px}
