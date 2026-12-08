@@ -1349,7 +1349,8 @@ a.rfd-split-menu__item { text-decoration: none; }
 .rfd-card__status { display: inline-flex; margin-top: var(--rf-space-050); }
 /* (v1.1.2) สถานะต่อท้ายชื่อบรรทัดเดียว — การ์ดในกริด (พนักงานไลฟ์ · สินค้า) · ชื่อยาวตัดด้วย … (ใส่ title ให้เห็นชื่อเต็ม) · ป้ายไม่ตกบรรทัดและไม่ถูกดันออก */
 .rfd-card__title-row { display: flex; align-items: center; gap: var(--rf-space-100); min-width: 0; max-width: 100%; }
-.rfd-card__title-row > .rfd-card__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -webkit-line-clamp: none; line-clamp: none; }
+/* หัวที่มีสถานะต่อท้าย: ตัดบรรทัดตามปกติ ไม่ตัด "…" (เดิม 1 บรรทัด — มือถือที่สถานะกินที่ เหลือไม่กี่คำ · 8 ธ.ค. 2026) */
+.rfd-card__title-row > .rfd-card__title { display: block; -webkit-line-clamp: none; line-clamp: none; }
 .rfd-card__title-row > .rfd-card__title > .rfd-card__link { display: inline; }
 .rfd-card__title-row > .rfd-card__status { flex: none; margin-top: 0; }
 /* มุมขวาบน: ⋯ · ลิงก์/ghost · ปุ่มปิด · Toggle — ยกขึ้นเหนือพื้นที่กดของลิงก์ชื่อ */
@@ -2747,6 +2748,7 @@ button.rfd-card__link { margin: 0; padding: 0; border: 0; background: none; font
 .rfd-ranking { display: grid; gap: var(--rf-space-150); margin: 0; padding: 0; list-style: none; font: var(--rf-font-body); }
 .rfd-ranking__row { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: var(--rf-space-150); }
 .rfd-ranking__row:not(:has(.rfd-ranking__media)) { grid-template-columns: auto minmax(0, 1fr); }
+.rfd-ranking__row > .rfd-ranking__body:only-child { grid-column: 1 / -1; } /* ไม่มีอันดับ/ภาพ = เนื้อหาเต็มแถว (เดิมตกช่อง auto แคบ ๆ) */
 /* เลขอันดับชิดต้นบรรทัด — ตรงแนวกับหัวการ์ด/ข้อความอื่นในการ์ด (เดิม end ในกล่อง 20 เลขหลักเดียวเยื้องเข้า ~6px) · tabular-nums ให้หลักเดียว/สองหลักกว้างเท่ากัน */
 .rfd-ranking__rank { min-width: 1.25rem; line-height: 1.5; color: var(--rf-text-subtle); font-variant-numeric: tabular-nums; text-align: start; }
 .rfd-ranking__media { display: inline-flex; }
@@ -4743,7 +4745,8 @@ details.rfd-accordion__item > summary ~ * { margin-block-end: var(--_pad-y); }
    .rfd-dynamic-table[.is-overflow-start|.is-overflow-end|.is-loading] > .rfd-dynamic-table__scroll[data-sticky] > table.rfd-dynamic-table__table
    แถว: .rfd-dynamic-table__row[.is-highlighted|.is-selected|.is-clickable|.is-dragging|.is-drop-before|.is-drop-after]
    สถานะบังคับ: .is-hover .is-focus .is-active บนแถว/ปุ่มเรียง/ปุ่มหน้า
-   จอแคบ (< 768) และ table[data-stack=on] = แถวกลายเป็นการ์ด ป้ายจาก data-label */
+   จอแคบ (< 768) และ table[data-stack=on] = แถวกลายเป็นการ์ด ป้ายจาก data-label
+   ⚠️ data-stack='on' = "ตารางนี้ stack ได้" (ติดทุกความกว้าง) ไม่ใช่ "กำลัง stack" — กฎของแอปที่แต่งการ์ดต้องอยู่ใน @media (width < 768px) หรือใต้ .rfd-dynamic-table--stacked เสมอ */
 .rfd-dynamic-table { position: relative; width: 100%; min-width: 0; color: var(--rf-text); font: var(--rf-font-body); }
 
 .rfd-dynamic-table__scroll { position: relative; overflow-x: auto; min-width: 0; }
@@ -4964,6 +4967,12 @@ input.rfd-dynamic-table__check:focus-visible { outline: 2px solid var(--rf-borde
   .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__td[data-label=''] { display: block; }
   .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__td[data-label='']::before { content: none; }
   .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__body .rfd-dynamic-table__row:last-child .rfd-dynamic-table__td { border-bottom: 0; }
+  /* โหมดการ์ด: caption เป็นบล็อกเต็มกว้าง (table เป็น block แล้ว caption แบบ table-caption ถูกบีบ) · การ์ดไม่เลื่อนข้าง —
+     clip แทน auto กันพื้นที่กดของปุ่ม (::after 44px) ดันจนขึ้นแถบเลื่อน + เงา is-overflow (8 ธ.ค. 2026) */
+  .rfd-dynamic-table__table[data-stack='on'] > caption { display: block; }
+  .rfd-dynamic-table__scroll:has(> .rfd-dynamic-table__table[data-stack='on']) { overflow-x: clip; overflow-clip-margin: var(--rf-space-100); }
+  .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::before,
+  .rfd-dynamic-table:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::after { content: none; }
 }
 
 /* บังคับเป็นการ์ดทุกความกว้าง (แผงข้าง · ลิ้นชัก) */
@@ -4993,6 +5002,10 @@ input.rfd-dynamic-table__check:focus-visible { outline: 2px solid var(--rf-borde
 .rfd-dynamic-table--stacked .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__td[data-label=''] { display: block; }
 .rfd-dynamic-table--stacked .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__td[data-label='']::before { content: none; }
 .rfd-dynamic-table--stacked .rfd-dynamic-table__table[data-stack='on'] .rfd-dynamic-table__body .rfd-dynamic-table__row:last-child .rfd-dynamic-table__td { border-bottom: 0; }
+.rfd-dynamic-table--stacked .rfd-dynamic-table__table[data-stack='on'] > caption { display: block; }
+.rfd-dynamic-table--stacked > .rfd-dynamic-table__scroll:has(> .rfd-dynamic-table__table[data-stack='on']) { overflow-x: clip; overflow-clip-margin: var(--rf-space-100); }
+.rfd-dynamic-table--stacked:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::before,
+.rfd-dynamic-table--stacked:has(> .rfd-dynamic-table__scroll > .rfd-dynamic-table__table[data-stack='on'])::after { content: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .rfd-dynamic-table__progress::after { animation-duration: 3.6s; }
@@ -9208,9 +9221,10 @@ div.rfd-metric-text { display: block; }
 
 /* ป้าย + ค่า เหนือแถบ */
 .rfd-meter-field { display: grid; gap: var(--rf-space-075); min-width: 0; }
-.rfd-meter-field__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--rf-space-100); min-width: 0; color: var(--rf-text-subtle); font: var(--rf-font-body-small); }
-.rfd-meter-field__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rfd-meter-field__value { display: inline-flex; flex: none; align-items: center; gap: var(--rf-space-050); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* ป้ายยาวตัดบรรทัด ไม่ตัด "…" · ที่ไม่พอ (ป้าย < 8rem) ค่าตกบรรทัดใหม่ชิดขวา แทนการบีบป้ายเหลือคำเดียว (8 ธ.ค. 2026) */
+.rfd-meter-field__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--rf-space-100); min-width: 0; color: var(--rf-text-subtle); font: var(--rf-font-body-small); }
+.rfd-meter-field__label { flex: 1 1 8rem; min-width: 0; overflow-wrap: break-word; }
+.rfd-meter-field__value { display: inline-flex; flex: none; margin-inline-start: auto; align-items: center; gap: var(--rf-space-050); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rfd-meter-field__value b { color: var(--rf-text); font-weight: var(--rf-font-weight-semibold); }
 .rfd-meter-field__icon { display: inline-flex; }
 .rfd-meter-field.is-warning .rfd-meter-field__icon { color: var(--rf-icon-warning); }
