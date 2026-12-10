@@ -48,7 +48,8 @@ def build(s):
         name, alt = SITE[host]
         nodes.append({"@context": "https://schema.org", "@type": "WebSite", "name": name, "alternateName": alt, "url": url.group(1), "inLanguage": "en" if en else "th"})
     elif path not in HOME and "BreadcrumbList" not in s and title:
-        home = f"https://{host}{'/en' if en else ''}/"
+        # ponytail: myfolio/blog ตั้ง trailingSlash:false (/en/ → 308 /en) · projects ตรงข้าม (/en → /en/)
+        home = f"https://{host}/en{'/' if host.startswith('projects.') else ''}" if en else f"https://{host}/"
         nodes.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": HOME["/en" if en else ""], "item": home},
             {"@type": "ListItem", "position": 2, "name": re.split(r" [·—|] ", title.group(1))[0].strip(), "item": url.group(1)}]})
@@ -67,7 +68,7 @@ if __name__ == "__main__":
         o = build('<head>"primaryImageOfPage"<link rel="canonical" href="https://myfolio.tanplanet.work/"></head>'); assert '"WebSite"' in o and o.count("primaryImageOfPage") == 1, o
         assert build("<head></head>") == "<head></head>"
         h = '<head><title>เกี่ยวกับ — X</title><link rel="canonical" href="https://myfolio.tanplanet.work/en/about"><meta property="og:image" content="https://x/i.jpg"></head>'
-        o = build(h); assert '"BreadcrumbList"' in o and '"item": "https://myfolio.tanplanet.work/en/"' in o and '"name": "เกี่ยวกับ"' in o and build(o) == o, o
+        o = build(h); assert '"BreadcrumbList"' in o and '"item": "https://myfolio.tanplanet.work/en"' in o and '"name": "เกี่ยวกับ"' in o and build(o) == o, o
         o = build(h.replace("/en/about", "/")); assert '"WebSite"' in o and '"Natpakan Sirirat"' in o and "BreadcrumbList" not in o, o
         o = build(h.replace("/en/about", "/blog")); assert '"Natpakan Sirirat Blog"' in o, o
         assert "BreadcrumbList" not in build(h.replace("/en/about", "/blog-category/travel"))
