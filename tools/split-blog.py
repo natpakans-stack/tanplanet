@@ -36,10 +36,12 @@ ABS = re.compile(re.escape(MF) + r"(/[^\"'<>\s?#)]*)?")
 
 
 def fix_abs(s):
-    """URL เต็มของหน้าบล็อกบน myfolio → blog (canonical · hreflang · og:url · JSON-LD · การ์ด)"""
+    """URL เต็มของหน้าบล็อกบน myfolio → blog (canonical · hreflang · og:url · JSON-LD · การ์ด)
+    · ตัด / ท้าย (ยกเว้นหน้าแรก) — myfolio/blog ตั้ง trailingSlash:false: /en/ โดน 308 → GSC "Page with redirect" (10 ธ.ค. 2026)"""
     def sub(m):
-        b = blog_path(m.group(1) or "/")
-        return BLOG + b if b is not None else m.group(0)
+        p = (m.group(1) or "/").rstrip("/") or "/"
+        b = blog_path(p)
+        return BLOG + b if b is not None else MF + (p if p != "/" else (m.group(1) or ""))
     return ABS.sub(sub, s)
 
 
@@ -172,6 +174,7 @@ def selftest():
     assert blog_path("/blog/img/x") is None and blog_path("/about") is None and blog_path("/") is None
     assert fix_abs(f'"{MF}/blog/a" "{MF}/blog/covers/a.webp" "{MF}/about" "{MF}/en/blog"') == \
         f'"{BLOG}/a" "{MF}/blog/covers/a.webp" "{MF}/about" "{BLOG}/en"'
+    assert fix_abs(f'"{MF}/en/" "{MF}/" "{MF}" "{MF}/en/about/" "{MF}/en/blog/"') == f'"{MF}/en" "{MF}/" "{MF}" "{MF}/en/about" "{BLOG}/en"'
     d = tempfile.mkdtemp()
     for p in ["index.html", "about.html", "blog.html", "en/index.html", "en/blog.html", "blog/a.html", "blog/article.css",
               "blog-category/notion.html", "404.html", "favicon.png", "apple-touch-icon.png"]:
