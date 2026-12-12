@@ -110,9 +110,9 @@ The whole site sits behind a passcode, so the landing page is the only thing an 
 
 I didn't want it to be a passcode box on a white page. So it's a spinning globe with family members walking past one by one, and then my cartoon self climbs onto the top of the world before the passcode button appears.
 
-![The landing page of trips.tanplanet.work](/blog/img/trips-tanplanet-v2/landing.webp?v=2)
+<iframe src="https://trips.tanplanet.work/" title="The real landing page of trips.tanplanet.work"></iframe>
 
-*The landing page: on a computer the cartoon's eyes follow the mouse, blink when it stops, and he walks along the curve of the globe*
+*Go ahead and play — this is the real landing page (you need the passcode to open a trip) · on a computer the cartoon's eyes follow your mouse and blink when it stops*
 
 My favourite small detail: move the mouse out of the window and the globe, which tilts with the mouse, slowly drifts back to the centre on its own (ha ha). And if your device is set to reduce motion, the whole page stays still.
 
@@ -146,10 +146,9 @@ The problem with version one was that every trip's link showed the same card, or
 
 In this version every trip generates its own link preview (OG image), 1200×630.
 
-![The link preview for the Taiwan trip](/blog/img/trips-tanplanet-v2/og-taiwan.webp?v=2)
-![The link preview for the Chiang Mai trip](/blog/img/trips-tanplanet-v2/og-chiangmai.webp?v=2)
+![Links to the Taiwan and Chiang Mai trips sent in the family LINE group, each with its own preview card](/blog/img/trips-tanplanet-v2/og-chat.webp?v=1)
 
-*Link previews for Taiwan and Chiang Mai, generated from the trip data rather than designed one by one*
+*What a trip link looks like in the family LINE group — the previews are generated from the trip data, not designed one by one*
 
 Each image has five things.
 
@@ -171,7 +170,7 @@ Everything used to live in code. To change a passcode, hide a tab or find out wh
 
 Once the back office looked after several sites, the menu got confusing about what belonged where. So I grouped the menu by site, each group with a colour dot and its domain: shared (all sites) · portfolio · trips · name card.
 
-![The back-office menu grouped by site, with four menus for trips](/blog/img/trips-tanplanet-v2/cms-trips.webp?v=2 "The trips group: all trips · family and links · access log · site passcodes")
+![The back-office menu grouped by site, with four menus for trips](/blog/img/trips-tanplanet-v2/cms-trips.webp?v=3 "The trips group: all trips · family and links · access log · site passcodes")
 
 **1. Personal links: down to the person**
 
@@ -184,7 +183,7 @@ With a shared passcode everyone uses the same code, so the log can only say "som
 
 Designing the screen that issues links, I spent a long time on making it obvious whose link this is and which site it's for. Before you confirm there's a summary box: whose link · what it looks like · which trips it opens · whether it shows bookings. Afterwards you can copy it or send it via LINE, with a warning that the link is a key: whoever receives it gets in as its owner.
 
-![The family and links page in the back office](/blog/img/trips-tanplanet-v2/cms-people.webp?v=2 "Each person's link, when they last came in, and how many times")
+![The family and links page in the back office, with personal links and the roles table](/blog/img/trips-tanplanet-v2/cms-people.webp?v=3 "Each person's link, plus the roles table showing what each role can edit")
 
 **2. The access log**
 
@@ -194,7 +193,7 @@ Every visit is logged as a line: who (personal link, shared passcode or share li
 - Entered a passcode right or wrong, unlocked bookings
 - Opened which trip's share link
 
-![The access log, filterable by person](/blog/img/trips-tanplanet-v2/cms-log.webp?v=2 "Tap a name to see only that person's activity")
+![The access log, filterable by person](/blog/img/trips-tanplanet-v2/cms-log.webp?v=3 "Tap a name to see only that person's activity")
 
 **3. Trip plans in a database, with features per trip**
 
@@ -212,7 +211,7 @@ At first, editing a plan in the back office meant editing raw JSON. I figured ev
 - Drag a pin on the map to move a stop, and the route is recalculated for you
 - On the right, a live preview of the trip page in a phone frame shows every change before you save
 
-![Editing a trip in the back office, with per-trip feature switches](/blog/img/trips-tanplanet-v2/cms-trip-edit.webp?v=2 "Feature switches for the Chiang Mai trip")
+![The day-plan form in the back office, with map stops and a preview on the right](/blog/img/trips-tanplanet-v2/cms-trip-edit.webp?v=3 "The Chiang Mai day-plan form: name stops, show or hide labels on the map, and preview on the right")
 
 **4. Family edits from the phone, but not everyone gets the same rights**
 
