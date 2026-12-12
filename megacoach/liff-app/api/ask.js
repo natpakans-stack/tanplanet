@@ -36,6 +36,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "ไม่มีคำถาม" });
   if (question.length > 1000)
     return res.status(400).json({ error: "คำถามยาวเกินไป" });
+  if (stock && JSON.stringify(stock).length > 8000)   // จำกัด context ที่ส่งเข้า LLM
+    return res.status(400).json({ error: "ข้อมูลหุ้นยาวเกินไป" });
 
   // เอาข้อมูลที่สกรีนมาใส่เป็น context (ถ้ามี) — เลือกเฉพาะ field ที่มีความหมาย
   const ctx = stock && typeof stock === "object" ? [
@@ -67,8 +69,7 @@ export default async function handler(req, res) {
       }),
     });
     if (!r.ok) {
-      const detail = await r.text();
-      return res.status(502).json({ error: "OpenAI " + r.status, detail });
+      return res.status(502).json({ error: "OpenAI " + r.status });
     }
     const data = await r.json();
     // Responses API: ข้อความอยู่ใน output[] → message → content[] → output_text
@@ -78,6 +79,6 @@ export default async function handler(req, res) {
       .join("\n").trim());
     return res.status(200).json({ answer: answer || "(ไม่มีคำตอบ)" });
   } catch (e) {
-    return res.status(500).json({ error: String(e) });
+    return res.status(500).json({ error: "server error" });   // ไม่ leak รายละเอียด error
   }
 }
