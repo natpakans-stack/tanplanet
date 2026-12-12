@@ -24,6 +24,7 @@ EN_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 EN_MONTH = "January February March April May June July August September October November December".split()
 CAT = {"notion": ("ความคิด", "Thoughts"), "review": ("รีวิว", "Review"), "travel": ("ท่องเที่ยว", "Travel"), "interest": ("เรื่องที่สนใจ", "Interests")}
 esc = lambda s: html.escape(s, quote=True)
+EMBED = re.compile(r'<iframe src="(https://[^"\s]+)" title="([^"]+)"></iframe>')
 IMG = re.compile(r'!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)')
 
 
@@ -81,6 +82,8 @@ def md_to_html(md: str, figs: list[str]) -> str:
             out.append(f"<blockquote{say}>" + "<br/>".join(inline(l[2:]) for l in lines) + "</blockquote>")
         elif all(re.match(r"↳\s*\d+\.", l) for l in lines):  # ทางลัด → ลิงก์ไปหัวข้อ ## ที่ N (id="sN")
             out.append("<p class=\"ap-toc-list\">" + "<br/>".join(re.sub(r"↳\s*(\d+)\.\s*(.*?)\s*$", lambda m: f'↳ <a href="#s{m.group(1)}">{m.group(1)}. {inline(m.group(2))}</a>', l) for l in lines) + "</p>")
+        elif len(lines) == 1 and (m := EMBED.fullmatch(block.strip())):  # <iframe src="https://…" title="…"></iframe> = หน้าเว็บจริงฝังในกรอบ (article.css .md-embed)
+            out.append(f'<figure class="md-figure md-embed w-richtext-align-fullwidth"><div class="md-embed__frame"><iframe src="{esc(m.group(1))}" title="{esc(m.group(2))}" loading="lazy" referrerpolicy="no-referrer"></iframe></div></figure>')
         elif all(IMG.fullmatch(l.strip()) for l in lines):
             out.append(md_images([IMG.fullmatch(l.strip()).groups() for l in lines]))
         else:
@@ -269,6 +272,8 @@ def selftest():
     h = md_to_html(f'## A\n\n![หนึ่ง]({u} "คำบรรยาย")\n\n![สอง](/b.webp)\n\n![1](/1.webp)\n![2](/2.webp)\n![3](/3.webp)\n\n↳ 1. A', [])
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/blog/img/x/a.webp?v=2" alt="หนึ่ง" loading="lazy" /></div><figcaption>คำบรรยาย</figcaption></figure>' in h, h
     assert '<figure class="md-figure w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img src="/b.webp" alt="สอง" loading="lazy" /></div></figure>' in h, h
+    e = md_to_html('<iframe src="https://a.b/" title="จริง"></iframe>', [])
+    assert '<div class="md-embed__frame"><iframe src="https://a.b/" title="จริง" loading="lazy"' in e, e
     v = md_to_html(f'![คลิป]({SITE}/blog/img/x/c.mp4 "บรรยาย")', [])
     assert '<video src="/blog/img/x/c.mp4" poster="/blog/img/x/c.jpg" muted loop autoplay playsinline preload="metadata" aria-label="คลิป"></video><figcaption>บรรยาย</figcaption>' in v, v
     assert md_to_html("### ย่อย", []) == "<h3>ย่อย</h3>"
