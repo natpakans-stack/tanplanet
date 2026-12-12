@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk.png?width=64&height=64">
+    <link rel="apple-touch-icon" href="https://framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk.png?width=180&height=180">
+    <title>Taiwan Travel Guidebook — Design Thinking Portfolio</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taiwan Travel Guidebook — Design Thinking Portfolio">
+  <meta name="twitter:description" content="Portfolio: คู่มือเที่ยวไต้หวัน 6 วัน — Mobile-first web app ออกแบบด้วย Design Thinking มี Budget Tracker, Transit Map, แผนที่ 2 ภาษา">
+  <meta property="og:url" content="https://projects.tanplanet.info/taiwan-guidebook-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://projects.tanplanet.info/taiwan-guidebook-portfolio/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:description" content="Portfolio: คู่มือเที่ยวไต้หวัน 6 วัน — Mobile-first web app ออกแบบด้วย Design Thinking มี Budget Tracker, Transit Map, แผนที่ 2 ภาษา">
+  <meta property="og:title" content="Taiwan Travel Guidebook — Design Thinking Portfolio">
+  <meta name="description" content="Portfolio: คู่มือเที่ยวไต้หวัน 6 วัน — Mobile-first web app ออกแบบด้วย Design Thinking มี Budget Tracker, Transit Map, แผนที่ 2 ภาษา">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"></noscript>
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --accent: #3b82f6;
+            --accent-dark: #1e40af;
+            --accent-light: #eff6ff;
+            --green: #10b981;
+            --green-light: #e8faf0;
+            --orange: #f59e0b;
+            --orange-light: #fffbeb;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --purple: #7c3aed;
+            --purple-light: #f5f3ff;
+            --border: #e2e8f0;
+            --code-bg: #334155;
+            --code-text: #f1f5f9;
+            --tag-bg: #f1f5f9;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --max-w: 780px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.04) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E74C5E, #f59e0b, #10b981, #3b82f6);
+        }
+        .hero-inner {
+            position: relative;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+        .hero h1 .emoji { font-size: clamp(2rem, 5.5vw, 3rem); }
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .hero-link {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 12px 28px;
+            background: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 50px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .hero-link:hover {
+            background: #f0f9ff;
+            border-color: #f0f9ff;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ===== SECTION INTRO ===== */
+        .section-intro { margin: 48px 0 24px; }
+        .section-intro:first-child { margin-top: 0; }
+        .section-intro h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .section-intro p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== PAIN CARD ===== */
+        .pain-card {
+            background: linear-gradient(135deg, #fee2e2, #fef2f2);
+            border: 2px solid #fca5a5;
+            border-radius: var(--radius);
+            padding: 28px;
+            margin: 24px 0;
+        }
+        .pain-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-bottom: 12px;
+        }
+        .pain-list { list-style: none; }
+        .pain-list li {
+            position: relative;
+            padding: 6px 0 6px 28px;
+            font-size: 0.92rem;
+            color: #991b1b;
+            line-height: 1.65;
+        }
+        .pain-list li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            border: none;
+            height: 1px;
+            background: var(--border);
+            margin: 40px 0;
+        }
+
+        /* ===== DT STEPS ===== */
+        .dt-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .dt-step {
+            background: #f8fafc;
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+        .dt-step.green { border-left-color: var(--green); }
+        .dt-step.orange { border-left-color: var(--orange); }
+        .dt-step.purple { border-left-color: var(--purple); }
+        .dt-step .step-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1e40af;
+            margin-bottom: 4px;
+        }
+        .dt-step.green .step-label { color: #047857; }
+        .dt-step.orange .step-label { color: #c2410c; }
+        .dt-step.purple .step-label { color: #7c3aed; }
+        .dt-step .step-content {
+            font-size: 0.92rem;
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* ===== SOLUTION CARD ===== */
+        .solution-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin: 24px 0;
+            box-shadow: var(--shadow);
+        }
+        .solution-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .solution-card .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== TAGS ===== */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+        .tag.blue { background: var(--accent-light); color: #1e40af; border-color: #bfdbfe; }
+        .tag.green { background: var(--green-light); color: #047857; border-color: #a7f3d0; }
+        .tag.orange { background: var(--orange-light); color: #c2410c; border-color: #fde68a; }
+        .tag.purple { background: var(--purple-light); color: #7c3aed; border-color: #ddd6fe; }
+        .tag.red { background: var(--red-light); color: #b91c1c; border-color: #fca5a5; }
+
+        /* ===== FEATURES LIST ===== */
+        .features { list-style: none; margin: 16px 0; }
+        .features li {
+            position: relative;
+            padding: 6px 0 6px 28px;
+            font-size: 0.95rem;
+        }
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ===== JOURNEY FLOW ===== */
+        .flow-diagram {
+            background: linear-gradient(135deg, #f0f9ff, #f0fdf4);
+            border: 1px solid #d1e7dd;
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            overflow-x: auto;
+        }
+        .journey-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            align-items: center;
+        }
+        .journey-step {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            max-width: 520px;
+        }
+        .journey-num {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: #2563eb;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .journey-num.green { background: #047857; }
+        .journey-num.orange { background: #b45309; }
+        .journey-num.red { background: var(--red); }
+        .journey-num.purple { background: var(--purple); }
+        .journey-text {
+            font-size: 0.88rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .journey-text strong { color: var(--accent-dark); }
+        .journey-connector {
+            width: 2px;
+            height: 20px;
+            background: #cbd5e1;
+            margin-left: 15px;
+        }
+        .journey-text .page-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 1px 8px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+        .journey-text .page-tag.guide { background: #1a1a2e; color: #fff; }
+        .journey-text .page-tag.budget { background: #2A6FDB; color: #fff; }
+        .journey-text .page-tag.docs { background: #6d28d9; color: #fff; }
+
+        /* ===== ARCHITECTURE ===== */
+        .flow-section { margin: 32px 0; }
+        .flow-section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .arch-flow {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            justify-content: center;
+        }
+        .arch-flow .node {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            text-align: center;
+        }
+        .arch-flow .node.highlight {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+        .arch-flow .arrow {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ===== VERSION TIMELINE ===== */
+        .version-timeline {
+            margin: 24px 0;
+        }
+        .version-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+        .version-item:last-child { border-bottom: none; }
+        .version-badge {
+            min-width: 52px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .version-badge.v-blue { background: var(--accent-light); color: var(--accent-dark); }
+        .version-badge.v-green { background: var(--green-light); color: #047857; }
+        .version-badge.v-orange { background: var(--orange-light); color: #c2410c; }
+        .version-badge.v-purple { background: var(--purple-light); color: #7c3aed; }
+        .version-desc {
+            font-size: 0.88rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .version-desc strong { color: var(--accent-dark); }
+
+        /* ===== PHONE PREVIEW ===== */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        .preview-item { text-align: center; }
+        .preview-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .phone-frame {
+            background: #475569;
+            border-radius: 32px;
+            padding: 12px;
+            width: 240px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+        .phone-screen {
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+        .phone-statusbar {
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .phone-statusbar span {
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        .phone-statusbar.dark { background: #1a1a2e; }
+        .phone-statusbar.blue { background: var(--accent); }
+        .phone-statusbar.purple { background: #7B61FF; }
+        .phone-content { padding: 16px 14px; }
+
+        /* ===== MOCK UI ELEMENTS ===== */
+        .mock-nav-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 6px 0 10px;
+        }
+        .mock-nav-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #f1f5f9;
+            color: var(--text-secondary);
+        }
+        .mock-nav-pill.active {
+            background: var(--accent-light);
+            color: var(--accent-dark);
+        }
+        .mock-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .mock-card .mc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .mock-card .mc-desc {
+            font-size: 0.62rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .mock-card .mc-time {
+            font-size: 0.58rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .mock-bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 4px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 8px;
+        }
+        .mock-bnav-item {
+            text-align: center;
+            font-size: 0.5rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .mock-bnav-item.active { color: var(--accent); }
+        .mock-bnav-item .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            margin: 0 auto 2px;
+        }
+        .mock-bnav-item.active .dot { background: var(--accent); }
+
+        /* ===== METRICS ===== */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .metric-card .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .metric-card .num.green { color: var(--green); }
+        .metric-card .num.orange { color: var(--orange); }
+        .metric-card .num.purple { color: var(--purple); }
+        .metric-card .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ===== INSIGHT BOX ===== */
+        .insight-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .insight-box h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+        .insight-box p, .insight-box li {
+            font-size: 0.9rem;
+            color: #92400e;
+            line-height: 1.7;
+        }
+        .insight-box ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+        .insight-box ul li {
+            padding: 3px 0 3px 20px;
+            position: relative;
+        }
+        .insight-box ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #c2410c;
+            font-weight: 700;
+        }
+
+        /* ===== CREATIVE BOX ===== */
+        .creative-box {
+            background: linear-gradient(135deg, #faf5ff, #eff6ff);
+            border: 1px solid #ddd6fe;
+            border-radius: var(--radius);
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .creative-box h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 12px;
+        }
+        .creative-item { margin-bottom: 16px; }
+        .creative-item:last-child { margin-bottom: 0; }
+        .creative-item .ci-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .creative-item .ci-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ===== LEARNING CARD ===== */
+        .learning-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin: 16px 0;
+            box-shadow: var(--shadow);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ===== LIVE EVENT BANNER ===== */
+        .live-event {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin: 24px 0;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .live-event::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(231,76,94,0.15) 0%, transparent 70%);
+        }
+        .live-event .le-badge {
+            display: inline-block;
+            background: rgba(231,76,94,0.3);
+            color: #fca5a5;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .live-event h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .live-event p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            line-height: 1.7;
+            position: relative;
+            max-width: 560px;
+        }
+        .live-event .le-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            position: relative;
+        }
+        .live-event .le-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ===== BROWSER PREVIEW ===== */
+        .browser-preview {
+            margin: 32px 0;
+        }
+        .browser-frame {
+            background: #1e293b;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .browser-titlebar {
+            background: #334155;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .browser-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .browser-dots span:nth-child(1) { background: #ef4444; }
+        .browser-dots span:nth-child(2) { background: #f59e0b; }
+        .browser-dots span:nth-child(3) { background: #10b981; }
+        .browser-urlbar {
+            flex: 1;
+            background: #1e293b;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        .browser-content {
+            background: #f6f7fa;
+            padding: 0;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+        .browser-hero-mock {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+            color: white;
+            padding: 28px 24px 20px;
+            text-align: center;
+        }
+        .browser-hero-mock .bhm-flag { font-size: 1.6rem; margin-bottom: 4px; }
+        .browser-hero-mock h4 { font-size: 0.9rem; font-weight: 700; }
+        .browser-hero-mock p { font-size: 0.65rem; opacity: 0.7; margin-top: 4px; }
+        .browser-hero-mock::after {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, #E74C5E, #f59e0b, #10b981, #3b82f6);
+            margin-top: 20px;
+            margin-left: -24px;
+            margin-right: -24px;
+        }
+        .browser-body-mock {
+            padding: 16px 24px 20px;
+            flex: 1;
+        }
+        .browser-body-mock .bbm-section {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .browser-body-mock .bbm-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+        .browser-body-mock .bbm-card-title {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .browser-body-mock .bbm-card-desc {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .browser-body-mock .bbm-card-meta {
+            font-size: 0.55rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .browser-nav-mock {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 8px 16px 6px;
+            display: flex;
+            justify-content: space-around;
+        }
+        .browser-nav-mock .bnm-item {
+            text-align: center;
+            font-size: 0.48rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .browser-nav-mock .bnm-item.active { color: var(--accent); }
+        .browser-nav-mock .bnm-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            margin: 0 auto 2px;
+        }
+        .browser-nav-mock .bnm-item.active .bnm-dot { background: var(--accent); }
+
+        /* ===== CLOSING ===== */
+
+        /* ===== SITE FOOTER ===== */
+        .site-footer {
+            text-align: center;
+            padding: 48px 24px 0;
+            background: var(--bg);
+            overflow: hidden;
+        }
+        .site-footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-bottom: 32px;
+        }
+        .site-footer-links a {
+            color: #9b8ec4;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .site-footer-links a:hover {
+            color: #7c3aed;
+            text-decoration: underline;
+        }
+
+        /* ===== BACK NAV ===== */
+        .back-nav {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(59,130,246,0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .back-nav:hover { background: rgba(59,130,246,0.95); transform: translateY(-1px); }
+        .back-nav svg { flex-shrink: 0; }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: var(--accent-dark); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero { padding: 60px 20px 44px; }
+            .solution-card { padding: 24px 20px; }
+            .pain-card { padding: 20px; }
+            .phone-frame { width: 220px; }
+            .metrics { grid-template-columns: 1fr 1fr; }
+            .preview-grid { grid-template-columns: 1fr; }
+            .creative-box { padding: 20px; }
+            .learning-card { padding: 16px 20px; }
+            .live-event { padding: 24px 20px; }
+            .live-event h3 { font-size: 1.05rem; }
+            .browser-body-mock { padding: 12px 16px 16px; }
+            .back-nav { top: 10px; left: 10px; padding: 6px 12px; font-size: 0.78rem; }
+            .back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+        }
+    
+    /* component-refresh v1 */
+
+    /* ============================================================
+       Component refresh — layout/token/ฟอนต์เดิมทั้งหมด
+       แก้เฉพาะ component ที่เป็น "การ์ดขาว + แถบสี + อีโมจิ" เรียงซ้ำ
+       เปลี่ยนเป็นรายการคั่นเส้นบาง + ไอคอน lucide
+       ============================================================ */
+
+    .ico { width: 17px; height: 17px; flex: none; stroke-width: 1.6; }
+
+    /* --- ปัญหา / วิธีแก้ : เลิกเป็นการ์ด --- */
+    .pain-grid, .solution-grid {
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .pain-card, .solution-card {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 22px 0;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 0 14px;
+      align-items: start;
+    }
+    .pain-card .ico, .solution-card .ico { margin-top: 0.34em; }
+    .pain-card .ico { color: var(--red); }
+    .solution-card .ico { color: var(--accent); }
+    .pain-card h3, .solution-card h3 {
+      grid-column: 2; margin: 0;
+      font-size: 1rem; font-weight: 600; line-height: 1.55;
+    }
+    .pain-card p, .solution-card p { grid-column: 2; margin-top: 6px; line-height: 1.75; }
+
+    .pain-card:last-child, .solution-card:last-child,
+    .flow-step:last-child, .hack-card:last-child,
+    .plain li:last-child, .rung:last-child { border-bottom: 0; }
+
+    /* --- ขั้นตอน : เลิกเป็นการ์ดกลางจอ --- */
+    .flow-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .flow-step {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 18px 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 26px 20px minmax(0, 1fr);
+      gap: 0 12px;
+      align-items: start;
+    }
+    .flow-step .step-num {
+      width: auto; height: auto; margin: 0;
+      background: none; color: var(--accent);
+      border-radius: 0; display: block;
+      font-size: 0.88rem; font-weight: 600; line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+    }
+    .flow-step .ico { color: var(--text-muted); margin-top: 0.3em; }
+    .flow-step h4 { grid-column: 3; margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .flow-step p { grid-column: 3; font-size: 0.86rem; margin-top: 5px; line-height: 1.72; }
+
+    /* --- Hack : เลิกเป็นการ์ด + ป้ายสี --- */
+    .hack-grid { gap: 0; border-top: 1px solid var(--border); }
+    .hack-card {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 26px 0;
+      overflow: visible;
+    }
+    .hack-card::before {
+      position: static;
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 0;
+      border-radius: 0;
+      background: none !important;
+      color: var(--text-muted) !important;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .hack-card h3 {
+      padding-right: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.55;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 0 13px;
+      align-items: start;
+    }
+    .hack-card h3 .ico { color: var(--red); margin-top: 0.3em; }
+    .hack-card > p { margin-top: 8px; line-height: 1.75; }
+    .hack-card .highlight {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 0;
+      border-left: 2px solid var(--emerald);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-weight: 400;
+      line-height: 1.75;
+    }
+    .hack-card .highlight strong, .hack-card .highlight b { color: var(--text); font-weight: 600; }
+
+    /* --- ตัวเลขสรุป : เลิก gradient text --- */
+    .metric-card .num {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: var(--accent);
+    }
+
+    /* --- learning-card: ลดความเป็นการ์ด --- */
+    .learning-card {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 20px 0;
+      margin-bottom: 0;
+    }
+    .learning-card:last-of-type { border-bottom: 0; }
+
+    /* กล่องหมายเหตุ มีแถบสีด้านซ้าย — ใช้ class แทน inline style จะได้คุม padding ครบด้าน */
+    .learning-card.note {
+      background: var(--bg);
+      border: 0;
+      border-left: 3px solid var(--accent);
+      border-radius: 0;
+      padding: 18px 22px 20px;
+      margin: 22px 0 0;
+    }
+    .learning-card.note.ok { border-left-color: var(--emerald); }
+    .learning-card.note strong { display: block; margin-bottom: 6px; color: var(--accent-dark); }
+    .learning-card.note.ok strong { color: var(--emerald-dark); }
+    .learning-card.note p { margin-top: 0; }
+
+    /* --- ตารางเทียบทางเลือก (ของใหม่ ใช้ token เดิม) --- */
+    .ledger-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 20px; }
+    .ledger { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+    .ledger--wide { min-width: 780px; }
+    .ledger .num { width: 1%; white-space: nowrap; }
+    .ledger th {
+      text-align: left; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+      padding: 0 22px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom;
+    }
+    .ledger td {
+      padding: 14px 22px 14px 0; border-bottom: 1px solid var(--border);
+      vertical-align: top; color: var(--text-secondary); line-height: 1.7;
+    }
+    .ledger td:first-child { color: var(--text); font-weight: 600; }
+    .ledger th:first-child, .ledger td:first-child { width: 22%; min-width: 120px; }
+    .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
+    .ledger tr[data-picked] td { background: var(--accent-light); }
+    .ledger tr[data-picked] td:first-child { padding-left: 12px; }
+    .ledger tr[data-picked] td:last-child { padding-right: 12px; }
+    .ledger tr[data-picked] td:first-child { color: var(--accent-dark); }
+    .ledger .pick { display: inline-flex; white-space: nowrap; align-items: center; gap: 5px; color: var(--accent); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 6px; }
+    .ledger .pick .ico { width: 13px; height: 13px; }
+
+    /* --- ลำดับการตัดสิน --- */
+    .ladder { border-top: 1px solid var(--border); margin-top: 20px; }
+    .rung {
+      display: grid; grid-template-columns: 1fr;
+      gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .rung .cond { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text); }
+    .rung .cond .ico { color: var(--text-muted); width: 15px; height: 15px; }
+    .rung .out { font-family: var(--mono); font-size: 0.82rem; color: var(--accent-dark); }
+    .rung .note { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+    .rung.none .out { color: var(--text-muted); }
+
+    /* --- รายการธรรมดา มีไอคอนนำ --- */
+    .plain { list-style: none; border-top: 1px solid var(--border); margin-top: 20px; }
+    .plain li {
+      display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75;
+    }
+    .plain li .ico { color: var(--text-muted); margin-top: 0.32em; }
+    .plain li b { color: var(--text); font-weight: 600; }
+
+    @media (min-width: 700px) {
+      .rung { grid-template-columns: minmax(0, 1.1fr) 140px minmax(0, 1.2fr); gap: 0 20px; }
+    }
+
+    .hero-mark .ico { width: 34px; height: 34px; stroke-width: 1.5; color: var(--navy); }
+    .hero-badge .ico { width: 14px; height: 14px; }
+</style>
+  <link rel="stylesheet" href="../common/closing.css">
+  <script src="../common/closing.js" defer></script>
+<style>
+.hero-v2-note { margin-top: 14px; font-size: 14px; } .hero-v2-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+.pain-card > .pain-list { grid-column: 1 / -1; } /* รายการอยู่ใต้หัวข้อเต็มความกว้าง — เดิมตกไปช่องไอคอน 20px ตัวหนังสือเลยเรียงคำละบรรทัด */
+/* V2 section (ธ.ค. 2026) */
+.v2 { margin: 8px 0 56px; }
+.v2-eyebrow { display: inline-block; margin-bottom: 8px; padding: 4px 12px; border-radius: 999px; background: #f5f3ff; color: #6d28d9; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.v2 .v2-h3 { margin: 40px 0 12px; font-size: 20px; font-weight: 700; line-height: 1.4; }
+.v2 .v2-list { margin: 12px 0 24px; padding-left: 1.2em; list-style: disc; }
+.v2 .v2-list li { margin: 8px 0; line-height: 1.75; }
+.v2 .v2-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 32px 0; }
+.v2 .v2-cta a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #1e1e1e; color: #fff; font-weight: 600; text-decoration: none; }
+.v2 .v2-cta span { font-size: 14px; opacity: .7; }
+.v2 .v2-divider { margin-top: 48px; padding-top: 24px; border-top: 1px dashed currentColor; font-size: 14px; opacity: .7; }
+.v2 .v2-fig { margin: 28px 0; }
+.v2 .v2-fig img { display: block; width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 12px; }
+.v2 .v2-fig.phone { max-width: 320px; margin-inline: auto; }
+.v2 .v2-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; opacity: .75; }
+.v2 .v2-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.v2 .v2-pair .v2-fig { margin: 0; }
+@media (max-width: 600px) { .v2 .v2-pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">Side Project — UX/UI Design</div>
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg> Taiwan Travel Guidebook</h1>
+        <p>คู่มือเที่ยวไต้หวันแบบ Mobile-First — รวมแผนเที่ยว 6 วัน, Transit Map, Budget Tracker, เอกสาร ไว้ในเว็บเดียว แชร์ผ่าน URL ไม่ต้องลงแอป</p>
+        <a href="https://trips.tanplanet.work/taiwan" class="hero-link" target="_blank" rel="noopener">เปิดแผนไต้หวัน (เวอร์ชันใหม่)</a>
+        <p class="hero-v2-note"><a href="#v2">หน้านี้อัปเดตแล้ว — ดู UI ใหม่และวิธีคิดเบื้องหลัง ↓</a></p>
+    </div>
+</header>
+
+<!-- ===== CONTENT ===== -->
+<article>
+
+<!-- ===== V2 (ธ.ค. 2026): UI ใหม่ บน trips.tanplanet.work — เก็บเคสเวอร์ชันเก่าไว้ด้านล่างตามเดิม ===== -->
+<section class="v2" id="v2">
+  <section class="section-intro">
+    <span class="eyebrow v2-eyebrow">อัปเดต ธ.ค. 2026 · UI ใหม่</span>
+    <h2>จากหน้าแผนทริปเดียว สู่ที่รวมแผนทุกทริปของบ้าน</h2>
+    <p>คู่มือไต้หวันด้านล่างคือเวอร์ชันแรกที่ใช้จริงในทริป 1–6 พ.ค. 2026 หลังจากนั้นผมทำแผนทริปเชียงใหม่ต่อ แล้วเริ่มเห็นว่าทุกทริปต้องการของชุดเดียวกัน คือแผนรายวัน แผนที่ การจอง เช็กลิสต์ และงบ เลยรื้อมาเป็นเว็บเดียวที่ trips.tanplanet.work แล้วย้ายแผนไต้หวันเข้าไปอยู่ในนั้น ข้อมูลยังครบเหมือนเดิม ทั้งการจอง 9 รายการ งบ และเอกสาร แต่หน้าตาและวิธีใช้เปลี่ยนไปทั้งหมด</p>
+  </section>
+
+  <figure class="v2-fig"><img src="img/v2-d-taiwan-splash.webp" width="1600" height="1000" loading="lazy" alt="หน้าปกของทริปบนจอกว้าง รูปเต็มฝั่งซ้าย การ์ดชื่อทริปตัวลายมือและตัวเลขสำคัญ 3 ตัว"><figcaption>หน้าปกทริปไต้หวันบนจอกว้าง</figcaption></figure>
+
+  <h3 class="v2-h3">วิธีคิด</h3>
+  <ul class="v2-list">
+    <li><b>ทริปคือข้อมูล ไม่ใช่หน้าเว็บ</b> — เวอร์ชันแรกเขียนหน้าเว็บแยกต่อทริป ทริปใหม่ก็ต้องเริ่มใหม่ ตอนนี้แต่ละทริปเป็นไฟล์ข้อมูลไฟล์เดียว (วัน ที่พัก การจอง เช็กลิสต์ งบ) หน้าตาใช้ร่วมกันทุกทริป เพิ่มทริปเท่ากับเพิ่มข้อมูล ทริปเก่าอย่างฮ่องกง เวียดนาม จางเจียเจี้ย และยะโฮร์–สิงคโปร์ เลยย้อนกลับมาอยู่ที่เดียวกันได้ รวมเป็น 7 ทริป</li>
+    <li><b>แผนที่เป็นพื้น</b> — เปิดมาเห็นเส้นทางทั้งทริปก่อน แผนรายวันเป็นแผงที่วางอยู่บนแผนที่ บนมือถือเป็นแผ่นที่เลื่อนขึ้นลงได้แบบแอปแผนที่ เลือกวันไหน แผนที่ก็พาไปที่เส้นทางของวันนั้น</li>
+    <li><b>แท็บตามสิ่งที่ใช้จริงระหว่างทริป</b> — แผนรายวัน · การจอง · ข้อควรรู้และเช็กลิสต์ · งบ · แปลภาษา · โน้ต ทริปไหนไม่มีข้อมูลส่วนไหน แท็บนั้นก็ไม่ขึ้น หน้าจอเลยไม่มีส่วนที่ว่างเปล่า</li>
+    <li><b>ทุกทริปมีหน้าปก</b> — รูปเต็มจอ ชื่อทริป และตัวเลขสำคัญ 3 ตัว ก่อนกดเข้าแผน ให้ความรู้สึกเหมือนเปิดสมุดทริปเล่มหนึ่ง ไม่ใช่เปิดตาราง</li>
+  </ul>
+
+  <figure class="v2-fig"><img src="img/v2-d-taiwan-plan.webp" width="1600" height="1000" loading="lazy" alt="แผนทริปบนจอกว้าง แผนที่เส้นทางเต็มจอ แผงแผนรายวันพร้อมปฏิทินอยู่ด้านซ้าย"><figcaption>จอกว้าง — แผนที่เต็มจอ แผงแผนรายวันอยู่ซ้าย ปฏิทินบอกวันขับ วันเที่ยว และขากลับ</figcaption></figure>
+
+  <div class="v2-pair"><figure class="v2-fig"><img src="img/v2-m-taiwan-plan.webp" width="780" height="1688" loading="lazy" alt="แผนทริปบนมือถือ แผนที่ด้านบน แผ่นแผนรายวันเลื่อนขึ้นลงได้"><figcaption>มือถือ — แผนที่ด้านบน แผ่นแผนเลื่อนขึ้นลงได้</figcaption></figure><figure class="v2-fig"><img src="img/v2-m-taiwan-translate.webp" width="780" height="1688" loading="lazy" alt="แท็บแปลภาษา เลือกไทยเป็นจีนไต้หวัน การ์ดประโยคใช้บ่อยพร้อมปุ่มลำโพง ปุ่มพูด กล้อง และพิมพ์อยู่ล่าง"><figcaption>แท็บแปลภาษา (ทริปไต้หวัน) — พูดหรือพิมพ์ไทยได้การ์ดภาษาจีน กดลำโพงเล่นให้อีกฝ่ายฟัง</figcaption></figure></div>
+
+  <h3 class="v2-h3">ความปลอดภัย — เปิดลิงก์ได้ แต่ไม่ได้เห็นทุกอย่าง</h3>
+  <p>แผนเที่ยวมีทั้งเรื่องที่แชร์ได้และเรื่องที่ไม่ควรหลุดออกไป เลยแบ่งการเข้าถึงเป็น 2 ชั้น</p>
+  <ul class="v2-list">
+    <li><b>ชั้นแรก รหัสเข้าเว็บ</b> — ทั้งเว็บล็อกด้วยรหัส ใส่ครั้งเดียวแล้วเครื่องจำไว้ สิ่งที่เก็บในเครื่องคือค่าแฮชของรหัส ไม่ใช่ตัวรหัส และเมื่อเปลี่ยนรหัส ทุกเครื่องต้องใส่ใหม่</li>
+    <li><b>ชั้นสอง รหัสใบจอง</b> — เลขที่จอง ราคา มัดจำ งบ และไฟล์ใบจอง ใช้รหัสอีกชุดที่มีเฉพาะคนในบ้าน</li>
+    <li><b>ข้อมูลจริงไม่ออกจากเซิร์ฟเวอร์ถ้ายังไม่ปลดล็อก</b> — ส่วนที่ล็อกแสดงเป็นภาพเบลอของตัวเลขหลอกที่โครงเหมือนของจริง เปิด DevTools ดูก็ไม่เจอตัวเลขจริง</li>
+    <li><b>ลิงก์แชร์รายทริป</b> — ส่งให้ญาติเปิดดูได้ทีละทริปโดยไม่ต้องรู้รหัสเว็บ ใบจองยังต้องใช้รหัสชั้นสอง และลิงก์ผูกกับรหัสเว็บ เปลี่ยนรหัสเมื่อไร ลิงก์เก่าใช้ไม่ได้ทันที</li>
+  </ul>
+  <figure class="v2-fig phone"><img src="img/v2-m-bookings-locked.webp" width="780" height="1688" loading="lazy" alt="แท็บการจองตอนยังไม่ปลดล็อก กล่องบอกว่าราคา งบ และใบจองล็อกอยู่ พร้อมปุ่มปลดล็อก ด้านล่างเป็นภาพเบลอ"><figcaption>แท็บการจองตอนยังไม่ปลดล็อก — ด้านหลังกล่องเป็นภาพเบลอของข้อมูลหลอก ไม่ใช่ของจริงที่ถูกบังไว้</figcaption></figure>
+
+  <h3 class="v2-h3">OGP — ลิงก์ที่ส่งในกลุ่มไลน์ต้องบอกได้ว่าทริปไหน</h3>
+  <p>แผนทริปมักถูกส่งต่อในกลุ่มไลน์ครอบครัว แต่ละทริปเลยสร้างภาพพรีวิวลิงก์ของตัวเองตอน build ใช้รูปปกของทริป ขอบกระดาษฉีก สีพาสเทลประจำทริป ชื่อทริปตัวลายมือ และตัวเลข 3 ตัวชุดเดียวกับหน้าปก คนในกลุ่มเห็นการ์ดก็รู้ว่าเป็นทริปไหนก่อนกดเปิด แต่ละทริปยังมีไอคอนหน้าโฮมของตัวเอง กด "เพิ่มไว้หน้าโฮม" แล้วเปิดได้เหมือนแอป</p>
+  <figure class="v2-fig"><img src="img/v2-og-taiwan.webp" width="1200" height="630" loading="lazy" alt="ภาพพรีวิวลิงก์ของทริป รูปปกซ้าย ขอบกระดาษฉีก การ์ดขาวชื่อทริปตัวลายมือ ตัวเลข 3 ช่อง และปุ่มดำ"><figcaption>ภาพพรีวิวลิงก์ (1200×630) ที่แต่ละทริปสร้างเอง — หน้าตาเดียวกับหน้าปกบนจอกว้าง</figcaption></figure>
+
+  <h3 class="v2-h3">หน้าแรก — ประตูที่ชวนเล่น</h3>
+  <p>หน้าแรกเป็นลูกโลกหมุน มีคนในบ้านเดินผ่านทีละคน แล้วตัวการ์ตูนของผมขึ้นมายืนบนยอดโลก ก่อนปุ่มใส่รหัสจะขึ้นมา ตั้งใจให้หน้าที่ล็อกไว้ยังน่าเปิด ไม่ใช่กล่องรหัสบนพื้นขาวเฉย ๆ</p>
+  <figure class="v2-fig"><img src="img/v2-d-landing.webp" width="1600" height="1000" loading="lazy" alt="หน้าแรกของ trips.tanplanet.work ตัวการ์ตูนยืนบนลูกโลกสีม่วง มีเมฆรอบ ๆ และหัวข้อออกเดินทางไปด้วยกัน"><figcaption>หน้าแรกของ trips.tanplanet.work</figcaption></figure>
+
+  <p class="v2-cta"><a href="https://trips.tanplanet.work/taiwan" target="_blank" rel="noopener">เปิด trips.tanplanet.work/taiwan</a><span>ต้องใช้รหัส · เว็บนี้ทำไว้ใช้ในบ้าน</span></p>
+
+  <p class="v2-divider">ด้านล่างคือเคสของเวอร์ชันก่อนหน้า เก็บไว้ตามเดิม ให้เห็นว่าเริ่มจากตรงไหน</p>
+</section>
+
+    <!-- ===== PAIN POINT ===== -->
+    <section class="section-intro">
+        <h2>Pain Point ที่เจอจริง</h2>
+        <p>วางแผนทริปกลุ่มไปไต้หวัน 6 วัน — ข้อมูลกระจัดกระจาย เข้าถึงยากตอนอยู่ต่างประเทศ</p>
+    </section>
+
+    <div class="pain-card">
+        <h3>วางแผนทริปกลุ่มคือความวุ่นวาย</h3>
+        <ul class="pain-list">
+            <li><strong>ข้อมูลกระจาย</strong> — สถานที่เที่ยว อยู่ใน Google Docs, ตั๋วเครื่องบินอยู่ใน email, ที่พักอยู่ใน Booking app, งบอยู่ใน Notes</li>
+            <li><strong>เปิดดูบนมือถือยาก</strong> — Google Docs ไม่ได้ออกแบบสำหรับ mobile, ต้อง zoom เข้า-ออก scroll หลายหน้า</li>
+            <li><strong>ภาษาไทยไม่พอ</strong> — ตอนผ่านด่าน immigration ต้องกรอกข้อมูลเป็นภาษาอังกฤษ (ชื่อโรงแรม ที่อยู่) หาไม่ทัน</li>
+            <li><strong>คุมงบไม่ได้</strong> — ไม่มีที่จดรายจ่ายรวม ไม่รู้ว่าใช้ไปเท่าไหร่แล้วเทียบกับแผน</li>
+            <li><strong>เอกสารหายาก</strong> — ตั๋ว voucher ประกัน กระจายอยู่หลาย app ตอนต้องการเปิดไม่ทัน</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== DESIGN THINKING ===== -->
+    <section class="section-intro">
+        <h2>Design Thinking Process</h2>
+        <p>จาก pain point สู่ solution ที่ใช้งานจริงในทริป</p>
+    </section>
+
+    <div class="dt-steps">
+        <div class="dt-step">
+            <div class="step-label">1. Empathize</div>
+            <div class="step-content">สังเกตตัวเองและเพื่อนร่วมทริป: ทุกครั้งที่วางแผนทริป ข้อมูลจะกระจายอยู่ใน LINE group, Google Docs, email, หลาย app — ตอนถึงสนามบินหรือด่าน immigration ต้องรีบเปิดหาข้อมูล กด scroll หาไม่ทัน โดยเฉพาะบนมือถือจอเล็ก เน็ตต่างประเทศก็ช้า</div>
+        </div>
+
+        <div class="dt-step">
+            <div class="step-label">2. Define</div>
+            <div class="step-content"><strong>Problem Statement:</strong> "นักเดินทางต้องการ (1) เข้าถึงแผนเที่ยวทั้งหมดจากที่เดียวบนมือถือ (2) สลับภาษาไทย-อังกฤษได้ทันทีสำหรับ immigration (3) ติดตามค่าใช้จ่ายเทียบกับงบ (4) เข้าถึงเอกสารสำคัญได้เร็ว — ทั้งหมดนี้ไม่ต้องลงแอป แค่เปิดลิงก์"</div>
+        </div>
+
+        <div class="dt-step orange">
+            <div class="step-label">3. Ideate</div>
+            <div class="step-content"><strong>Key Insight:</strong> "ไม่จำเป็นต้องสร้าง native app — แค่ HTML ธรรมดาก็พอ เปิดได้ทุกเครื่อง ไม่ต้องลงแอป แชร์ URL ให้เพื่อนร่วมทริปได้ทันที" ไอเดีย: สร้าง mobile-first web guidebook เป็น single-page HTML → ใช้ bottom nav สลับ Day 1-6 ได้เร็ว → เพิ่ม Budget Tracker แยกหน้า → เพิ่มหน้าเอกสารรวม → ทำ bilingual toggle (TH/EN)</div>
+        </div>
+
+        <div class="dt-step green">
+            <div class="step-label">4. Prototype & Test</div>
+            <div class="step-content">เริ่มจาก V1.0 แผนเที่ยว 5 วันแบบง่าย → ทดสอบเปิดบนมือถือ → พบว่า scroll ยาวมาก → เพิ่ม bottom nav + collapsible sections → ทุก version ทดสอบบนมือถือจริง → iterate ต่อเนื่อง 8 versions ในเวลา 2 สัปดาห์</div>
+        </div>
+
+        <div class="dt-step purple">
+            <div class="step-label">5. Iterate</div>
+            <div class="step-content">ทุก version เกิดจาก feedback จริง: "หาสถานที่ไม่เจอ" → เพิ่ม nav, "กรอก immigration ไม่ทัน" → เพิ่ม bilingual toggle, "ไม่รู้ใช้เงินไปเท่าไหร่" → เพิ่ม Budget Tracker, "หาเอกสารไม่เจอ" → เพิ่มหน้า Docs</div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== USER JOURNEY ===== -->
+    <section class="section-intro">
+        <h2>User Journey — เปิดลิงก์เดียว ได้ทุกอย่าง</h2>
+        <p>จากมุมมองผู้ใช้ ตั้งแต่เตรียมตัวก่อนเดินทาง จนถึงระหว่างทริป</p>
+    </section>
+
+    <div class="flow-diagram">
+        <div class="journey-flow">
+            <div class="journey-step">
+                <div class="journey-num">1</div>
+                <div class="journey-text">ได้รับ <strong>URL</strong> จากเพื่อนร่วมทริป → เปิดบนมือถือทันที <span class="page-tag guide">Guidebook</span></div>
+            </div>
+            <div class="journey-connector"></div>
+
+            <div class="journey-step">
+                <div class="journey-num">2</div>
+                <div class="journey-text">เลื่อน <strong>Bottom Nav</strong> เลือก Day 1-6 → ดูแผนแต่ละวัน สถานที่ เวลา ค่าใช้จ่าย</div>
+            </div>
+            <div class="journey-connector"></div>
+
+            <div class="journey-step">
+                <div class="journey-num green">3</div>
+                <div class="journey-text">ถึง <strong>สนามบิน</strong> → กด toggle เปลี่ยนภาษาเป็น EN → เห็นชื่อโรงแรม ที่อยู่ เป็นภาษาอังกฤษทันที</div>
+            </div>
+            <div class="journey-connector"></div>
+
+            <div class="journey-step">
+                <div class="journey-num orange">4</div>
+                <div class="journey-text">ระหว่างทริป → กด <strong>Budget</strong> → จดค่าใช้จ่ายแต่ละวัน เห็นยอดรวม <span class="page-tag budget">Budget</span></div>
+            </div>
+            <div class="journey-connector"></div>
+
+            <div class="journey-step">
+                <div class="journey-num purple">5</div>
+                <div class="journey-text">ต้องการเอกสาร → กด <strong>เอกสาร</strong> → เปิดตั๋ว ประกัน booking จาก Drive <span class="page-tag docs">Docs</span></div>
+            </div>
+            <div class="journey-connector"></div>
+
+            <div class="journey-step">
+                <div class="journey-num red">6</div>
+                <div class="journey-text">เพื่อนจดรายจ่ายที่เครื่องอื่น → <strong>Firebase Sync</strong> → ข้อมูล sync ข้ามเครื่องอัตโนมัติ</div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="section-intro">
+        <h2>Solution — 4 หน้า ครบทุกอย่าง</h2>
+        <p>ออกแบบเป็น 4 หน้า HTML แยกตามหน้าที่ เชื่อมกันด้วย navigation</p>
+    </section>
+
+    <div class="solution-card">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Guidebook — แผนเที่ยว 6 วัน</h3>
+        <div class="subtitle">index.html — single-page itinerary</div>
+        <div class="tags">
+            <span class="tag blue">Mobile-First</span>
+            <span class="tag blue">Bottom Nav</span>
+            <span class="tag green">TH/EN Toggle</span>
+            <span class="tag orange">Collapsible Sections</span>
+        </div>
+        <ul class="features">
+            <li><strong>6-day itinerary</strong> — PRE-GO → Taipei (Day 1-3) → Kaohsiung (Day 4-6) → POST + Bonus</li>
+            <li><strong>Bottom nav + Hamburger menu</strong> — มือถือเลื่อนสลับ Day 1-6, Desktop ใช้ drawer menu</li>
+            <li><strong>Bilingual toggle (TH/EN)</strong> — สลับภาษาได้ทันทีสำหรับ immigration</li>
+            <li><strong>Collapsible sections</strong> — กดพับ/ขยาย ลด scroll</li>
+            <li><strong>Trip dates banner</strong> — วันลา สรุปสำหรับแชร์ทีม</li>
+        </ul>
+    </div>
+
+    <div class="solution-card">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Budget Tracker — คุมงบแบบ Realtime</h3>
+        <div class="subtitle">budget.html — shared expense tracker</div>
+        <div class="tags">
+            <span class="tag blue">CRUD</span>
+            <span class="tag green">Firebase Sync</span>
+            <span class="tag orange">Fixed/Variable</span>
+            <span class="tag purple">Category Chips</span>
+        </div>
+        <ul class="features">
+            <li><strong>CRUD expenses</strong> — เพิ่ม/แก้ไข/ลบรายจ่ายแต่ละรายการ</li>
+            <li><strong>Overview table</strong> — แบ่ง Fixed/Variable costs เห็นภาพรวมงบ</li>
+            <li><strong>Category chips</strong> — กรองตามหมวด (อาหาร, ที่พัก, ตั๋ว, ช้อปปิ้ง)</li>
+            <li><strong>Firebase Realtime Sync</strong> — จดรายจ่ายจากเครื่องไหนก็ sync ข้ามเครื่องทันที</li>
+            <li><strong>localStorage fallback</strong> — ไม่มีเน็ตก็ใช้ได้ offline</li>
+        </ul>
+    </div>
+
+    <div class="solution-card">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Documents Hub — เอกสารรวม</h3>
+        <div class="subtitle">docs.html — quick access to trip documents</div>
+        <div class="tags">
+            <span class="tag blue">Google Drive</span>
+            <span class="tag purple">Card-Based</span>
+            <span class="tag orange">Status Badge</span>
+        </div>
+        <ul class="features">
+            <li><strong>Featured Drive card</strong> — กดเปิด Google Drive folder ทั้งหมดได้ทันที</li>
+            <li><strong>Category cards</strong> — ตั๋วเครื่องบิน, ประกัน, ที่พัก, HSR/Klook แยกหมวด</li>
+            <li><strong>Status badges</strong> — เห็นสถานะเอกสาร (รอเอกสาร / พร้อม)</li>
+            <li><strong>External links</strong> — ทุกลิงก์เปิดใน tab ใหม่</li>
+        </ul>
+    </div>
+
+    <div class="solution-card">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg> Transit Map — แผนที่เส้นทาง รฟฟ.</h3>
+        <div class="subtitle">transit-map.html — zoomable MRT maps + daily routes</div>
+        <div class="tags">
+            <span class="tag blue">Zoomable Maps</span>
+            <span class="tag green">3 Tabs</span>
+            <span class="tag orange">Daily Routes</span>
+            <span class="tag purple">PRE/POST</span>
+        </div>
+        <ul class="features">
+            <li><strong>Taipei + Kaohsiung MRT maps</strong> — รูปแผนที่จริง zoom in/out ได้ ลากดูได้</li>
+            <li><strong>เส้นทางรายวัน</strong> — PRE-GO → Day 1-6 → POST แสดง flow การเดินทางแต่ละวัน</li>
+            <li><strong>Route badges</strong> — สี MRT สายแดง/น้ำเงิน/เขียว/ส้ม + Bus/Walk/HSR/Ferry/LRT</li>
+            <li><strong>EasyCard refund info</strong> — วิธีคืนเงิน/ใช้ให้หมดก่อนกลับ</li>
+            <li><strong>Luggage logistics</strong> — ขั้นตอนฝาก/รับกระเป๋าทั้ง Day 1 (ไทเป) และ Day 6 (เกาสง)</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== UI PREVIEW ===== -->
+    <section class="section-intro">
+        <h2>UI Preview</h2>
+        <p>ตัวอย่างหน้าจอหลักทั้ง 4 หน้าบนมือถือ</p>
+    </section>
+
+    <div class="preview-grid">
+        <!-- Guidebook Preview -->
+        <div class="preview-item">
+            <h3>Guidebook</h3>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-statusbar dark"><span>09:41</span></div>
+                    <div class="phone-content">
+                        <div style="text-align: center; font-size: 1.1rem; margin-bottom: 2px;">🇹🇼</div>
+                        <div style="text-align: center; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;">คู่มือเที่ยวไต้หวัน</div>
+                        <div class="mock-nav-row">
+                            <div class="mock-nav-pill active">DAY 1</div>
+                            <div class="mock-nav-pill">DAY 2</div>
+                            <div class="mock-nav-pill">DAY 3</div>
+                            <div class="mock-nav-pill">DAY 4</div>
+                        </div>
+                        <div class="mock-card">
+                            <div class="mc-title">PRE-GO → Day 1 Taipei</div>
+                            <div class="mc-desc">คอนโด → DMK → TPE 07:55 → ฝากกระเป๋า → วัดหลงซาน</div>
+                            <div class="mc-time">23:30 - 19:00</div>
+                        </div>
+                        <div class="mock-card">
+                            <div class="mc-title">Jiufen Old Street</div>
+                            <div class="mc-desc">เดินเที่ยวถนนเก่า ชิมอาหาร ดูวิว</div>
+                            <div class="mc-time">14:00 - 17:00</div>
+                        </div>
+                        <div class="mock-bottom-nav">
+                            <div class="mock-bnav-item active"><div class="dot"></div>DAY 1</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>DAY 2</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>Transit</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>Docs</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>Budget</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Preview -->
+        <div class="preview-item">
+            <h4>Budget Tracker</h4>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-statusbar blue"><span>09:41</span></div>
+                    <div class="phone-content">
+                        <div style="text-align: center; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;">💰 Budget Tracker</div>
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <div style="flex: 1; background: #eff6ff; border-radius: 8px; padding: 8px; text-align: center;">
+                                <div style="font-size: 0.55rem; color: #64748b;">แผน</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: #1e40af;">฿45,100</div>
+                            </div>
+                            <div style="flex: 1; background: #fef2f2; border-radius: 8px; padding: 8px; text-align: center;">
+                                <div style="font-size: 0.55rem; color: #64748b;">ใช้จริง</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: #dc2626;">฿12,450</div>
+                            </div>
+                        </div>
+                        <div class="mock-nav-row">
+                            <div class="mock-nav-pill active" style="background: #dcfce7; color: #166534;">ทั้งหมด</div>
+                            <div class="mock-nav-pill">อาหาร</div>
+                            <div class="mock-nav-pill">ที่พัก</div>
+                            <div class="mock-nav-pill">ตั๋ว</div>
+                        </div>
+                        <div class="mock-card">
+                            <div class="mc-title">MRT Day Pass</div>
+                            <div class="mc-desc">ตั๋ว MRT รายวัน Taipei</div>
+                            <div class="mc-time">฿540</div>
+                        </div>
+                        <div class="mock-card">
+                            <div class="mc-title">Din Tai Fung</div>
+                            <div class="mc-desc">ข้าวมันไก่ + ซาลาเปา</div>
+                            <div class="mc-time">฿380</div>
+                        </div>
+                        <div class="mock-bottom-nav">
+                            <div class="mock-bnav-item"><div class="dot"></div>DAY 1</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>DAY 2</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>Docs</div>
+                            <div class="mock-bnav-item active"><div class="dot"></div>Budget</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Docs Preview -->
+        <div class="preview-item">
+            <h4>Documents Hub</h4>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-statusbar" style="background: #0f3460;"><span>09:41</span></div>
+                    <div class="phone-content">
+                        <div style="text-align: center; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;">📁 เอกสารสำคัญ</div>
+                        <div style="background: #2A6FDB; color: white; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 28px; height: 28px; background: rgba(255,255,255,0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">📂</div>
+                            <div>
+                                <div style="font-size: 0.7rem; font-weight: 700;">Google Drive ทั้งหมด</div>
+                                <div style="font-size: 0.55rem; opacity: 0.8;">เปิด folder รวมเอกสาร</div>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                            <div class="mock-card" style="margin: 0;">
+                                <div style="font-size: 0.65rem;">✈️</div>
+                                <div class="mc-title" style="font-size: 0.62rem;">ตั๋วเครื่องบิน</div>
+                                <div style="font-size: 0.5rem; color: #f59e0b; font-weight: 600;">รอเอกสาร</div>
+                            </div>
+                            <div class="mock-card" style="margin: 0;">
+                                <div style="font-size: 0.65rem;">🛡️</div>
+                                <div class="mc-title" style="font-size: 0.62rem;">ประกันเดินทาง</div>
+                                <div style="font-size: 0.5rem; color: #f59e0b; font-weight: 600;">รอเอกสาร</div>
+                            </div>
+                            <div class="mock-card" style="margin: 0;">
+                                <div style="font-size: 0.65rem;">🏨</div>
+                                <div class="mc-title" style="font-size: 0.62rem;">Booking ที่พัก</div>
+                                <div style="font-size: 0.5rem; color: #f59e0b; font-weight: 600;">รอเอกสาร</div>
+                            </div>
+                            <div class="mock-card" style="margin: 0;">
+                                <div style="font-size: 0.65rem;">🚄</div>
+                                <div class="mc-title" style="font-size: 0.62rem;">ตั๋ว HSR / Klook</div>
+                                <div style="font-size: 0.5rem; color: #f59e0b; font-weight: 600;">รอเอกสาร</div>
+                            </div>
+                        </div>
+                        <div class="mock-bottom-nav">
+                            <div class="mock-bnav-item"><div class="dot"></div>DAY 1</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>DAY 2</div>
+                            <div class="mock-bnav-item active"><div class="dot"></div>Docs</div>
+                            <div class="mock-bnav-item"><div class="dot"></div>Budget</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== ARCHITECTURE ===== -->
+    <section class="section-intro">
+        <h2>Technical Architecture</h2>
+        <p>โครงสร้างเทคนิค — เรียบง่ายแต่ครบ</p>
+    </section>
+
+    <div class="flow-section">
+        <h3>System Overview</h3>
+        <div class="arch-flow">
+            <div class="node highlight">HTML / CSS / JS</div>
+            <div class="arrow">→</div>
+            <div class="node">GitHub Pages</div>
+            <div class="arrow">→</div>
+            <div class="node">Firebase Realtime DB</div>
+            <div class="arrow">→</div>
+            <div class="node">Google Drive</div>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/></svg> Stack & Design Decisions</h3>
+        <div class="tags">
+            <span class="tag blue">Vanilla HTML/CSS/JS</span>
+            <span class="tag blue">GitHub Pages</span>
+            <span class="tag green">Firebase</span>
+            <span class="tag orange">localStorage</span>
+            <span class="tag purple">Google Drive</span>
+        </div>
+        <ul class="features">
+            <li><strong>Pure HTML — ไม่ใช้ framework</strong> — เปิดไว load เร็ว ไม่มี build step ไม่ต้องติดตั้ง</li>
+            <li><strong>GitHub Pages hosting</strong> — deploy ฟรี push แล้ว live ทันที</li>
+            <li><strong>Firebase Realtime Database</strong> — sync ข้อมูล budget ข้ามเครื่อง real-time</li>
+            <li><strong>localStorage fallback</strong> — ถ้าไม่มีเน็ตก็ใช้ offline ได้</li>
+            <li><strong>CSS-only bilingual toggle</strong> — ใช้ class .lang-th/.lang-en ซ่อน/แสดง span ไม่ต้อง re-render</li>
+            <li><strong>Responsive bottom nav</strong> — scroll ได้แนวนอน รองรับ Day 1-6 + Docs + Budget</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== VERSION HISTORY ===== -->
+    <section class="section-intro">
+        <h2>Iterate — 9 Versions ใน 3 สัปดาห์</h2>
+        <p>ทุก version เกิดจาก feedback จริงระหว่างเตรียมทริป</p>
+    </section>
+
+    <div class="version-timeline">
+        <div class="version-item">
+            <div class="version-badge v-purple">V1.9</div>
+            <div class="version-desc"><strong>Transit Map + Flight details</strong> — หน้าแผนที่ MRT (zoomable) + เส้นทางรายวัน, เพิ่ม PRE-GO/POST ตารางคอนโด↔DMK, ข้อมูลเที่ยวบิน SL398/SL393, ฝากกระเป๋า, EasyCard คืนเงิน, hamburger menu desktop, อัปเดต Drive links</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-purple">V1.8</div>
+            <div class="version-desc"><strong>Docs page</strong> — หน้าเอกสารรวม card-based, Google Drive integration, nav ครบทุกหน้า</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-purple">V1.7</div>
+            <div class="version-desc"><strong>Firebase Realtime Sync</strong> — cross-device data sharing, sync badge UI, localStorage fallback</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-orange">V1.6</div>
+            <div class="version-desc"><strong>Budget overview table</strong> — Fixed/Variable breakdown, category chips, auto-fill จากฟอร์ม</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-orange">V1.5</div>
+            <div class="version-desc"><strong>Bilingual toggle (TH/EN)</strong> — 300+ bilingual spans, localStorage persist — สำหรับ immigration</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-green">V1.4</div>
+            <div class="version-desc"><strong>Horizontal scroll nav</strong> + สร้าง <strong>budget.html</strong> แยกหน้า — เพิ่ม Budget Tracker</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-blue">V1.3</div>
+            <div class="version-desc">ปรับ <strong>Day 3</strong> — merge Sandiaoling เช้า + Wulai บ่ายรวมวันเดียว</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-blue">V1.2</div>
+            <div class="version-desc">เพิ่ม <strong>trip dates + leave summary</strong> — สำหรับแชร์ให้ทีมรู้วันลา</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-blue">V1.1</div>
+            <div class="version-desc">ขยายเป็น <strong>6 วัน</strong> — เพิ่ม Yangmingshan (Day 2) & Wulai (Day 3) ย้าย Sandiaoling ไป Bonus</div>
+        </div>
+        <div class="version-item">
+            <div class="version-badge v-blue">V1.0</div>
+            <div class="version-desc">เริ่มจาก <strong>แผนเที่ยว 5 วัน</strong> แบบ single-page ธรรมดา — Taipei → Sandiaoling → Kaohsiung</div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== CREATIVE PROBLEM SOLVING ===== -->
+    <section class="section-intro">
+        <h2>Creative Problem Solving</h2>
+        <p>ปัญหาที่เจอระหว่างทำ และวิธีแก้ที่คิดขึ้นมา</p>
+    </section>
+
+    <div class="creative-box">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Design Decisions ที่น่าสนใจ</h3>
+
+        <div class="creative-item">
+            <div class="ci-title">CSS-only Language Toggle (ไม่ต้อง re-render)</div>
+            <div class="ci-desc">แทนที่จะสร้าง 2 หน้าแยก (TH/EN) ก็ใช้ CSS class toggle — ฝัง &lt;span class="th"&gt; และ &lt;span class="en"&gt; คู่กันทุกจุด แล้วใช้ .lang-th .en { display: none } สลับ — กดเปลี่ยนภาษาได้ทันทีไม่ต้อง reload หน้า</div>
+        </div>
+
+        <div class="creative-item">
+            <div class="ci-title">Bottom Nav แบบ Horizontal Scroll</div>
+            <div class="ci-desc">Day 1-6 + Bonus + Docs + Budget = 9 items บนจอมือถือแสดงไม่หมด — ใช้ overflow-x: auto ให้ scroll แนวนอนได้ ซ่อน scrollbar + IntersectionObserver highlight active section อัตโนมัติ</div>
+        </div>
+
+        <div class="creative-item">
+            <div class="ci-title">Firebase + localStorage Dual Strategy</div>
+            <div class="ci-desc">Budget Tracker ต้องทำงาน offline ด้วย (เน็ตต่างประเทศอาจช้า) — ใช้ Firebase เป็น primary, localStorage เป็น fallback ถ้า Firebase ไม่ตอบ auto-switch ไปใช้ local พร้อมแสดง sync badge ให้รู้สถานะ</div>
+        </div>
+
+        <div class="creative-item">
+            <div class="ci-title">Live Event Indicator — "You Are Here"</div>
+            <div class="ci-desc">ระหว่างทริป (1-6 พ.ค.) ระบบเช็ควันที่+เวลาปัจจุบัน → auto-navigate ไป Day ที่ตรง + highlight กิจกรรมที่ควรทำตอนนี้พร้อม badge "NOW" กิจกรรมที่ผ่านแล้วแสดงสีจาง — เปิดหน้ามาเห็นทันทีว่าตอนนี้ควรอยู่ที่ไหน ไม่ต้อง scroll หาเอง</div>
+        </div>
+    </div>
+
+    <div class="insight-box">
+        <h4><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Key Insights ระหว่างทำ</h4>
+        <ul>
+            <li><strong>Mobile-First ไม่ใช่แค่ responsive:</strong> ต้องคิดตั้งแต่ต้นว่าจะใช้บนมือถือ — thumb zone, touch targets, font size ที่อ่านได้กลางแดด</li>
+            <li><strong>Single-page ≠ ดีเสมอ:</strong> guidebook เหมาะกับ single-page (scroll) แต่ budget tracker ต้องแยกหน้า เพราะมี state ที่ซับซ้อนกว่า</li>
+            <li><strong>ภาษาเดียวไม่พอ:</strong> ตอนผ่าน immigration ต้องกรอกข้อมูลเป็น EN ทันที — bilingual toggle ช่วยลด friction ได้มาก</li>
+            <li><strong>No-framework = เร็วกว่า:</strong> Pure HTML load เร็วมากบนเน็ต 3G ต่างประเทศ ไม่มี JS bundle ที่ต้องรอ download</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== RESULTS ===== -->
+    <section class="section-intro">
+        <h2>Results</h2>
+        <p>ผลลัพธ์จากการ iterate 9 versions</p>
+    </section>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <div class="num">9</div>
+            <div class="label">Versions (3 สัปดาห์)</div>
+        </div>
+        <div class="metric-card">
+            <div class="num green">4</div>
+            <div class="label">Pages (Guide + Budget + Docs + Transit)</div>
+        </div>
+        <div class="metric-card">
+            <div class="num orange">6</div>
+            <div class="label">Days Itinerary</div>
+        </div>
+        <div class="metric-card">
+            <div class="num purple">2</div>
+            <div class="label">Languages (TH / EN)</div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== LEARNINGS ===== -->
+    <section class="section-intro">
+        <h2>Learnings</h2>
+        <p>สิ่งที่ได้เรียนรู้จากโปรเจกต์นี้</p>
+    </section>
+
+    <div class="learning-card">
+        <strong>Iterate เร็ว ดีกว่า perfect ตั้งแต่แรก</strong> — เริ่มจาก V1.0 ง่ายๆ แล้ว iterate ตาม feedback จริง ดีกว่าวางแผนใหญ่ตั้งแต่ต้น ทุก version เพิ่ม 1 feature สำคัญ ไม่ทำทุกอย่างพร้อมกัน
+    </div>
+
+    <div class="learning-card">
+        <strong>Context กำหนด Design</strong> — เว็บนี้ใช้ตอนเดินทาง: จอเล็ก กลางแดด เน็ตช้า → ต้องโหลดเร็ว ตัวหนังสือใหญ่ กดง่าย contrast สูง ทุก decision เกิดจาก context ของผู้ใช้
+    </div>
+
+    <div class="learning-card">
+        <strong>Simple tech = Reliable tech</strong> — Pure HTML + CSS + JS ไม่ต้อง build ไม่ต้อง deploy pipeline ไม่ต้อง package manager Push แล้ว live ทันที มี error ก็แก้ได้เร็ว เหมาะกับ side project ที่ต้องการความเร็วและความเรียบง่าย
+    </div>
+
+    <div class="learning-card">
+        <strong>UX Copy สำคัญกว่าที่คิด</strong> — Button ที่เขียนว่า "เงิน" บน nav ดีกว่า "Budget Tracker" เพราะพื้นที่จำกัดบนมือถือ ทุก label ต้อง scan ได้ภายใน 1 วินาที
+    </div>
+
+    <div class="learning-card">
+        <strong>Design for sharing</strong> — URL เดียว แชร์ทาง LINE ให้เพื่อนร่วมทริปเปิดได้ทันที ไม่ต้องลงแอป ไม่ต้อง login — ลด barrier ให้ต่ำที่สุด คือสิ่งที่ทำให้คนใช้งานจริง
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== LIVE PREVIEW ===== -->
+    <section class="section-intro">
+        <h2>Live Preview</h2>
+        <p>ตัวอย่างหน้าจอของ Guidebook เวอร์ชันแรก (V1.8)</p>
+    </section>
+
+    <div class="browser-preview">
+        <div class="browser-frame">
+            <div class="browser-titlebar">
+                <div class="browser-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="browser-urlbar">natpakans-stack.github.io/taiwan-guidebook/</div>
+            </div>
+            <div class="browser-content">
+                <div class="browser-hero-mock">
+                    <div class="bhm-flag">🇹🇼</div>
+                    <h3>คู่มือเที่ยวไต้หวัน</h3>
+                    <p>Taiwan Travel Guidebook V1.8</p>
+                </div>
+                <div class="browser-body-mock">
+                    <div class="bbm-section">Day 1 — Taipei เมืองหลวงแห่งความอร่อย</div>
+                    <div class="bbm-card">
+                        <div class="bbm-card-title">✈️ สนามบิน Taoyuan → Taipei Main Station</div>
+                        <div class="bbm-card-desc">Airport MRT → Taipei Main Station (35 นาที, ฿160)</div>
+                        <div class="bbm-card-meta">08:00 - 10:00</div>
+                    </div>
+                    <div class="bbm-card">
+                        <div class="bbm-card-title">🏯 Jiufen Old Street + Shifen</div>
+                        <div class="bbm-card-desc">เดินเที่ยวถนนเก่า ชิมชาบัวลอย ปล่อยโคมลอย</div>
+                        <div class="bbm-card-meta">10:30 - 17:00</div>
+                    </div>
+                    <div class="bbm-card">
+                        <div class="bbm-card-title">🌃 Ximending Night Market</div>
+                        <div class="bbm-card-desc">ช้อปปิ้ง + street food ย่านวัยรุ่น Taipei</div>
+                        <div class="bbm-card-meta">18:00 - 21:00</div>
+                    </div>
+                </div>
+                <div class="browser-nav-mock">
+                    <div class="bnm-item active"><div class="bnm-dot"></div>DAY 1</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>DAY 2</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>DAY 3</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>DAY 4</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>DAY 5</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>DAY 6</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>Docs</div>
+                    <div class="bnm-item"><div class="bnm-dot"></div>Budget</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</article>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg> Built for a real trip</h2>
+    <p>โปรเจกต์นี้สร้างขึ้นเพื่อใช้งานจริงในทริปไต้หวัน 1-6 พฤษภาคม 2026 — ทุก feature เกิดจาก pain point จริง แก้ปัญหาจริง ใช้งานจริง</p>
+    <div class="stack-icons">
+        <span class="stack-icon">HTML</span>
+        <span class="stack-icon">CSS</span>
+        <span class="stack-icon">JavaScript</span>
+        <span class="stack-icon">Firebase</span>
+        <span class="stack-icon">GitHub Pages</span>
+        <span class="stack-icon">Google Drive</span>
+    </div>
+    <div class="links">
+        <a href="https://trips.tanplanet.work/taiwan" target="_blank">Live Demo</a>
+        <a href="https://github.com/natpakans-stack/taiwan-guidebook" target="_blank">GitHub Repo</a>
+    </div>
+</div>
+
+<!-- ===== BACK NAV + BACK TO TOP ===== -->
+<a class="back-nav" href="https://projects.tanplanet.info/" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 3L5 8l5 5"/></svg>
+    Projects
+</a>
+<button class="back-to-top" aria-label="กลับด้านบน" title="กลับด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10l5-5 5 5"/></svg>
+</button>
+<script>
+(function(){
+    var btn=document.querySelector('.back-to-top');
+    window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300)},{passive:true});
+})();
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ณัฐปคัลภ์ ศิริรัตน์ (Natpakan Sirirat) — Portfolio",
+      "item": "https://projects.tanplanet.info/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Taiwan Travel Guidebook",
+      "item": "https://projects.tanplanet.info/taiwan-guidebook-portfolio/"
+    }
+  ]
+}
+</script>
+</body>
+</html>
