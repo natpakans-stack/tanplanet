@@ -21,6 +21,8 @@ SYSTEM = f"""คุณคือบรรณาธิการ SEO ของเ�
 
 def file_of(url):
     host, path = re.match(r"https://([^/]+)(/.*)", url).groups()
+    if host.startswith("blog"):  # blog.tanplanet.work สร้างจาก myfolio/blog/<slug>.html (split-blog.py) → แก้ที่ต้นทาง
+        m = re.match(r"/(en/)?(.+)", path); host, path = "myfolio", "/" + (m.group(1) or "") + "blog/" + m.group(2)
     if host.startswith("myfolio"):
         p = path.strip("/")
         return MF / (p + "/index.html" if p in ("", "en") else p + ".html") if p not in ("", "en") else MF / (p and p + "/") / "index.html" if p else MF / "index.html"
@@ -68,7 +70,7 @@ if __name__ == "__main__":
         if line.startswith("["): cur = re.search(r"\] (\S+)", line).group(1)
         elif cur in ("title-long", "desc-len", "keyword-title", "keyword-desc") and line.startswith("  "):
             u = "https://" + line.strip().split(" — ")[0]
-            if u not in urls: urls.append(u)
+            if u not in urls and file_of(u) not in map(file_of, urls): urls.append(u)  # blog.* กับ myfolio/blog/* = ไฟล์เดียวกัน
     print(len(urls), "pages")
     with ThreadPoolExecutor(5) as ex:
-        for url, st, new in ex.map(work, urls): print(st, url, "|", new["title"], "|", len(new["description"]))
+        for url, st, new in ex.map(work, urls): print(st, url, "|", new["title"], "|", len(new["description"]), *(["|", new["description"]] if "--dry" in sys.argv else []))
