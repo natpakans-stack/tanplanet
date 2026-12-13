@@ -19,8 +19,10 @@ SITE = "https://myfolio.tanplanet.work"
 SLUGS = ["nocnoc-quiz-pesonlity-test", "nocnoc-box", "kollab-webapp-uxui", "ncds-app-ux-ui-design",
          "pukao-budget-spending", "jump-ui-travel-app-v2", "line-man-mart-feature-ux-research"]
 # ปกหน้าที่ย้ายมาจากบทความ Medium: รูปปกต้นฉบับ = ปกหน้า (ไม่ซ้ำในเนื้อหา) · การ์ด/sidebar ยังใช้ปกชุดเดียวกับหน้าอื่น
-HERO = {"nocnoc-quiz-pesonlity-test": ("/project/img/nocnoc-quiz/01.webp", 1600, 838, "/project/img/nocnoc-quiz/og.jpg"),
-        "nocnoc-box": ("/project/img/nocnoc-box/01.webp", 960, 502, "/project/img/nocnoc-box/og.jpg")}
+HERO = {"nocnoc-quiz-pesonlity-test": ("/project/img/nocnoc-quiz/01.webp", 1600, 838, "/project/img/nocnoc-quiz/og.jpg")}
+# หน้าที่เนื้อหาไม่บอกลูกค้าเลย: เติมประโยคต้นย่อหน้าแรก (ตาราง meta ใต้ปกถูกตัดออกทุกหน้า · ช่วงเวลาอยู่ใน ap-meta หัวบทความแล้ว)
+LEAD = {("pukao-budget-spending", "th"): "งานออกแบบ UX/UI แอปจัดการเงินสำหรับลูกค้า Krungsri",
+        ("pukao-budget-spending", "en"): "A UX/UI design for a money-management app for Krungsri customers."}
 T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev=CHEV_L + "ผลงานก่อนหน้า", next="ผลงานถัดไป" + CHEV_R, pn="ผลงานก่อนหน้าและถัดไป",
                 read="อ่าน {} นาที", view="ดูงานจริง", facts="ข้อมูลโปรเจกต์"),
      "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev=CHEV_L + "Previous project", next="Next project" + CHEV_R, pn="Previous and next project",
@@ -93,9 +95,9 @@ def build(slug, lang, info):
     keep = "".join(re.findall(pat, raw[:raw.find("</head>")], re.S))
     keep = re.sub(r'(<meta[^>]+property="og:image"[^>]*content=")[^"]*', rf"\g<1>{PROJ}/pj/covers/{slug}-{lang}-og.jpg", keep)
     keep = re.sub(r'(<meta[^>]+content=")[^"]*("[^>]+property="og:image")', rf"\g<1>{PROJ}/pj/covers/{slug}-{lang}-og.jpg\2", keep)
-    if slug in HERO:
-        keep = keep.replace(f"{PROJ}/pj/covers/{slug}-{lang}-og.jpg", SITE + HERO[slug][3])
-        keep = re.sub(r'<meta content="[^"]*" name="twitter:image"', f'<meta content="{SITE}{HERO[slug][3]}" name="twitter:image"', keep)
+    og = SITE + HERO[slug][3] if slug in HERO else f"{PROJ}/pj/covers/{slug}-{lang}-og.jpg"
+    keep = keep.replace(f"{PROJ}/pj/covers/{slug}-{lang}-og.jpg", og)
+    keep = re.sub(r'<meta content="[^"]*" name="twitter:image"', f'<meta content="{og}" name="twitter:image"', keep)  # twitter = ปกเดียวกับ og (เดิมเป็นโลโก้ Webflow)
     head += keep + "</head>"
 
     a0 = shell.find('<article class="ap"')
@@ -113,11 +115,10 @@ def build(slug, lang, info):
     src, w, h = (HERO[slug][0], HERO[slug][1], HERO[slug][2]) if slug in HERO else (f"{PROJ}/pj/covers/{slug}-{lang}.webp", 1600, 900)
     cover = f'<figure class="ap-cover"><img src="{src}" alt="" width="{w}" height="{h}" fetchpriority="high" decoding="async"></figure>'
     art = re.sub(r'<figure class="ap-cover">.*?</figure>', lambda m: cover, art, count=1, flags=re.S)
-    # เนื้อหา: ตารางข้อมูลโปรเจกต์ (table.ledger) + ปุ่มดูงาน + เนื้อหาเดิม
-    ledger = ('<div class="ledger-wrap"><table class="ledger"><thead><tr>' + "".join(f"<th>{html.escape(k)}</th>" for k, _ in facts)
-              + "</tr></thead><tbody><tr>" + "".join(f"<td>{html.escape(v)}</td>" for _, v in facts) + "</tr></tbody></table></div>")
-    viewlink = ""  # ปุ่มดูงานอยู่หัวบทความ (ตำแหน่งเดียวกับ "ดูงาน" มุมขวาบนของหน้าเดิม)
-    content = f'<div class="rich-text w-richtext ap-content">{ledger}{viewlink}{body}</div>'
+    # เนื้อหา: เนื้อหาเดิมล้วน (แทนสั่ง 13 ธ.ค. 2026: ตัดตาราง meta ลูกค้า/ประเภทงาน/ช่วงเวลา/งานที่ทำ ใต้ปกออก · ข้อมูลยังอยู่ใน JSON-LD/meta ของ head)
+    if (slug, lang) in LEAD:
+        body = re.sub(r"(</h[23]>)", lambda m: m.group(1) + f"<p>{html.escape(LEAD[slug, lang])}</p>", body, count=1)
+    content = f'<div class="rich-text w-richtext ap-content">{body}</div>'
     c0 = art.find('<div class="rich-text w-richtext ap-content">')
     c1 = art.find('<section class="ap-author"')
     art = art[:c0] + content + art[c1:]
