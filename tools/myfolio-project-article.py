@@ -9,16 +9,21 @@ import shutil
 import sys
 from pathlib import Path
 
+from icons import CHEV_L, CHEV_R, EXT
+
 ROOT = Path(__file__).resolve().parent.parent
 MF = ROOT / "tanplanet-sites/myfolio"
 SRC = ROOT / "_case-src/myfolio"
 PROJ = "http://localhost:3003" if "--local" in sys.argv else "https://projects.tanplanet.work"
 SITE = "https://myfolio.tanplanet.work"
-SLUGS = ["nocnoc-quiz-pesonlity-test", "kollab-webapp-uxui", "ncds-app-ux-ui-design",
+SLUGS = ["nocnoc-quiz-pesonlity-test", "nocnoc-box", "kollab-webapp-uxui", "ncds-app-ux-ui-design",
          "pukao-budget-spending", "jump-ui-travel-app-v2", "line-man-mart-feature-ux-research"]
-T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev="← ผลงานก่อนหน้า", next="ผลงานถัดไป →", pn="ผลงานก่อนหน้าและถัดไป",
+# ปกหน้าที่ย้ายมาจากบทความ Medium: รูปปกต้นฉบับ = ปกหน้า (ไม่ซ้ำในเนื้อหา) · การ์ด/sidebar ยังใช้ปกชุดเดียวกับหน้าอื่น
+HERO = {"nocnoc-quiz-pesonlity-test": ("/project/img/nocnoc-quiz/01.webp", 1600, 838, "/project/img/nocnoc-quiz/og.jpg"),
+        "nocnoc-box": ("/project/img/nocnoc-box/01.webp", 960, 502, "/project/img/nocnoc-box/og.jpg")}
+T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev=CHEV_L + "ผลงานก่อนหน้า", next="ผลงานถัดไป" + CHEV_R, pn="ผลงานก่อนหน้าและถัดไป",
                 read="อ่าน {} นาที", view="ดูงานจริง", facts="ข้อมูลโปรเจกต์"),
-     "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev="← Previous project", next="Next project →", pn="Previous and next project",
+     "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev=CHEV_L + "Previous project", next="Next project" + CHEV_R, pn="Previous and next project",
                 read="{} min read", view="See the work", facts="Project facts")}
 
 
@@ -88,6 +93,9 @@ def build(slug, lang, info):
     keep = "".join(re.findall(pat, raw[:raw.find("</head>")], re.S))
     keep = re.sub(r'(<meta[^>]+property="og:image"[^>]*content=")[^"]*', rf"\g<1>{PROJ}/pj/covers/{slug}-{lang}-og.jpg", keep)
     keep = re.sub(r'(<meta[^>]+content=")[^"]*("[^>]+property="og:image")', rf"\g<1>{PROJ}/pj/covers/{slug}-{lang}-og.jpg\2", keep)
+    if slug in HERO:
+        keep = keep.replace(f"{PROJ}/pj/covers/{slug}-{lang}-og.jpg", SITE + HERO[slug][3])
+        keep = re.sub(r'<meta content="[^"]*" name="twitter:image"', f'<meta content="{SITE}{HERO[slug][3]}" name="twitter:image"', keep)
     head += keep + "</head>"
 
     a0 = shell.find('<article class="ap"')
@@ -100,9 +108,10 @@ def build(slug, lang, info):
                  f'<span class="ap-tag ap-tag--ghost">{t["ghost"]}</span></div><h1 class="ap-title">{html.escape(title)}</h1>'
                  + (f'<p class="cs-sub">{html.escape(summary)}</p>' if summary else "")
                  + f'<p class="ap-meta"><span>{ic[0]}{html.escape(period)}</span><span>{ic[1]}{t["read"].format(max(1, round(words / 200)))}</span></p>'
-                 + (f'<p class="pj-view"><a class="ap-btn-all" href="{html.escape(view)}" target="_blank" rel="noopener">{t["view"]} ↗</a></p>' if view else "") + '</header>')
+                 + (f'<p class="pj-view"><a class="ap-btn-all" href="{html.escape(view)}" target="_blank" rel="noopener">{t["view"]}{EXT}</a></p>' if view else "") + '</header>')
     art = re.sub(r'<header class="ap-head">.*?</header>', lambda m: head_html, art, count=1, flags=re.S)
-    cover = f'<figure class="ap-cover"><img src="{PROJ}/pj/covers/{slug}-{lang}.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></figure>'
+    src, w, h = (HERO[slug][0], HERO[slug][1], HERO[slug][2]) if slug in HERO else (f"{PROJ}/pj/covers/{slug}-{lang}.webp", 1600, 900)
+    cover = f'<figure class="ap-cover"><img src="{src}" alt="" width="{w}" height="{h}" fetchpriority="high" decoding="async"></figure>'
     art = re.sub(r'<figure class="ap-cover">.*?</figure>', lambda m: cover, art, count=1, flags=re.S)
     # เนื้อหา: ตารางข้อมูลโปรเจกต์ (table.ledger) + ปุ่มดูงาน + เนื้อหาเดิม
     ledger = ('<div class="ledger-wrap"><table class="ledger"><thead><tr>' + "".join(f"<th>{html.escape(k)}</th>" for k, _ in facts)
@@ -135,7 +144,7 @@ def build(slug, lang, info):
     page = page.replace(' aria-current="page"', "").replace(" w--current", "").replace(' class="nav-link" aria-current="true"', ' class="nav-link"')  # หน้าผลงานเก่าบน myfolio: ไม่มีเมนูไหน active (เหมือนหน้าจริง)
     page = re.sub(r'(<a class="lang-switch" href=")[^"]*', rf'\g<1>{"/project/" if en else "/en/project/"}{slug}', page)
     # หน้านี้ใช้คอมโพเนนต์กลาง (ตาราง ledger ฯลฯ)
-    page = page.replace("</head>", "<style>.pj-view{margin:20px 0 0}</style></head>", 1)
+    page = page.replace("</head>", "<style>.pj-view{margin:20px 0 0}.pj-view .ap-btn-all{gap:8px}</style></head>", 1)
     if "components.css" not in page:
         page = page.replace("</head>", '<link rel="stylesheet" href="/components.css?v=22"/></head>', 1)
     # ลิงก์บทความที่ติดมากับเปลือกหน้าบล็อก (./<slug>.html) ชี้ผิดโฟลเดอร์เมื่ออยู่ใน /project/ → ชี้ /blog/<slug>

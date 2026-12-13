@@ -13,6 +13,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from icons import CHEV_L, CHEV_R
+
 ROOT = Path(__file__).resolve().parent.parent
 MF = ROOT / "tanplanet-sites/myfolio"
 SRC = ROOT / "_case-src"
@@ -130,8 +132,8 @@ def thumb_html(c, n, lang="th", R="../"):
 
 
 EN_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-UI = {"th": dict(ghost="ผลงาน", prev="← ผลงานก่อนหน้า", next="ผลงานถัดไป →", pn="ผลงานก่อนหน้าและถัดไป", latest="ผลงานล่าสุด", read="อ่าน {} นาที"),
-      "en": dict(ghost="Projects", prev="← Previous project", next="Next project →", pn="Previous and next project", latest="Latest projects", read="{} min read")}
+UI = {"th": dict(ghost="ผลงาน", prev=CHEV_L + "ผลงานก่อนหน้า", next="ผลงานถัดไป" + CHEV_R, pn="ผลงานก่อนหน้าและถัดไป", latest="ผลงานล่าสุด", read="อ่าน {} นาที"),
+      "en": dict(ghost="Projects", prev=CHEV_L + "Previous project", next="Next project" + CHEV_R, pn="Previous and next project", latest="Latest projects", read="{} min read")}
 
 
 def en_title(slug, fallback):

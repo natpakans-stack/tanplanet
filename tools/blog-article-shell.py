@@ -9,6 +9,8 @@
 import datetime, html, re
 from pathlib import Path
 
+from icons import CHEV_L, CHEV_R
+
 BLOG = Path(__file__).resolve().parent.parent / "tanplanet-sites/myfolio/blog"
 SITE = "https://myfolio.tanplanet.work"
 AVATAR = "../_ext/cdn.prod.website-files.com/608d62778637273e1880cb8d/688f5899cad39483c4e11c49_Profile_Webflow.webp"
@@ -87,8 +89,8 @@ def convert(p, posts):
     i = [o["slug"] for o in posts].index(me["slug"])
     nxt, prv = (posts[i - 1], posts[(i + 1) % len(posts)]) if len(posts) > 1 else (None, None)  # วนรอบ — มีก่อน/ถัดไปครบ 2 อันเสมอ
     pn = ('<nav class="ap-pn" aria-label="บทความก่อนหน้าและถัดไป">' +
-          (f'<a href="./{prv["slug"]}" class="ap-pn-item ap-pn-prev"><span class="ap-pn-label">← บทความก่อนหน้า</span><span class="ap-pn-title">{esc(prv["title"])}</span></a>' if prv else '<span class="ap-pn-item" aria-hidden="true"></span>') +
-          (f'<a href="./{nxt["slug"]}" class="ap-pn-item ap-pn-next"><span class="ap-pn-label">บทความถัดไป →</span><span class="ap-pn-title">{esc(nxt["title"])}</span></a>' if nxt else "") +
+          (f'<a href="./{prv["slug"]}" class="ap-pn-item ap-pn-prev"><span class="ap-pn-label">{CHEV_L}บทความก่อนหน้า</span><span class="ap-pn-title">{esc(prv["title"])}</span></a>' if prv else '<span class="ap-pn-item" aria-hidden="true"></span>') +
+          (f'<a href="./{nxt["slug"]}" class="ap-pn-item ap-pn-next"><span class="ap-pn-label">บทความถัดไป{CHEV_R}</span><span class="ap-pn-title">{esc(nxt["title"])}</span></a>' if nxt else "") +
           "</nav>") if (prv or nxt) else ""
 
     # ยึดหน้าผลงาน: ท้ายบทความมีแค่ผู้เขียน + ก่อนหน้า/ถัดไป · ไม่มีส่วน "อ่านเพิ่มเติม" (ผู้ใช้ 29 พ.ย. 2026)
