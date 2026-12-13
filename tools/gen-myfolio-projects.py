@@ -100,7 +100,7 @@ def body(lang, cs):
 </div>
 <div class="pj-empty" hidden><span class="pj-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg></span><p class="pj-empty-t">{t["empty_t"]}</p><p>{t["empty_p"]}</p></div>
 </div></div>
-<link rel="stylesheet" href="{pre}pj/projects.css?v=7"/><script src="{pre}pj/projects.js?v=7" defer></script>
+<link rel="stylesheet" href="{pre}pj/projects.css?v=11"/><script src="{pre}pj/projects.js?v=7" defer></script>
 '''
 
 

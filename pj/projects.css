@@ -94,8 +94,29 @@
 .pj-grid.is-list .card-visual.has-cover { aspect-ratio: auto; }
 /* มุมมองรายการ + ปก: ปกคง 16:9 ชิดบน ไม่ยืดตามความสูงการ์ด (เดิมถูก crop) */
 .pj-grid.is-list .card-visual.has-cover { width: 280px; height: auto; min-height: 0; aspect-ratio: 16 / 9; align-self: flex-start; margin: 16px 0 16px 16px; border-radius: 10px; }
+/* มือถือ: รายการ = ลิสต์เรียบมีเส้นคั่น (ไม่ใช่การ์ดกรอบ) รูปย่อซ้าย ชื่อขวา ลูกศรท้าย */
 @media (max-width: 640px) {
-  .pj-grid.is-list .card { flex-wrap: wrap; }
-  .pj-grid.is-list .card-visual.has-cover { width: calc(100% - 32px); margin: 16px 16px 0; }
+  .pj-grid.is-list { gap: 0; border-top: 1px solid var(--tp-border); }
+  .pj-grid.is-list .card { flex-wrap: nowrap; align-items: center; gap: 14px; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--tp-border); border-radius: 0; overflow: visible; }
+  .pj-grid.is-list .card:hover { transform: none; box-shadow: none; }
+  .pj-grid.is-list .card::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-top: 1.5px solid var(--tp-text-3); border-right: 1.5px solid var(--tp-text-3); transform: rotate(45deg); }
+  .pj-grid.is-list .card-visual { width: 72px; height: 72px; min-height: 0; margin: 0; border-radius: 12px; align-self: center; }
+  .pj-grid.is-list .card-visual.has-cover { width: 128px; height: auto; aspect-ratio: 16 / 9; margin: 0; border-radius: 10px; }  /* ปกเต็มรูป ไม่ crop */
+  .pj-grid.is-list .card.is-new .badge-new { display: none; }
+  .pj-grid.is-list .card-body { padding: 0; min-width: 0; }
+  .pj-grid.is-list .card-type { font-size: 11px; line-height: 1.4; margin: 0; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pj-grid.is-list .card h3 { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 3px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 .pj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* หัวข้อ h2 สำหรับ screen reader (ลำดับหัวข้อ h1 → h2 → h3) */
+/* มือถือ: ตาราง = 2 คอลัมน์ ปกเต็มรูป 16:9 (ไม่ crop) + หมวด + ชื่อ · คำอธิบาย/แท็ก/ท้ายการ์ดอ่านในหน้า case study */
+@media (max-width: 640px) {
+  .pj-grid:not(.is-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pj-grid:not(.is-list) .card { border-radius: 12px; }
+  .pj-grid:not(.is-list) .card-visual:not(.has-cover) { height: auto; aspect-ratio: 16 / 9; }
+  .pj-grid:not(.is-list) .card-visual .icon svg { width: 32px; height: 32px; }
+  .pj-grid:not(.is-list) .badge-new { top: 6px; right: 6px; padding: 2px 7px; font-size: 9px; }
+  .pj-grid:not(.is-list) .card-body { padding: 10px 12px 12px; }
+  .pj-grid:not(.is-list) .card-type { margin-bottom: 4px; font-size: 10px; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pj-grid:not(.is-list) .card h3 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pj-grid:not(.is-list) .card p, .pj-grid:not(.is-list) .card-tags, .pj-grid:not(.is-list) .card-footer, .pj-grid:not(.is-list) .card-match { display: none; }
+}
