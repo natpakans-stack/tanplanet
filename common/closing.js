@@ -9,3 +9,8 @@ document.querySelectorAll('.closing').forEach(function (el) {
     links.insertAdjacentHTML('beforeend', '<a href="https://projects.tanplanet.work/">&#8592; กลับหน้ารวมโปรเจกต์</a>');
   }
 });
+// ตาราง ledger บนมือถือ: ใส่ชื่อคอลัมน์ให้แต่ละช่อง (CSS โชว์เป็นหัวข้อเล็กตอนเรียงแถวเป็นการ์ด)
+document.querySelectorAll('table.ledger').forEach(function (t) {
+  var h = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+  t.querySelectorAll('tbody tr').forEach(function (tr) { [].forEach.call(tr.children, function (td, i) { if (h[i]) td.setAttribute('data-label', h[i]); }); });
+});
