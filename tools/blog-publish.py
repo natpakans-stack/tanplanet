@@ -260,7 +260,8 @@ def relink():
                 for n, p in enumerate([p for p in local if p is not me][:5], 1)) + "</ol>"
             t = re.sub(r'<ol class="ap-rank">.*?</ol>', lambda m: rank, t, count=1, flags=re.S)
             i = posts.index(me); nxt, prv = posts[i - 1], posts[(i + 1) % len(posts)]  # ถัดไป = ใหม่กว่า · ก่อนหน้า = เก่ากว่า (วนรอบ)
-            lab = ("← บทความก่อนหน้า", "บทความถัดไป →") if lang == "th" else ("← Previous article", "Next article →")
+            from icons import CHEV_L, CHEV_R
+            lab = (CHEV_L + "บทความก่อนหน้า", "บทความถัดไป" + CHEV_R) if lang == "th" else (CHEV_L + "Previous article", "Next article" + CHEV_R)
             a = lambda p, k, l: (f'<a href="{"./" + p["href"] if p["local"] else p["href"]}"{"" if p["local"] else " target=\"_blank\" rel=\"noopener\""} class="ap-pn-item ap-pn-{k}"><span class="ap-pn-label">{l}</span><span class="ap-pn-title">{p["title"]}</span></a>')
             t = re.sub(r'(<nav class="ap-pn"[^>]*>).*?</nav>', lambda m: m.group(1) + a(prv, "prev", lab[0]) + a(nxt, "next", lab[1]) + "</nav>", t, count=1, flags=re.S)
             f.write_text(t)

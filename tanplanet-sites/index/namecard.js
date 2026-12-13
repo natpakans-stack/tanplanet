@@ -7,7 +7,7 @@
   if (!links || !social || !window.fetch) return;
 
   var ICONS = { globe: "myfolio.tanplanet", projects: "projects.tanplanet", blog: "blog.tanplanet", map: "trips.tanplanet",
-    bookmark: "shorturl.at", mail: "mailto:", instagram: "instagram.com", facebook: "facebook.com", linkedin: "linkedin.com", medium: "medium.com/@", calendar: "cal.com" };
+    bookmark: "/project/nocnoc", mail: "mailto:", instagram: "instagram.com", facebook: "facebook.com", linkedin: "linkedin.com", medium: "medium.com/@", calendar: "cal.com" };
   var TONE = { lavender: "#cdc8e1", lime: "#e0f27a", pink: "#edafb8", amber: "#ffe29e", sky: "#bfe0f5", mint: "#bfe8d2" };
   var svg = {};
   Object.keys(ICONS).forEach(function (k) {
