@@ -242,3 +242,17 @@ body:has(.w-nav-button.w--open) .back-to-top { display: none; }
 .pj-pg.on { background: var(--tp-text); border-color: var(--tp-text); color: var(--tp-on-brand); }
 .pj-pg:disabled { opacity: .35; cursor: default; }
 .pj-pg-nav { font-size: 18px; }
+/* มือถือ: ledger 4 คอลัมน์บีบจนตัวหนังสือแตกทีละคำ → เรียงแต่ละแถวเป็นการ์ด ช่องแรก = หัวการ์ด ช่องอื่นมีชื่อคอลัมน์ (data-label จาก closing.js) · คำพูดเล็กลง */
+@media (max-width: 640px) {
+  :is(.cs, .tp-doc) table.ledger, :is(.cs, .tp-doc) table.ledger tbody, :is(.cs, .tp-doc) table.ledger tr, :is(.cs, .tp-doc) table.ledger td { display: block; width: auto; }
+  :is(.cs, .tp-doc) table.ledger thead { display: none; }
+  :is(.cs, .tp-doc) table.ledger tr { padding: 14px 16px; margin-bottom: 10px; border: 1px solid var(--tp-border); border-radius: 14px; }
+  :is(.cs, .tp-doc) table.ledger tr[data-picked] { background: var(--tp-surface-2); border-color: var(--tp-border-strong); }
+  :is(.cs, .tp-doc) table.ledger tr[data-picked] > td { background: none; }
+  :is(.cs, .tp-doc) table.ledger td { padding: 0; border: 0; font-size: 15px; }
+  :is(.cs, .tp-doc) table.ledger td:first-child { margin-bottom: 4px; font-size: 16px; }
+  :is(.cs, .tp-doc) table.ledger td + td { margin-top: 10px; }
+  :is(.cs, .tp-doc) table.ledger td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 500; color: var(--tp-text-4); }
+  :is(.cs, .tp-doc) .quote-block { max-width: 100%; padding: 12px 16px; border-radius: 18px 18px 18px 6px; }
+  :is(.cs, .tp-doc) .quote-block p { font-size: 16px; line-height: 1.6; font-weight: 500; }
+}
