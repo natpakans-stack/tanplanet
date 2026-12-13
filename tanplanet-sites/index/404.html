@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>404 — หลงอวกาศ · tanplanet</title>
+<link rel="icon" href="/_ext/framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk__width=720_height=720.png" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #121212; color: #fafafa; overflow: hidden;
+    font-family: "DM Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+    display: grid; place-items: center; text-align: center; padding: 24px;
+  }
+  /* ฉากอวกาศให้เข้าชุดหน้าแรก (CSS ล้วน) — ดาวสองชั้นกระพริบเบา ๆ + แสงดาวเคราะห์ฟุ้งไม่มีขอบแข็ง */
+  .sky, .sky::after { position: fixed; inset: 0; pointer-events: none; }
+  .sky { background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff9 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 12%, #fff7 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 72%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 82%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 58%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 30%, #fff5 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 62%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 56% 8%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 44%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 86%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 40%, #fff4 50%, transparent 51%),
+      radial-gradient(1px 1px at 38% 6%, #fff6 50%, transparent 51%); }
+  .sky::after { content: ""; background-image:
+      radial-gradient(1px 1px at 18% 70%, #fff8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 72% 24%, #fff9 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 90%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 34%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 4% 26%, #fff7 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 56%, #fff6 50%, transparent 51%);
+    animation: twinkle 5s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+  .planet { position: fixed; width: max(72vmin, 560px); aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -56%;
+    border-radius: 50%; pointer-events: none; filter: blur(28px);
+    background:
+      radial-gradient(circle at 50% 50%, #000 52%, transparent 71%),
+      radial-gradient(120% 90% at 30% 10%, #7a45a0cc, #3d2a7a66 45%, transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+            mask-image: linear-gradient(to bottom, #000 35%, transparent 92%); }
+  /* เอฟเฟกต์: ฉากขยับตามเมาส์ (parallax) · ดาวตก · แสงดาวเคราะห์หมุนช้า ๆ */
+  .sky { transform: translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px)); transition: transform .6s ease-out; }
+  .sky::after { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -14px)); }
+  .planet { transform: translate(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 18px)) rotate(var(--rot, 0deg));
+    transition: transform .8s ease-out; animation: spin 40s linear infinite; }
+  @keyframes spin { to { --rot: 360deg; } }
+  @property --rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  main { transform: translate(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 6px)); transition: transform .6s ease-out; }
+  .glow { position: fixed; inset: auto 0 0; height: 70vh; pointer-events: none;
+    background: radial-gradient(120% 100% at 50% 100%, #6b3fa0aa 0%, #3d2a7a55 35%, transparent 70%); }
+  /* ดาวตก: หมุนแล้วเลื่อนตามแกนของเส้นเอง (transform ตัวเดียว ลำดับ rotate→translate) หัวสว่างอยู่ด้านหน้า */
+  .star { position: fixed; top: 4%; left: 95%; width: 160px; height: 1.5px; pointer-events: none; opacity: 0;
+    transform-origin: 0 50%; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff55 60%, #fff);
+    animation: shoot 8s cubic-bezier(.4, 0, .8, .6) 2s infinite; }
+  .star::after { content: ""; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px #c9b8ffaa; }
+  .star.b { top: 4%; left: 40%; --a: 150deg; animation-delay: 6s; animation-duration: 11s; }
+  @keyframes shoot {
+    0% { opacity: 0; transform: rotate(var(--a, 145deg)) translateX(0); }
+    3% { opacity: 1; }
+    11% { opacity: 0; transform: rotate(var(--a, 145deg)) translateX(520px); }
+    100% { opacity: 0; transform: rotate(var(--a, 145deg)) translateX(520px); } }
+  main { position: relative; max-width: 520px; }
+  .code { display: flex; align-items: center; justify-content: center; gap: .04em;
+    font: 600 clamp(120px, 22vw, 240px)/1 "DM Sans", sans-serif; letter-spacing: -.04em; color: #fafafa;
+    text-shadow: 0 0 60px #8b5cf655; }
+  .head { width: .92em; height: .92em; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 10px 30px #8b5cf666); }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-6deg); } }
+  h1 { font-family: "IBM Plex Sans Thai", "DM Sans", sans-serif; font-weight: 600; font-size: clamp(28px, 6vw, 40px); line-height: 1.25; margin-top: 18px; }
+  p { color: #fafafa99; font-size: 16px; line-height: 1.6; margin-top: 12px; font-family: "IBM Plex Sans Thai", "DM Sans", sans-serif; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  a { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 16px;
+    font: 600 15px/1 "IBM Plex Sans Thai", "DM Sans", sans-serif; text-decoration: none; transition: transform .15s; }
+  a:hover { transform: translateY(-2px); }
+  a:focus-visible { outline: 2px solid #c9b8ff; outline-offset: 3px; }
+  .primary { background: #fafafa; color: #121212; }
+  .ghost { background: #232323; color: #fafafa; }
+  svg { width: 18px; height: 18px; flex: none; }
+  @media (prefers-reduced-motion: reduce) { .head, .sky::after, .planet, .star { animation: none; } .star { display: none; } .sky, .planet, main { transition: none; transform: none; } a { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="planet" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="star" aria-hidden="true"></div><div class="star b" aria-hidden="true"></div>
+  <main>
+    <div class="code" aria-label="404"><span aria-hidden="true">4</span><img class="head" src="/_ext/framerusercontent.com/images/c0z2TLP8Vruh4UchIrSxQOCMIk__width=720_height=720.png" alt="" /><span aria-hidden="true">4</span></div>
+    <h1>หน้านี้หลงไปนอกวงโคจร</h1>
+    <p>ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว<br />ลองกลับไปตั้งหลักที่หน้าแรกกันก่อน</p>
+    <div class="actions">
+      <a class="primary" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        กลับหน้าแรก
+      </a>
+      <a class="ghost" href="https://blog.tanplanet.work/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>
+        อ่านบล็อก
+      </a>
+    </div>
+  </main>
+  <script>
+    // ponytail: parallax เบา ๆ ตามเมาส์ ไม่มีบนจอสัมผัส
+    if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches)
+      addEventListener("pointermove", (e) => {
+        document.body.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+        document.body.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+      });
+  </script>
+</body>
+</html>

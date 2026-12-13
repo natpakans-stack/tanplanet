@@ -59,6 +59,20 @@
   .fh-cta { flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; }
   .fh-btn { justify-content: center; min-width: 200px; height: 46px; font-size: 15px; }
 }
+/* จอกลาง 768–1199 (แท็บเล็ต/หน้าต่างย่อ): การ์ดตามสเกล vw แต่หัวข้อ/ปุ่มไม่หดตาม → ใบด้านในทับข้อความ
+   เหลือ 6 ใบ ชิดขอบซ้าย-ขวา (โผล่บางส่วนจากขอบ) เรียงเป็นแถวตั้ง ให้กลางจอว่างทั้งหมด (ผู้ใช้แจ้ง 12 ธ.ค. 2026) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .fh-card { width: 14vw; }
+  .fh-card:nth-child(2), .fh-card:nth-child(3), .fh-card:nth-child(4), .fh-card:nth-child(7) { display: none; }
+  .fh-card:nth-child(1) { left: -3%; top: 10%; }
+  .fh-card:nth-child(5) { left: -1%; top: 40%; }
+  .fh-card:nth-child(6) { left: -4%; top: 69%; }
+  .fh-card:nth-child(8) { left: 87%; top: 7%; }
+  .fh-card:nth-child(10) { left: 86%; top: 37%; }
+  .fh-card:nth-child(9) { left: 88%; top: 66%; }
+  .fh-card b { font-size: 12px; padding: 8px 10px 0; }
+  .fh-card span { font-size: 10px; padding: 2px 10px 10px; }
+}
 @media (prefers-reduced-motion: reduce) { .fh { height: 100vh; } }
 
 /* section Projects บนหน้าแรก — การ์ดดึงงานจาก projects.tanplanet.work ใช้ thumbnail เต็มกว้างแทนไอคอนแอป */

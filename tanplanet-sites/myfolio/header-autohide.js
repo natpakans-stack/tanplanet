@@ -44,8 +44,8 @@ window.TP_CMS = location.hostname === "localhost" ? "http://localhost:4100" : "h
   var css = document.createElement("style");
   css.textContent =
     /* ปุ่มขวาของ navbar ชุดเดียวกัน: แคปซูลสูง 36 · ตัว 13/600 · ภาษา = ขอบบาง · Resume = ปุ่มหลักพื้นเข้ม */
-    ".lang-switch{box-sizing:border-box;display:inline-flex;align-items:center;gap:2px;height:36px;margin-right:8px;padding:3px;border:1px solid var(--tp-border,#ececec);border-radius:999px;text-decoration:none;font:600 13px/1 var(--tp-font,Inter,sans-serif)}" +
-    ".lang-switch span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;color:var(--tp-text-3,#6b6b6b)}" +
+    ".lang-switch{box-sizing:border-box;display:inline-flex;align-items:center;gap:0;height:36px;margin-right:8px;padding:0;box-shadow:inset 0 0 0 1px var(--tp-border,#ececec);border-radius:999px;text-decoration:none;font:600 13px/1 var(--tp-font,Inter,sans-serif)}" +
+    ".lang-switch span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;color:var(--tp-text-3,#6b6b6b)}" +
     ".lang-switch span.on{background:var(--tp-text,#1f1f1f);color:var(--tp-on-brand,#fff)}" +
     ".lang-switch:hover span:not(.on){color:var(--tp-text,#1f1f1f)}" +
     ".lang-switch:focus-visible,.header .link-header-wrapper .link-primary:focus-visible{outline:2px solid var(--tp-brand,#db2777);outline-offset:2px}" +
@@ -239,3 +239,29 @@ document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("a[data-channel]");
   if (a) window.tpEvent("ch_" + a.dataset.channel);
 });
+
+/* ตอนออกจากหน้า: ความลึกที่เลื่อนถึง (%) + จุดที่กด ≤ 20 จุด (ตำแหน่งเป็น % ของทั้งหน้า + ข้อความปุ่ม/ลิงก์สั้น ๆ)
+   ส่งครั้งเดียวตอนซ่อนหน้า (pagehide / แท็บถูกซ่อน) — api ตัดค่าที่ขอบเอง (track-payload.ts) · ไม่เก็บค่าที่พิมพ์ในฟอร์ม
+   ponytail: ก่อนหน้านี้ api/หน้ารายงานรอรับอยู่ แต่ไม่มีตัวส่ง → "ความลึกการเลื่อน/จุดที่คนกด" ว่างตลอด (พบ 13 ธ.ค. 2026) */
+(function () {
+  if (!window.TP_CMS || !navigator.sendBeacon) return;
+  var maxPct = 0, clicks = [], sent = false;
+  function pct() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    return h <= 0 ? 100 : Math.min(100, (scrollY / h) * 100);
+  }
+  addEventListener("scroll", function () { var p = pct(); if (p > maxPct) maxPct = p; }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (clicks.length >= 20) return;
+    var w = document.documentElement.scrollWidth || innerWidth, h = document.documentElement.scrollHeight || innerHeight;
+    var t = e.target.closest && e.target.closest("a,button,[role=button]");
+    clicks.push({ x: Math.round((e.pageX / w) * 1000) / 10, y: Math.round((e.pageY / h) * 1000) / 10, label: t ? (t.getAttribute("aria-label") || t.textContent || "").trim().slice(0, 40) : null });
+  }, true);
+  function leave() {
+    if (sent) return; sent = true;
+    var p = pct(); if (p > maxPct) maxPct = p;
+    navigator.sendBeacon(window.TP_CMS + "/api/track", JSON.stringify({ type: "leave", path: location.pathname, depth: Math.round(maxPct * 10) / 10, clicks: clicks }));
+  }
+  addEventListener("pagehide", leave);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") leave(); });
+})();
