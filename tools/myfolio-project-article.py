@@ -20,9 +20,9 @@ SLUGS = ["nocnoc-quiz-pesonlity-test", "nocnoc-box", "kollab-webapp-uxui", "ncds
          "pukao-budget-spending", "jump-ui-travel-app-v2", "line-man-mart-feature-ux-research"]
 # ปกหน้าที่ย้ายมาจากบทความ Medium: รูปปกต้นฉบับ = ปกหน้า (ไม่ซ้ำในเนื้อหา) · การ์ด/sidebar ยังใช้ปกชุดเดียวกับหน้าอื่น
 HERO = {"nocnoc-quiz-pesonlity-test": ("/project/img/nocnoc-quiz/01.webp", 1600, 838, "/project/img/nocnoc-quiz/og.jpg")}
-# หน้าที่เนื้อหาไม่บอกลูกค้าเลย: เติมประโยคต้นย่อหน้าแรก (ตาราง meta ใต้ปกถูกตัดออกทุกหน้า · ช่วงเวลาอยู่ใน ap-meta หัวบทความแล้ว)
-LEAD = {("pukao-budget-spending", "th"): "งานออกแบบ UX/UI แอปจัดการเงินสำหรับลูกค้า Krungsri",
-        ("pukao-budget-spending", "en"): "A UX/UI design for a money-management app for Krungsri customers."}
+# หน้าที่เนื้อหาไม่บอกลูกค้าเลย / ต้องบอกบริบทงาน (Pukao = assignment ไม่ใช่งานลูกค้า · แทนยืนยัน 13 ธ.ค. 2026): เติมประโยคต้นย่อหน้าแรก (ตาราง meta ใต้ปกถูกตัดออกทุกหน้า · ช่วงเวลาอยู่ใน ap-meta หัวบทความแล้ว)
+LEAD = {("pukao-budget-spending", "th"): "งานนี้เป็น design assignment สมัยผมเพิ่งเรียนจบ เป็นคอนเซ็ปต์แอปจัดการเงินสำหรับ Krungsri เน้นการคิดคอนเซ็ปต์และออกแบบ UX/UI ไม่ใช่งานที่เปิดใช้จริง",
+        ("pukao-budget-spending", "en"): "This was a design assignment from just after I graduated, a money-management app concept for Krungsri, focused on concept thinking and UX/UI. It was not a shipped product."}
 T = {"th": dict(cat="ผลงาน", ghost="UX/UI", latest="ผลงานอื่น ๆ", prev=CHEV_L + "ผลงานก่อนหน้า", next="ผลงานถัดไป" + CHEV_R, pn="ผลงานก่อนหน้าและถัดไป",
                 read="อ่าน {} นาที", view="ดูงานจริง", facts="ข้อมูลโปรเจกต์"),
      "en": dict(cat="Projects", ghost="UX/UI", latest="More projects", prev=CHEV_L + "Previous project", next="Next project" + CHEV_R, pn="Previous and next project",
