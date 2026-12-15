@@ -237,7 +237,23 @@
   .mc-keys li > :first-child { overflow-wrap: anywhere; }
   .mc-keys li > :last-child { justify-self: end; }
   .mc-md { display: grid; gap: var(--rf-space-100); line-height: 1.65; }
-  .mc-md h2, .mc-md h3, .mc-md h4 { margin: var(--rf-space-200) 0 0; font: var(--rf-font-heading-xsmall); }
+  /* ลำดับชั้น: หัวข้อในไฟล์ต้องใหญ่กว่าเนื้อหา (เดิมทุกระดับเป็น xsmall = เล็กกว่าเนื้อหา) · หัว ## มีเส้นคั่นแบ่งตอน */
+  .mc-md { font: var(--rf-font-body-medium); line-height: 1.65; }
+  .mc-md h2 { margin: var(--rf-space-300) 0 0; font: var(--rf-font-heading-medium); }
+  .mc-md h3 { margin: var(--rf-space-300) 0 0; padding-top: var(--rf-space-200); border-top: 1px solid var(--rf-border); font: var(--rf-font-heading-small); }
+  .mc-md h4 { margin: var(--rf-space-200) 0 0; font: var(--rf-font-heading-xsmall); }
+  .mc-md > h3:first-child { padding-top: 0; border-top: 0; }
+  /* ความจำโค้ช: แบ่งเดือน · วันที่คอลัมน์ซ้าย · หัวข้อตัวหนา + เนื้อหาสีรอง */
+  .mc-menu-sub { display: inline-flex; align-items: center; gap: var(--rf-space-050); color: var(--rf-text-subtle); font: var(--rf-font-body-small); }
+  .mc-mem__tools { display: grid; gap: var(--rf-space-150); }
+  @media (min-width: 640px) { .mc-mem__tools { grid-template-columns: minmax(0, 1fr) 14rem; align-items: start; } }
+  .mc-mem__pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rf-space-150); padding-top: var(--rf-space-150); border-top: 1px solid var(--rf-border); }
+  .mc-mem__month { margin: 0 0 var(--rf-space-100); font: var(--rf-font-heading-small); }
+  .mc-mem__list { list-style: none; margin: 0; padding: 0; }
+  .mc-mem__list li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--rf-space-150); padding-block: var(--rf-space-150); border-top: 1px solid var(--rf-border); }
+  .mc-mem__list li > :first-child { padding-top: 3px; font-variant-numeric: tabular-nums; }
+  .mc-mem__head { margin: 0; font: var(--rf-font-body-medium); font-weight: 600; color: var(--rf-text); }
+  .mc-mem__text { margin: var(--rf-space-025) 0 0; font: var(--rf-font-body-medium); line-height: 1.6; color: var(--rf-text-subtle); overflow-wrap: anywhere; }
   .mc-md > :first-child { margin-top: 0; }
   .mc-md p, .mc-md ul { margin: 0; } .mc-md ul { padding-inline-start: var(--rf-space-250); display: grid; gap: var(--rf-space-050); }
   .mc-md__note { font: var(--rf-font-body-small); color: var(--rf-text-subtle); }
