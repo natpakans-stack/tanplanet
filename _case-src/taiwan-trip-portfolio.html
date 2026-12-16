@@ -1603,38 +1603,22 @@
         <p>ปัญหาที่เจอระหว่างทำ และวิธีแก้ที่คิดขึ้นมา</p>
     </section>
 
-    <div class="creative-box">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Design Decisions ที่น่าสนใจ</h3>
+    <h3>Design Decisions ที่น่าสนใจ</h3>
+    <ul class="plain">
+      <li><span><b>CSS-only Language Toggle (ไม่ต้อง re-render)</b> — แทนที่จะสร้าง 2 หน้าแยก (TH/EN) ก็ใช้ CSS class toggle — ฝัง &lt;span class="th"&gt; และ &lt;span class="en"&gt; คู่กันทุกจุด แล้วใช้ .lang-th .en { display: none } สลับ — กดเปลี่ยนภาษาได้ทันทีไม่ต้อง reload หน้า</span></li>
+      <li><span><b>Bottom Nav แบบ Horizontal Scroll</b> — Day 1-6 + Bonus + Docs + Budget = 9 items บนจอมือถือแสดงไม่หมด — ใช้ overflow-x: auto ให้ scroll แนวนอนได้ ซ่อน scrollbar + IntersectionObserver highlight active section อัตโนมัติ</span></li>
+      <li><span><b>Firebase + localStorage Dual Strategy</b> — Budget Tracker ต้องทำงาน offline ด้วย (เน็ตต่างประเทศอาจช้า) — ใช้ Firebase เป็น primary, localStorage เป็น fallback ถ้า Firebase ไม่ตอบ auto-switch ไปใช้ local พร้อมแสดง sync badge ให้รู้สถานะ</span></li>
+      <li><span><b>Live Event Indicator — "You Are Here"</b> — ระหว่างทริป (1-6 พ.ค.) ระบบเช็ควันที่+เวลาปัจจุบัน → auto-navigate ไป Day ที่ตรง + highlight กิจกรรมที่ควรทำตอนนี้พร้อม badge "NOW" กิจกรรมที่ผ่านแล้วแสดงสีจาง — เปิดหน้ามาเห็นทันทีว่าตอนนี้ควรอยู่ที่ไหน ไม่ต้อง scroll หาเอง</span></li>
+    </ul>
 
-        <div class="creative-item">
-            <div class="ci-title">CSS-only Language Toggle (ไม่ต้อง re-render)</div>
-            <div class="ci-desc">แทนที่จะสร้าง 2 หน้าแยก (TH/EN) ก็ใช้ CSS class toggle — ฝัง &lt;span class="th"&gt; และ &lt;span class="en"&gt; คู่กันทุกจุด แล้วใช้ .lang-th .en { display: none } สลับ — กดเปลี่ยนภาษาได้ทันทีไม่ต้อง reload หน้า</div>
-        </div>
-
-        <div class="creative-item">
-            <div class="ci-title">Bottom Nav แบบ Horizontal Scroll</div>
-            <div class="ci-desc">Day 1-6 + Bonus + Docs + Budget = 9 items บนจอมือถือแสดงไม่หมด — ใช้ overflow-x: auto ให้ scroll แนวนอนได้ ซ่อน scrollbar + IntersectionObserver highlight active section อัตโนมัติ</div>
-        </div>
-
-        <div class="creative-item">
-            <div class="ci-title">Firebase + localStorage Dual Strategy</div>
-            <div class="ci-desc">Budget Tracker ต้องทำงาน offline ด้วย (เน็ตต่างประเทศอาจช้า) — ใช้ Firebase เป็น primary, localStorage เป็น fallback ถ้า Firebase ไม่ตอบ auto-switch ไปใช้ local พร้อมแสดง sync badge ให้รู้สถานะ</div>
-        </div>
-
-        <div class="creative-item">
-            <div class="ci-title">Live Event Indicator — "You Are Here"</div>
-            <div class="ci-desc">ระหว่างทริป (1-6 พ.ค.) ระบบเช็ควันที่+เวลาปัจจุบัน → auto-navigate ไป Day ที่ตรง + highlight กิจกรรมที่ควรทำตอนนี้พร้อม badge "NOW" กิจกรรมที่ผ่านแล้วแสดงสีจาง — เปิดหน้ามาเห็นทันทีว่าตอนนี้ควรอยู่ที่ไหน ไม่ต้อง scroll หาเอง</div>
-        </div>
-    </div>
-
-    <div class="insight-box">
-        <h4><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Key Insights ระหว่างทำ</h4>
-        <ul>
-            <li><strong>Mobile-First ไม่ใช่แค่ responsive:</strong> ต้องคิดตั้งแต่ต้นว่าจะใช้บนมือถือ — thumb zone, touch targets, font size ที่อ่านได้กลางแดด</li>
-            <li><strong>Single-page ≠ ดีเสมอ:</strong> guidebook เหมาะกับ single-page (scroll) แต่ budget tracker ต้องแยกหน้า เพราะมี state ที่ซับซ้อนกว่า</li>
-            <li><strong>ภาษาเดียวไม่พอ:</strong> ตอนผ่าน immigration ต้องกรอกข้อมูลเป็น EN ทันที — bilingual toggle ช่วยลด friction ได้มาก</li>
-            <li><strong>No-framework = เร็วกว่า:</strong> Pure HTML load เร็วมากบนเน็ต 3G ต่างประเทศ ไม่มี JS bundle ที่ต้องรอ download</li>
-        </ul>
+    <div class="learning-card note">
+      <strong>Key Insights ระหว่างทำ</strong>
+      <ul class="plain">
+        <li><span><b>Mobile-First ไม่ใช่แค่ responsive</b> — ต้องคิดตั้งแต่ต้นว่าจะใช้บนมือถือ — thumb zone, touch targets, font size ที่อ่านได้กลางแดด</span></li>
+        <li><span><b>Single-page ≠ ดีเสมอ</b> — guidebook เหมาะกับ single-page (scroll) แต่ budget tracker ต้องแยกหน้า เพราะมี state ที่ซับซ้อนกว่า</span></li>
+        <li><span><b>ภาษาเดียวไม่พอ</b> — ตอนผ่าน immigration ต้องกรอกข้อมูลเป็น EN ทันที — bilingual toggle ช่วยลด friction ได้มาก</span></li>
+        <li><span><b>No-framework = เร็วกว่า</b> — Pure HTML load เร็วมากบนเน็ต 3G ต่างประเทศ ไม่มี JS bundle ที่ต้องรอ download</span></li>
+      </ul>
     </div>
 
     <hr class="divider">
