@@ -48,6 +48,8 @@ The default kit that comes back:
 
 The closing line matters more than you’d think. It’s the last thing the voiceover says, the end card of every clip and the call to action on every image, so the skill always asks you and never picks it itself (“Update now available” / “Live today” / your own).
 
+![Diagram: one promote-feature line, five steps, a whole kit back](https://myfolio.tanplanet.work/blog/img/takra-media-review/pipeline-en.webp "From one command: read the code → ask once → record → voice → check and upload")
+
 ## From a merged feature to a clip: how does it work?
 
 Once you ask, Claude carries on by itself:
@@ -119,6 +121,8 @@ Landscape versions aren’t just letterboxed either. Each size gets its own layo
 
 It also carries lessons from real launches, like: white text on orange or yellow is usually hard to read, so use a darker shade · never letter-space Thai · crop screenshots to just the feature.
 
+![Diagram: the image sizes the skill knows and the Story/Reels safe zone](https://myfolio.tanplanet.work/blog/img/takra-media-review/sizes-en.webp "Every frame drawn to scale · hatched areas are where apps cover text")
+
 ## The engine inside: making video out of web pages
 
 Every video is built with **HyperFrames**: each scene is written as a web page and rendered to video. Brand colours, fonts and logos come out exactly right, just like on a website, and a text change is one re-render away.
@@ -166,6 +170,8 @@ The bot works as the team’s **second brain**. It knows how far each project ha
 The result: faster answers, no customers slipping through the cracks, and people still in control of everything. The tutorial clips from this skill become something both the bot and CS can send on the spot.
 
 I wrote more about that knowledge base in [A year at an AI company](https://blog.tanplanet.work/en/one-year-ai-company).
+
+![Diagram: the Second Brain answers what it knows and hands hard questions to CS](https://myfolio.tanplanet.work/blog/img/takra-media-review/second-brain-en.webp "Fast bot answers, people stay in control, no customer slips away")
 
 ## What I like, and what still needs care
 
