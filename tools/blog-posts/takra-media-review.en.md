@@ -4,7 +4,7 @@
 
 That question came back every time the team shipped something new.
 
-This isn’t my project. The whole skill set was built by **our team’s tech lead**. I’m one of its users: I’ve used it for demo videos and tutorials, and to pull logos and mascots. So I wanted to write a review of what it can do, how it was thought through, and how other teams can pick it up.
+This isn’t my project. The whole skill set was built by **P'Berm, our team’s tech lead**. I’m one of its users: I’ve used it for demo videos and tutorials, and to pull logos and mascots. So I wanted to write a review of what it can do, how it was thought through, and how other teams can pick it up.
 
 ## What was the team struggling with before?
 
@@ -144,7 +144,7 @@ CS can send the tutorial clip straight to customers who ask about that feature, 
 
 ## How do other teams start using it?
 
-The tech lead wrote a three-step guide:
+P'Berm wrote a three-step guide:
 
 - **Install the plugin**, once per machine
 - **Set up the product repo** with `/takra-media:setup`. Claude walks you through it, and asks before installing anything missing: “install it for me”, “I’ll do it myself” or “skip for now”
@@ -183,8 +183,8 @@ I wrote more about that knowledge base in [A year at an AI company](https://blog
 
 ## Wrapping up
 
-What the tech lead built isn’t just “a video skill”. It’s the whole team’s know-how (platform sizes, Thai rules, how to say the brand, how to teach step by step, lessons from past mistakes) written down as a skill anyone on the team can call with one sentence.
+What P'Berm built isn’t just “a video skill”. It’s the whole team’s know-how (platform sizes, Thai rules, how to say the brand, how to teach step by step, lessons from past mistakes) written down as a skill anyone on the team can call with one sentence.
 
 Feature in, clip out. And the people on the team get their time back for the work that really needs people.
 
-Thanks to our tech lead for building something the whole team can use. See you next time! 😊
+Thanks to P'Berm for building something the whole team can use. See you next time! 😊
