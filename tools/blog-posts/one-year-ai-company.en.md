@@ -174,7 +174,7 @@ I won’t go through every project, but I’ll group them into phases and try to
 - **Takra Insight**, an app that analyzes live comments: redesigned 4 pages with HTML mockups instead of Figma
 - **Takra Clip**, a Chrome extension that helps write prompts for UGC videos: shipped end to end, from a 20-category prompt engine and download page to user testing
 - **Takra Rerun**: started with the brief “let AI reply to chats during a live” and ended up as a full UI redesign (laughs)
-- **A seminar registration system**: payment-slip checks, e-tickets, QR check-in — built almost entirely on my own
+- **[AffTech’s seminar registration system](https://projects.tanplanet.work/en/afftech-registration-portfolio/)**: payment-slip checks, e-tickets, QR check-in — built almost entirely on my own (the full story is in this case study)
 
 > Skill gained: **thinking in products, not screens** — knowing what belongs in the MVP and what can wait — and **working across several projects at once** without the quality slipping
 
