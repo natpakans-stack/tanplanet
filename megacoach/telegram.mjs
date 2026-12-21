@@ -147,6 +147,21 @@ export async function sendTelegram(messages, room) {
   }
 }
 
+// ส่งรูป (PNG) เข้าห้องเดียวกับข้อความ · กลุ่มพัง = ตกไปแชตส่วนตัว
+export async function sendTelegramPhoto(file, caption, room) {
+  const tk = env("TELEGRAM_BOT_TOKEN"), chat = env("TELEGRAM_CHAT_ID");
+  if (!tk || !chat) throw new Error("ไม่มี TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (.env หรือ env)");
+  const post = dest => { const f = new FormData();
+    Object.entries(dest).forEach(([k, v]) => f.append(k, String(v)));
+    f.append("caption", caption || ""); f.append("parse_mode", "HTML");
+    f.append("photo", new Blob([readFileSync(file)], { type: "image/png" }), "chart.png");
+    return fetch(`https://api.telegram.org/bot${tk}/sendPhoto`, { method: "POST", body: f }); };
+  const g = groupDest(room || "report");
+  let r = g && await post(g).catch(() => null);
+  if (!r?.ok) { if (g) console.error("⚠️ ส่งรูปเข้ากลุ่มไม่ได้ ตกไปแชตส่วนตัว:", r ? await r.text() : "network"); r = await post({ chat_id: chat }); }
+  if (!r.ok) throw new Error(`Telegram ${r.status}: ${await r.text()}`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv[2];
   if (a === "--test") {

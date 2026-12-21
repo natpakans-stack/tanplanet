@@ -35,6 +35,9 @@
   .mc .rfd-ranking__label { display: grid; }
   .mc .rfd-ranking__rank { text-align: start; min-width: 1.5rem; font-variant-numeric: tabular-nums; }   /* เลขลำดับชิดซ้ายตรงขอบหัวการ์ด */
   .mc .rfd-ranking__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* ตาราง (ดูเป็นตาราง) ของ ranking: คอลัมน์อันดับแคบ ชิดซ้ายเหมือนมุมมองแถบ · ชื่อรายการได้ที่ที่เหลือ */
+  .mc .rfd-chart__table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* caption ซ้ำหัวการ์ด → ซ่อนจากตา คงไว้ให้ screen reader */
+  .mc .rfd-chart__table :is(th, td).is-num:first-child { width: 1%; text-align: start; padding-inline-end: var(--rf-space-200); }
   .mc .rfd-tabs__list { position: sticky; top: 0; z-index: 5; margin-inline: calc(-1 * var(--mc-gut));
             padding-inline: var(--mc-gut); padding-block: calc(env(safe-area-inset-top) + var(--rf-space-200)) var(--rf-space-100); /* แท็บมีระยะบน-ล่าง ไม่ชิดขอบจอตอนติดบนสุด */ background: var(--rf-surface); }
   /* ---------- หน้าปลดล็อก (Glam: แสงแบรนด์ลอดหลัง · เกจเข็มกวาด · การ์ดกระจกฝ้า) ---------- */
