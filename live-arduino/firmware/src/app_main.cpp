@@ -218,6 +218,11 @@ static Preferences prefs;
 // ค่าคาลิเบรตเก่ามาจากอัลกอริทึมที่เพี้ยน — ผูกเวอร์ชันไว้ ของเก่าจะถูกบังคับทำใหม่
 static const int kCalVersion = 3;
 
+// แตะตอนจอดับ (กลางคืนตั้งความสว่าง 0) = ปลุกจอชั่วคราว — แตะแรกกินทิ้ง ไม่ให้ไปกดปุ่มบนจอที่มองไม่เห็น
+static const uint32_t kWakeMs = 30000;
+static uint32_t wakeUntil = 0;
+static bool screenDark = false;
+
 static void touchRead(lv_indev_t*, lv_indev_data_t* data) {
   // ทัชกับจอใช้สาย SPI เส้นเดียวกัน — อ่านทัชระหว่างจอวาดอยู่ = แย่ง bus แล้วสะดุด
   static lv_indev_state_t lastState = LV_INDEV_STATE_RELEASED;
@@ -228,6 +233,14 @@ static void touchRead(lv_indev_t*, lv_indev_data_t* data) {
     return;
   }
   if (!touch.touched()) {
+    data->state = lastState = LV_INDEV_STATE_RELEASED;
+    return;
+  }
+  if (screenDark) {
+    wakeUntil = millis() + kWakeMs;
+    screenDark = false;
+    ledcWrite(1, briDay);
+    while (touch.touched()) delay(10);  // รอปล่อยนิ้ว — ไม่งั้นรอบถัดไปจะนับเป็นการกด
     data->state = lastState = LV_INDEV_STATE_RELEASED;
     return;
   }
@@ -2299,6 +2312,8 @@ static void applyBacklight(int mins) {
                    : (mins >= nightStartMin || mins < nightEndMin);
   static int lastLevel = -1;
   int level = night ? briNight : briDay;
+  if (level == 0 && (int32_t)(wakeUntil - millis()) > 0) level = briDay;  // ยังอยู่ในช่วงที่แตะปลุก
+  screenDark = level == 0;
   if (level == lastLevel) return;
   lastLevel = level;
   ledcWrite(1, level);
