@@ -1,102 +1,102 @@
 /* CSS reset — derivative of @atlaskit/css-reset · Apache-2.0 · ดู NOTICE.md
-   ฐานของหน้า: ล้างค่าเริ่มต้นของเบราว์เซอร์ + style พื้นฐานของ element HTML ด้วย token --rf-*
-   มีผลเฉพาะใต้ .rfd-reset (ใส่ที่ <body class="rfd-reset"> = ทั้งหน้า) — ไม่แตะหน้าเดิมของแอปจนกว่าจะเลือกใช้
-   ความเจาะจงเท่ากับหนึ่ง class (.rfd-reset + :where) — โหลดก่อน CSS อื่น class ของคอมโพเนนต์จึงชนะ
+   ฐานของหน้า: ล้างค่าเริ่มต้นของเบราว์เซอร์ + style พื้นฐานของ element HTML ด้วย token --mc-*
+   มีผลเฉพาะใต้ .mc-reset (ใส่ที่ <body class="mc-reset"> = ทั้งหน้า) — ไม่แตะหน้าเดิมของแอปจนกว่าจะเลือกใช้
+   ความเจาะจงเท่ากับหนึ่ง class (.mc-reset + :where) — โหลดก่อน CSS อื่น class ของคอมโพเนนต์จึงชนะ
    โหลดเป็น stylesheet แรกก่อน CSS อื่นทั้งหมด */
 
 /* ---------- reset ---------- */
-.rfd-reset,
-.rfd-reset :where(*, *::before, *::after) { box-sizing: border-box; }
-.rfd-reset :where(p, div, h1, h2, h3, h4, h5, h6, ul, ol, dl, dd, img, pre, form, fieldset, figure, blockquote) { margin: 0; padding: 0; }
-.rfd-reset :where(img, fieldset) { border: 0; }
-.rfd-reset :where(img, svg, video, canvas) { max-width: 100%; vertical-align: middle; }
-.rfd-reset :where(button, input, select, textarea) { font: inherit; color: inherit; }
-.rfd-reset :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd) { overflow-wrap: break-word; }
+.mc-reset,
+.mc-reset :where(*, *::before, *::after) { box-sizing: border-box; }
+.mc-reset :where(p, div, h1, h2, h3, h4, h5, h6, ul, ol, dl, dd, img, pre, form, fieldset, figure, blockquote) { margin: 0; padding: 0; }
+.mc-reset :where(img, fieldset) { border: 0; }
+.mc-reset :where(img, svg, video, canvas) { max-width: 100%; vertical-align: middle; }
+.mc-reset :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.mc-reset :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd) { overflow-wrap: break-word; }
 
 /* ---------- base ---------- */
-.rfd-reset {
+.mc-reset {
   min-height: 100%;
-  background-color: var(--rf-surface);
-  color: var(--rf-text);
-  font: var(--rf-font-body);
+  background-color: var(--mc-surface);
+  color: var(--mc-text);
+  font: var(--mc-font-body);
   text-decoration-skip-ink: auto;
   -webkit-text-size-adjust: 100%;
 }
 
 /* ระยะเหนือบล็อก — บล็อกแรกในกล่องไม่มีระยะ */
-.rfd-reset :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, blockquote, pre, form, table) { margin-top: var(--rf-space-150); }
-.rfd-reset :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, blockquote, pre, form, table):first-child { margin-top: 0; }
+.mc-reset :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, blockquote, pre, form, table) { margin-top: var(--mc-space-150); }
+.mc-reset :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, blockquote, pre, form, table):first-child { margin-top: 0; }
 
 /* ลิงก์ */
-.rfd-reset :where(a) { color: var(--rf-link); text-decoration: none; }
-.rfd-reset :where(a:hover) { color: var(--rf-link); text-decoration: underline; }
-.rfd-reset :where(a:active) { color: var(--rf-link-pressed); }
-.rfd-reset :where(a:focus-visible) { outline: 2px solid var(--rf-border-focused); outline-offset: 2px; border-radius: var(--rf-radius-xsmall); }
+.mc-reset :where(a) { color: var(--mc-link); text-decoration: none; }
+.mc-reset :where(a:hover) { color: var(--mc-link); text-decoration: underline; }
+.mc-reset :where(a:active) { color: var(--mc-link-pressed); }
+.mc-reset :where(a:focus-visible) { outline: 2px solid var(--mc-border-focused); outline-offset: 2px; border-radius: var(--mc-radius-xsmall); }
 
 /* หัวข้อ */
-.rfd-reset :where(h1) { font: var(--rf-font-heading-xlarge); margin-top: var(--rf-space-500); }
-.rfd-reset :where(h2) { font: var(--rf-font-heading-large); margin-top: var(--rf-space-500); }
-.rfd-reset :where(h3) { font: var(--rf-font-heading-medium); margin-top: var(--rf-space-400); }
-.rfd-reset :where(h4) { font: var(--rf-font-heading-small); margin-top: var(--rf-space-300); }
-.rfd-reset :where(h5) { font: var(--rf-font-heading-xsmall); margin-top: var(--rf-space-250); }
-.rfd-reset :where(h6) { font: var(--rf-font-heading-xxsmall); margin-top: var(--rf-space-200); }
-.rfd-reset :where(h1, h2, h3, h4, h5, h6) { color: var(--rf-text); }
+.mc-reset :where(h1) { font: var(--mc-font-heading-xlarge); margin-top: var(--mc-space-500); }
+.mc-reset :where(h2) { font: var(--mc-font-heading-large); margin-top: var(--mc-space-500); }
+.mc-reset :where(h3) { font: var(--mc-font-heading-medium); margin-top: var(--mc-space-400); }
+.mc-reset :where(h4) { font: var(--mc-font-heading-small); margin-top: var(--mc-space-300); }
+.mc-reset :where(h5) { font: var(--mc-font-heading-xsmall); margin-top: var(--mc-space-250); }
+.mc-reset :where(h6) { font: var(--mc-font-heading-xxsmall); margin-top: var(--mc-space-200); }
+.mc-reset :where(h1, h2, h3, h4, h5, h6) { color: var(--mc-text); }
 
 /* รายการ */
-.rfd-reset :where(ul, ol) { padding-inline-start: var(--rf-space-500); }
-.rfd-reset :where(ul ul, ul ol, ol ul, ol ol) { margin-top: var(--rf-space-050); }
-.rfd-reset :where(li + li) { margin-top: var(--rf-space-050); }
-.rfd-reset :where(li)::marker { color: var(--rf-text-subtle); }
-.rfd-reset :where(dt) { font-weight: var(--rf-font-weight-semibold); }
-.rfd-reset :where(dd) { margin-inline-start: var(--rf-space-300); color: var(--rf-text-subtle); }
-.rfd-reset :where(dd + dt) { margin-top: var(--rf-space-100); }
+.mc-reset :where(ul, ol) { padding-inline-start: var(--mc-space-500); }
+.mc-reset :where(ul ul, ul ol, ol ul, ol ol) { margin-top: var(--mc-space-050); }
+.mc-reset :where(li + li) { margin-top: var(--mc-space-050); }
+.mc-reset :where(li)::marker { color: var(--mc-text-subtle); }
+.mc-reset :where(dt) { font-weight: var(--mc-font-weight-semibold); }
+.mc-reset :where(dd) { margin-inline-start: var(--mc-space-300); color: var(--mc-text-subtle); }
+.mc-reset :where(dd + dt) { margin-top: var(--mc-space-100); }
 
 /* อ้างอิง */
-.rfd-reset :where(blockquote) { padding-inline-start: var(--rf-space-300); border-inline-start: 2px solid var(--rf-border); color: var(--rf-text-subtle); }
-.rfd-reset :where(blockquote cite) { display: block; margin-top: var(--rf-space-050); font: var(--rf-font-body-small); font-style: normal; color: var(--rf-text-subtlest); }
-.rfd-reset :where(blockquote cite)::before { content: '— '; }
-.rfd-reset :where(q) { quotes: '“' '”' '‘' '’'; }
+.mc-reset :where(blockquote) { padding-inline-start: var(--mc-space-300); border-inline-start: 2px solid var(--mc-border); color: var(--mc-text-subtle); }
+.mc-reset :where(blockquote cite) { display: block; margin-top: var(--mc-space-050); font: var(--mc-font-body-small); font-style: normal; color: var(--mc-text-subtlest); }
+.mc-reset :where(blockquote cite)::before { content: '— '; }
+.mc-reset :where(q) { quotes: '“' '”' '‘' '’'; }
 
 /* โค้ด */
-.rfd-reset :where(pre, code, kbd, samp) { font: var(--rf-font-code); }
-.rfd-reset :where(pre) { overflow-x: auto; padding: var(--rf-space-100) var(--rf-space-150); border-radius: var(--rf-radius-medium); background: var(--rf-background-neutral); }
-.rfd-reset :where(code) { padding: 0 var(--rf-space-050); border-radius: var(--rf-radius-small); background: var(--rf-background-neutral); color: var(--rf-text); overflow-wrap: break-word; }
-.rfd-reset :where(pre code) { padding: 0; background: none; }
-.rfd-reset :where(kbd) {
-  display: inline-block; min-width: 1.25rem; padding: 0 var(--rf-space-050); text-align: center;
-  border: 1px solid var(--rf-border); border-bottom-width: 2px; border-radius: var(--rf-radius-xsmall);
-  background: var(--rf-surface-raised); color: var(--rf-text);
+.mc-reset :where(pre, code, kbd, samp) { font: var(--mc-font-code); }
+.mc-reset :where(pre) { overflow-x: auto; padding: var(--mc-space-100) var(--mc-space-150); border-radius: var(--mc-radius-medium); background: var(--mc-background-neutral); }
+.mc-reset :where(code) { padding: 0 var(--mc-space-050); border-radius: var(--mc-radius-small); background: var(--mc-background-neutral); color: var(--mc-text); overflow-wrap: break-word; }
+.mc-reset :where(pre code) { padding: 0; background: none; }
+.mc-reset :where(kbd) {
+  display: inline-block; min-width: 1.25rem; padding: 0 var(--mc-space-050); text-align: center;
+  border: 1px solid var(--mc-border); border-bottom-width: 2px; border-radius: var(--mc-radius-xsmall);
+  background: var(--mc-surface-raised); color: var(--mc-text);
 }
 
 /* อื่น ๆ */
-.rfd-reset :where(small) { font: var(--rf-font-body-small); }
-.rfd-reset :where(sub, sup) { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
-.rfd-reset :where(sup) { top: -0.5em; }
-.rfd-reset :where(sub) { bottom: -0.25em; }
-.rfd-reset :where(abbr[title]) { text-decoration: underline dotted; cursor: help; }
-.rfd-reset :where(dfn) { font-style: italic; }
-.rfd-reset :where(var) { font-style: italic; font-family: var(--rf-font-family-code); }
-.rfd-reset :where(ins) { background: var(--rf-background-success); color: var(--rf-text); text-decoration: none; }
-.rfd-reset :where(del) { background: var(--rf-background-danger); color: var(--rf-text-subtle); }
-.rfd-reset :where(mark) { background: var(--rf-background-accent-yellow-subtler); color: var(--rf-text); }
-.rfd-reset :where(hr) { margin: var(--rf-space-300) 0; border: 0; border-top: 1px solid var(--rf-border); }
-.rfd-reset :where(::selection) { background: var(--rf-background-selected); }
+.mc-reset :where(small) { font: var(--mc-font-body-small); }
+.mc-reset :where(sub, sup) { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+.mc-reset :where(sup) { top: -0.5em; }
+.mc-reset :where(sub) { bottom: -0.25em; }
+.mc-reset :where(abbr[title]) { text-decoration: underline dotted; cursor: help; }
+.mc-reset :where(dfn) { font-style: italic; }
+.mc-reset :where(var) { font-style: italic; font-family: var(--mc-font-family-code); }
+.mc-reset :where(ins) { background: var(--mc-background-success); color: var(--mc-text); text-decoration: none; }
+.mc-reset :where(del) { background: var(--mc-background-danger); color: var(--mc-text-subtle); }
+.mc-reset :where(mark) { background: var(--mc-background-accent-yellow-subtler); color: var(--mc-text); }
+.mc-reset :where(hr) { margin: var(--mc-space-300) 0; border: 0; border-top: 1px solid var(--mc-border); }
+.mc-reset :where(::selection) { background: var(--mc-background-selected); }
 
 /* ตาราง — ตารางข้อมูลจริงใช้ DynamicTable */
-.rfd-reset :where(table) { width: 100%; border-collapse: collapse; }
-.rfd-reset :where(caption) { margin-bottom: var(--rf-space-100); font: var(--rf-font-heading-small); text-align: start; }
-.rfd-reset :where(thead th) { border-bottom: 2px solid var(--rf-border); font: var(--rf-font-body-small); font-weight: var(--rf-font-weight-bold); color: var(--rf-text-subtle); }
-.rfd-reset :where(th, td) { padding: var(--rf-space-050) var(--rf-space-100); border-bottom: 1px solid var(--rf-border); text-align: start; vertical-align: top; }
-.rfd-reset :where(th:first-child, td:first-child) { padding-inline-start: 0; }
-.rfd-reset :where(tbody th) { font-weight: var(--rf-font-weight-semibold); }
-.rfd-reset :where(tfoot td, tfoot th) { border-bottom: 0; border-top: 2px solid var(--rf-border); font-weight: var(--rf-font-weight-semibold); }
+.mc-reset :where(table) { width: 100%; border-collapse: collapse; }
+.mc-reset :where(caption) { margin-bottom: var(--mc-space-100); font: var(--mc-font-heading-small); text-align: start; }
+.mc-reset :where(thead th) { border-bottom: 2px solid var(--mc-border); font: var(--mc-font-body-small); font-weight: var(--mc-font-weight-bold); color: var(--mc-text-subtle); }
+.mc-reset :where(th, td) { padding: var(--mc-space-050) var(--mc-space-100); border-bottom: 1px solid var(--mc-border); text-align: start; vertical-align: top; }
+.mc-reset :where(th:first-child, td:first-child) { padding-inline-start: 0; }
+.mc-reset :where(tbody th) { font-weight: var(--mc-font-weight-semibold); }
+.mc-reset :where(tfoot td, tfoot th) { border-bottom: 0; border-top: 2px solid var(--mc-border); font-weight: var(--mc-font-weight-semibold); }
 
 /* ตัวช่วย */
-.rfd-reset :where(.rfd-visually-hidden) {
+.mc-reset :where(.mc-visually-hidden) {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rfd-reset :where(*, *::before, *::after) { scroll-behavior: auto; }
+  .mc-reset :where(*, *::before, *::after) { scroll-behavior: auto; }
 }
