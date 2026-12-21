@@ -2,20 +2,22 @@
   "ignoreCommand": "echo \"$VERCEL_GIT_COMMIT_MESSAGE\" | grep -qF \"[no-deploy]\" && exit 0; B=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git cat-file -e \"$B^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$B\" HEAD -- .",
   "redirects": [
     {
+      "source": "/hangun",
+      "destination": "https://trips.tanplanet.work/",
+      "permanent": true
+    },
+    {
+      "source": "/hangun/:path*",
+      "destination": "https://trips.tanplanet.work/",
+      "permanent": true
+    },
+    {
       "source": "/admin",
       "destination": "/admin/",
       "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/hangun",
-      "destination": "https://hangun.vercel.app/hangun"
-    },
-    {
-      "source": "/hangun/(.*)",
-      "destination": "https://hangun.vercel.app/hangun/$1"
-    },
     {
       "source": "/admin/(.*)",
       "destination": "https://tanplanet-cms.vercel.app/admin/$1"
