@@ -1531,7 +1531,7 @@ static void httpBegin(HTTPClient& http, const String& url) {
   static WiFiClientSecure tls;
   tls.setInsecure();
   // ดีฟอลต์รอ handshake 120 วิ > watchdog 20 วิ → เน็ตสะดุดทีไรรีบูตกลับหน้า "กำลังดึงข้อมูล"
-  tls.setHandshakeTimeout(6);
+  tls.setHandshakeTimeout(15);  // ponytail: Wi-Fi อ่อนต้องใช้ ~10 วิ · ยังต่ำกว่า watchdog 45 (5+15+8+3=31)
   http.begin(tls, url);
 }
 // TLS handshake กิน stack เกิน 8KB ดีฟอลต์ของ loopTask → Stack canary panic (เจอ 20 ต.ค.)
@@ -2846,7 +2846,7 @@ void setup() {
   lv_label_set_long_mode(detailText, LV_LABEL_LONG_WRAP);  // ยาวแค่ไหนก็เลื่อนอ่านได้
 
   lv_timer_create(updateClock, 1000, nullptr);
-  // ponytail: 45 วิ เผื่อ fetch เคสแย่สุด (connect 5 + handshake 6 + read 8 + mDNS 3) — ค้างเกินนี้ค่อยรีบูต
+  // ponytail: 45 วิ เผื่อ fetch เคสแย่สุด (connect 5 + handshake 15 + read 8 + mDNS 3) — ค้างเกินนี้ค่อยรีบูต
   esp_task_wdt_init(45, true);
   esp_task_wdt_add(nullptr);
   lv_refr_now(disp);
@@ -2867,6 +2867,9 @@ void setup() {
     Serial.println("wifi portal failed");
   } else {
     Serial.printf("wifi ok: %s\n", WiFi.localIP().toString().c_str());
+    // จอตั้งไกลเราเตอร์: ping 74–1025 ms (21 ธ.ค.) — โหมดประหยัดไฟของ Wi-Fi หน่วงทุกแพ็กเก็ต TLS เลยหลุด
+    WiFi.setSleep(false);
+    WiFi.setAutoReconnect(true);
     MDNS.begin("live-arduino");  // ต้อง begin ก่อน queryHost ถึงจะถาม .local ได้
     // ICT-7 = UTC+7 ไม่มี DST — ตั้งผ่าน TZ string ให้ localtime_r คำนวณให้เอง
     configTzTime("ICT-7", "pool.ntp.org", "time.google.com");
