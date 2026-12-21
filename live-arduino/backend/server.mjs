@@ -23,6 +23,15 @@ const BACK_AFTER_MS = 3 * 864e5, NOTIFY_GAP_MS = 7 * 864e5, IDLE_WARN_MS = 14 * 
 const notify = (text) => fetch(NOTIFY_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) }).catch(() => {});
 const loadSeen = () => readFile(SEEN_FILE, "utf8").then(JSON.parse).catch(() => ({}));
 let seenWriteAt = 0;
+// log ทุกครั้งที่จอเข้ามา (ในหน่วยความจำ 600 รายการ ≈ 1.5 ชม. ที่ดึงทุก 10 วิ) — จอขึ้น "ต่อ backend ไม่ได้" แล้วย้อนดูได้ว่า
+// ช่วงนั้นมี request มาถึงไหม (ไม่มาเลย = เน็ต/Funnel · มาแต่จอยังพัง = ฝั่งตอบ/อ่าน) · ดูที่ /api/status › recent
+// ponytail: รีสตาร์ต service = log หาย · อยากเก็บข้ามรีสตาร์ตค่อยเขียนไฟล์
+const recent = [];
+function logDevice(req, path, t0, status) {
+  if (!/ESP32|arduino/i.test(String(req.headers["user-agent"] || ""))) return;
+  recent.push({ at: new Date().toISOString(), path, ms: Date.now() - t0, status });
+  if (recent.length > 600) recent.shift();
+}
 async function markDeviceSeen(req) {
   if (!/ESP32|arduino/i.test(String(req.headers["user-agent"] || ""))) return;   // เบราว์เซอร์/หน้า /ui ไม่นับ
   const seen = await loadSeen(), now = Date.now(), last = seen.lastSeen ? Date.parse(seen.lastSeen) : 0;   // Date.parse(0) = ปี 2000 ไม่ใช่ 0
@@ -815,6 +824,7 @@ async function handleRequest(req, res) {
   if (req.method === "OPTIONS") return sendJson(res, 204, {});
   // header Tailscale-Funnel-Request ไม่มาจริง (ลองแล้ว 20 ต.ค.) → ดูจากชื่อ .ts.net แทน · ในบ้านเรียกด้วย IP/.local ไม่โดน
   if (/\.ts\.net(:\d+)?$/.test(req.headers.host || "") && (!DEVICE_KEY || url.searchParams.get("k") !== DEVICE_KEY)) {
+    logDevice(req, url.pathname, Date.now(), 403);
     return sendJson(res, 403, { error: "forbidden" });
   }
 
@@ -838,13 +848,18 @@ async function handleRequest(req, res) {
     }
   }
   if (url.pathname === "/api/device-summary") {
+    const t0 = Date.now();
     await markDeviceSeen(req);
-    return sendJson(res, 200, await buildDeviceSummary());
+    const out = await buildDeviceSummary();
+    logDevice(req, "summary", t0, 200);
+    return sendJson(res, 200, out);
   }
   // การ์ดเดียวก้อนเล็ก — จอดึงถี่ ๆ ได้โดยไม่ต้องลาก device-summary ทั้งก้อนมาทุก 10 วิ
   if (url.pathname === "/api/claude") {
+    const t0 = Date.now();
     await markDeviceSeen(req);
     const c = await buildClaudeCard();
+    logDevice(req, "claude", t0, 200);
     return sendJson(res, 200, { value: c.value, detail: c.detail, tone: c.tone, extra: c.extra });
   }
   // ฟอนต์ Anuphan เก็บในเครื่อง — หน้า /manage เปิดจากมือถือตอนเน็ตนอกล่มก็ยังได้ฟอนต์ไทย
@@ -925,6 +940,9 @@ async function handleRequest(req, res) {
       astroApiBase: ASTRO_API_BASE,
       now: new Date().toISOString(),
       device: await loadSeen().then((x) => ({ ...x, idleDays: x.lastSeen ? +((Date.now() - Date.parse(x.lastSeen)) / 864e5).toFixed(1) : null })),
+      // ช่วงเงียบนานสุดของ request จากจอใน log (ปกติ ≤ 10–15 วิ) + 50 รายการล่าสุด
+      gaps: recent.slice(1).map((r, i) => ({ from: recent[i].at, to: r.at, sec: Math.round((Date.parse(r.at) - Date.parse(recent[i].at)) / 1000) })).filter((g) => g.sec > 30).slice(-20),
+      recent: recent.slice(-50),
     });
   }
   if (url.pathname === "/api/mock") {
