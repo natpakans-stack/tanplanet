@@ -2721,10 +2721,12 @@ void setup() {
   Serial.printf("\n=== TanPlanet Smart Astro Calendar (build %s %s) ===\n", __DATE__, __TIME__);
 
   // backlight ผ่าน PWM เพื่อหรี่จอกลางคืนได้ (channel 1 — 0 กันไว้ให้ buzzer)
+  tft.init();
+  // ต้องผูก PWM หลัง tft.init() — init ทำ pinMode(TFT_BL)+HIGH ซึ่งถอดขาออกจาก LEDC
+  // (เดิมผูกก่อน → ledcWrite ไม่มีผล จอสว่างเต็มตลอด ไม่หรี่ตอนกลางคืน · เจอ 22 ธ.ค.)
   ledcSetup(1, 5000, 8);
   ledcAttachPin(TFT_BL, 1);
   ledcWrite(1, kBacklightDay);
-  tft.init();
   tft.setRotation(1);
   tft.fillScreen(TFT_BLACK);
 
