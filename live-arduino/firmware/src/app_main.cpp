@@ -1530,6 +1530,8 @@ static void httpBegin(HTTPClient& http, const String& url) {
   if (!url.startsWith("https")) { http.begin(url); return; }
   static WiFiClientSecure tls;
   tls.setInsecure();
+  // ดีฟอลต์รอ handshake 120 วิ > watchdog 20 วิ → เน็ตสะดุดทีไรรีบูตกลับหน้า "กำลังดึงข้อมูล"
+  tls.setHandshakeTimeout(6);
   http.begin(tls, url);
 }
 // TLS handshake กิน stack เกิน 8KB ดีฟอลต์ของ loopTask → Stack canary panic (เจอ 20 ต.ค.)
@@ -2844,7 +2846,8 @@ void setup() {
   lv_label_set_long_mode(detailText, LV_LABEL_LONG_WRAP);  // ยาวแค่ไหนก็เลื่อนอ่านได้
 
   lv_timer_create(updateClock, 1000, nullptr);
-  esp_task_wdt_init(20, true);  // loop ค้างเกิน 20 วิ = รีบูตเอง ดีกว่าค้างถาวร
+  // ponytail: 45 วิ เผื่อ fetch เคสแย่สุด (connect 5 + handshake 6 + read 8 + mDNS 3) — ค้างเกินนี้ค่อยรีบูต
+  esp_task_wdt_init(45, true);
   esp_task_wdt_add(nullptr);
   lv_refr_now(disp);
 
