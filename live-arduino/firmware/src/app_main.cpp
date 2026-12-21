@@ -14,6 +14,7 @@
 #include <ArduinoJson.h>
 #include <Preferences.h>
 #include <time.h>
+#include <sys/time.h>
 #include <mbedtls/base64.h>
 #include <algorithm>
 #include <esp_task_wdt.h>
@@ -2443,6 +2444,20 @@ static bool fetchAndRender() {
                   (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
     setStatus("อ่านข้อมูลไม่ได้", 0xF87171);
     return false;
+  }
+
+  // ยังไม่ได้เวลาจาก NTP (บูตตอนเน็ตยังไม่พร้อม รอแค่ 5 วิ) = นาฬิกาว่าง + ไม่หรี่จอตอนกลางคืน (เจอ 22 ธ.ค.)
+  // → ใช้เวลาจากหลังบ้านแทน (updatedAt เป็น UTC) · NTP ได้เมื่อไหร่ก็ทับเอง
+  if (time(nullptr) < 1000000000) {
+    int Y, M, D, h, m, sec;
+    if (sscanf(doc["updatedAt"] | "", "%d-%d-%dT%d:%d:%d", &Y, &M, &D, &h, &m, &sec) == 6) {
+      struct tm t = {};
+      t.tm_year = Y - 1900; t.tm_mon = M - 1; t.tm_mday = D; t.tm_hour = h; t.tm_min = m; t.tm_sec = sec;
+      // mktime คิดตาม TZ ปัจจุบัน (ICT-7) — ลบ 7 ชม.ไม่ได้ เพราะค่านี้เป็น UTC → บวก 7 ชม. คืน
+      struct timeval tv = { mktime(&t) + 7 * 3600, 0 };
+      settimeofday(&tv, nullptr);
+      Serial.printf("ntp ไม่ได้ · ตั้งเวลาจากหลังบ้าน %s\n", (const char*)(doc["updatedAt"] | ""));
+    }
   }
 
   // ค่าคุมตัวจอมาจากหลังบ้าน — ปรับรอบรีเฟรช/ความสว่างได้โดยไม่ต้อง flash ใหม่
