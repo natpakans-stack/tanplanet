@@ -100,6 +100,9 @@
   .mc-pair { display: grid; gap: var(--mc-space-200); align-items: stretch; }
   .mc-pair > * { min-inline-size: 0; align-self: stretch; } /* การ์ดตัวเลือกของ DS ตั้ง align-self: start ไว้ */
   @media (min-width: 1024px) { .mc-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* North Star 6 ใบ: มือถือ 2 คอลัมน์ · จอกลาง/กว้าง 3 คอลัมน์ = 2 แถวเท่ากัน ไม่มีใบกำพร้า */
+  .mc-stat-grid.mc-ns-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .mc-stat-grid.mc-ns-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* การ์ดคู่: ดันตารางท้ายการ์ดลงชิดล่าง → ตาราง 2 ฝั่งเริ่มบรรทัดเดียวกัน แถวตรงกัน */
   @media (min-width: 1024px) {
     .mc-pair > .mc-card { display: flex; flex-direction: column; }
