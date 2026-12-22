@@ -1527,9 +1527,54 @@ static const char* holidayOf(int day) {
 static String mdnsIp;
 
 // https (Funnel) ต้องใช้ client TLS · ponytail: setInsecure ไม่เช็คใบเซิร์ต กันได้แค่ดักฟังเฉย ๆ — กลัว MITM ค่อยปักหมุด CA ของ Let's Encrypt
+//
+// Funnel มีหลาย IP และเสียทีละตัวได้ (22 ธ.ค.: .153 ค้างตอน TLS แต่ .217 ปกติ) — lwip คืนมาแค่ IP เดียว
+// ช่อง 0 = ถาม DNS · ช่องถัดไป = IP สำรอง · ดึงพลาดค่อยเลื่อนช่อง ได้แล้วยึดช่องเดิม
+// ponytail: IP สำรองฝังไว้ ถ้า Tailscale เปลี่ยนเลข ยังวนกลับมาถาม DNS เอง — เช็กเลขใหม่: dig +short <host> @1.1.1.1
+static const IPAddress kFunnelIps[] = {IPAddress(103, 84, 155, 153), IPAddress(103, 84, 155, 217)};
+static const uint8_t kFunnelSlots = 1 + sizeof(kFunnelIps) / sizeof(kFunnelIps[0]);
+static uint8_t funnelSlot = 0;
+static uint32_t funnelBadIp = 0;  // ตัวที่เพิ่งพัง — เลื่อนช่องแล้วเจอเลขเดิมให้ข้าม
+static uint32_t funnelIp = 0;
+
+class FunnelClient : public WiFiClientSecure {
+ public:
+  using WiFiClientSecure::connect;
+  int connect(const char* host, uint16_t port, int32_t timeout) override {
+    if (!String(host).endsWith(".ts.net")) return WiFiClientSecure::connect(host, port, timeout);
+    IPAddress ip;
+    for (uint8_t i = 0; i < kFunnelSlots; i++) {
+      if (funnelSlot > 0) ip = kFunnelIps[funnelSlot - 1];
+      else if (!WiFi.hostByName(host, ip)) ip = IPAddress();
+      if ((uint32_t)ip != 0 && (uint32_t)ip != funnelBadIp) break;
+      funnelSlot = (funnelSlot + 1) % kFunnelSlots;
+    }
+    if ((uint32_t)ip == 0) return 0;
+    funnelIp = ip;
+    _timeout = timeout;
+    // ส่ง host ไปด้วย = SNI ยังเป็นชื่อเดิม Funnel ถึงรู้ว่าจะส่งต่อให้เครื่องไหน
+    return WiFiClientSecure::connect(ip, port, host, _CA_cert, _cert, _private_key);
+  }
+};
+
+// ใช้แทน http.GET() ทุกที่ — code ติดลบ = ต่อไม่ติด/ค้าง (ไม่ใช่หลังบ้านตอบ error) → รอบหน้าใช้ IP อื่น
+static int httpGet(HTTPClient& http) {
+  int code = http.GET();
+  if (code < 0 && funnelIp) {
+    funnelBadIp = funnelIp;
+    funnelSlot = (funnelSlot + 1) % kFunnelSlots;
+    Serial.printf("funnel %s พัง (%d) → ช่อง %u\n", IPAddress(funnelIp).toString().c_str(), code, funnelSlot);
+    funnelIp = 0;
+  } else if (code > 0 && funnelIp) {
+    if (funnelBadIp) Serial.printf("funnel ใช้ %s ได้\n", IPAddress(funnelIp).toString().c_str());
+    funnelBadIp = 0;
+  }
+  return code;
+}
+
 static void httpBegin(HTTPClient& http, const String& url) {
   if (!url.startsWith("https")) { http.begin(url); return; }
-  static WiFiClientSecure tls;
+  static FunnelClient tls;
   tls.setInsecure();
   // ดีฟอลต์รอ handshake 120 วิ > watchdog 20 วิ → เน็ตสะดุดทีไรรีบูตกลับหน้า "กำลังดึงข้อมูล"
   tls.setHandshakeTimeout(15);  // ponytail: Wi-Fi อ่อนต้องใช้ ~10 วิ · ยังต่ำกว่า watchdog 45 (5+15+8+3=31)
@@ -1566,7 +1611,7 @@ static bool fetchMonth(int y, int m) {
   HTTPClient http;
   http.setTimeout(8000);
   httpBegin(http, url);
-  if (http.GET() != HTTP_CODE_OK) { http.end(); return false; }
+  if (httpGet(http) != HTTP_CODE_OK) { http.end(); return false; }
   String payload = http.getString();
   http.end();
 
@@ -1602,7 +1647,7 @@ static void fetchClaudeNow() {
   HTTPClient http;
   http.setTimeout(5000);
   httpBegin(http, url);
-  if (http.GET() != HTTP_CODE_OK) { http.end(); return; }
+  if (httpGet(http) != HTTP_CODE_OK) { http.end(); return; }
   String payload = http.getString();
   http.end();
 
@@ -1642,7 +1687,7 @@ static bool fetchStock(const char* ticker) {
   HTTPClient http;
   http.setTimeout(8000);
   httpBegin(http, url);
-  if (http.GET() != HTTP_CODE_OK) { http.end(); return false; }
+  if (httpGet(http) != HTTP_CODE_OK) { http.end(); return false; }
   String payload = http.getString();
   http.end();
 
@@ -2409,7 +2454,7 @@ static bool fetchAndRender() {
   HTTPClient http;
   http.setTimeout(8000);
   httpBegin(http, backendUrl());
-  int code = http.GET();
+  int code = httpGet(http);
   if (code != HTTP_CODE_OK) {
     Serial.printf("http failed: %d\n", code);
     // IP เครื่อง backend อาจย้าย — ล้างทั้งแคชเราและแคชในไลบรารี mDNS
