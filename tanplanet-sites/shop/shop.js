@@ -161,17 +161,20 @@
     // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · Facebook เลิกให้ฝัง Messenger แล้ว: ตอบเรื่องที่ถามบ่อยตรงนี้ พิมพ์เองส่งต่อเข้า Messenger ของเพจ
     const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1], name = slug && $('h1')?.textContent.trim(), log = el('div', { className: 'cw__log' }); log.setAttribute('role', 'log')
     const line = (who, ...kids) => { const n = el('p', { className: who }, ...kids); log.append(n); n.scrollIntoView({ block: 'nearest' }) }
+    // จุดกำลังพิมพ์ก่อนตอบ: ถามรัว ๆ ก็ตอบเรียงตามที่ถาม
+    let queue = Promise.resolve()
+    const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); log.append(n); n.scrollIntoView({ block: 'nearest' }); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
     const FAQ = [
       ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ ทักเพจทิ้งไว้ เปิดเมื่อไหร่ผมทักกลับ'],
       ['ซื้อแล้วได้อะไร', 'ได้หนังสือ PDF กับไฟล์ให้ AI ของคุณทำตาม ในหน้าหนังสือแต่ละเล่มมีรายการบอกครับ'],
       ['ได้ไฟล์ทางไหน', 'จ่ายแล้วลิงก์ดาวน์โหลดเข้าอีเมล เปิดซ้ำได้ที่หน้า "ของที่ซื้อ"'],
       ['ให้ทำให้ได้ไหม', 'ได้ครับ เล่ามาว่าอยากได้อะไร พิมพ์ด้านล่างได้เลย'],
     ]
-    const asks = el('div', { className: 'cw__q' }, ...FAQ.map(([q, a]) => el('button', { type: 'button', onclick: (e) => { line('me', q); line('us', a); e.currentTarget.remove() } }, q)))
+    const asks = el('div', { className: 'cw__q' }, ...FAQ.map(([q, a]) => el('button', { type: 'button', onclick: (e) => { line('me', q); reply(a); e.currentTarget.remove() } }, q)))
     const box = el('input', { name: 'm', autocomplete: 'off', maxLength: 300, placeholder: 'พิมพ์ข้อความ', ariaLabel: 'ข้อความถึงร้าน' })
     const form = el('form', { onsubmit: (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus()
       const href = `${PAGE}?ref=${slug || 'shop'}&text=${encodeURIComponent(name ? `[${name}] ${t}` : t)}`
-      line('me', t); line('us', 'กดส่งใน Messenger ที่เปิดขึ้นมาอีกครั้ง ผมจะตอบในนั้น ', el('a', { href, target: '_blank', rel: 'noopener' }, 'เปิด Messenger')); box.value = ''; open(href, '_blank', 'noopener') } }, box, el('button', { className: 'btn' }, 'ส่งต่อ'))
+      line('me', t); reply('กดส่งใน Messenger ที่เปิดขึ้นมาอีกครั้ง ผมจะตอบในนั้น ', el('a', { href, target: '_blank', rel: 'noopener' }, 'เปิด Messenger')); box.value = ''; open(href, '_blank', 'noopener') } }, box, el('button', { className: 'btn' }, 'ส่งต่อ'))
     const shut = el('button', { type: 'button', className: 'cw__x', ariaLabel: 'ปิดแชต', onclick: () => win.hidePopover() })
     const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ตอบใน Messenger'), shut), log, asks, form)
     line('us', name ? `สนใจ "${name}" อยู่ไหมครับ ถามได้เลย` : 'สวัสดีครับ อยากรู้เรื่องไหน ถามได้เลย')

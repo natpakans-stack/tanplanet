@@ -4,12 +4,12 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.char
 // รายละเอียดจากหลังบ้าน (markdown) → หน้าเล่าเรื่อง · รูปแบบดูจากของในหัวข้อ ไม่ต้องมีช่องพิเศษในหลังบ้าน
 // ## + รูป = แถวภาพคู่ข้อความ (อันแรก = แผงสีของเล่ม) · ## + 1. 2. = แถบขั้นตอน · ## + ### = สารบัญกดเปิด · ## + ลิงก์งานเรา = การ์ดอ่านต่อ · นอกนั้น = หัวข้อซ้าย เนื้อหาขวา
 const pic = (t, top) => { const k = t.match(/\/story\/([\w-]+)\.webp/)?.[1]
-  return CLIP.has(k) ? `<video src="/story/${k}.mp4" poster="/story/${k}.webp" width="960" height="860" muted loop playsinline preload="none" data-clip aria-label="${t.match(/alt="([^"]*)"/)?.[1] ?? ''}"></video><button type="button" class="clip" aria-label="หยุดคลิป"></button>`
+  return CLIP.has(k) ? `<video src="/story/${k}.mp4" poster="/story/${k}.webp" width="${k === 'trip-web-1' ? 960 : 1200}" height="${k === 'trip-web-1' ? 860 : 900}" muted loop playsinline preload="none" data-clip aria-label="${t.match(/alt="([^"]*)"/)?.[1] ?? ''}"></video><button type="button" class="clip" aria-label="หยุดคลิป"></button>`
     : t.replace('<img', `<img width="1200" height="900" ${top ? '' : 'loading="lazy" '}decoding="async"`) }
 // ยังไม่เปิดขายก็ต้องมีทางไปต่อ: อ่านตัวอย่างก่อน (ถ้ามี) แล้วทักเพจให้บอกวันเปิดขาย
 export const soon = (p) => { const ask = (line) => `<a class="btn${line ? ' btn--line' : ''}" href="https://m.me/61593379727249?ref=${encodeURIComponent(p.slug)}&amp;text=${encodeURIComponent(`สนใจ "${p.title}" เปิดขายแล้วบอกด้วยนะ`)}" target="_blank" rel="noopener">บอกฉันเมื่อเปิดขาย</a>`
   return p.sampleUrl ? `<a class="btn" href="${esc(p.sampleUrl)}">อ่านตัวอย่างฟรี</a>${ask(1)}` : `${ask()}<a class="btn btn--line" href="/#shelf">ดูเล่มอื่น</a>` }
-const CLIP = new Set(['trip-web-1']) // ภาพที่มีคลิปหน้าจอจริงคู่กัน: /story/<ชื่อ>.mp4 (ภาพเดิมเป็นปกคลิป)
+const CLIP = new Set(['trip-web-1', 'youtube-channel-2', 'youtube-channel-4']) // ภาพที่มีคลิปคู่กัน: /story/<ชื่อ>.mp4 (ภาพเดิมเป็นปกคลิป)
 const TINT = { 'youtube-channel': ['#dc2616', '#fff'], 'clip-covers': ['#0a30b4', '#fff'], 'faceless-clips': ['#1b1218', '#fff'], 'ai-routine': ['#0a3828', '#fff'], 'money-coach': ['#f9e4c9', '#1f2f63'], 'usable-web': ['#1d1026', '#fff'], 'trip-web': ['#0b5f4d', '#fff'] }
 const thumb = (u) => { const m = u.match(/^https:\/\/(projects|blog)\.tanplanet\.work\/([a-z0-9-]+)\/?$/); return m && (m[1] === 'blog' ? `https://myfolio.tanplanet.work/blog/covers/${m[2]}.webp` : `https://projects.tanplanet.work/pj/covers/${m[2]}-th.webp`) }
 export function sell(h, slug) {

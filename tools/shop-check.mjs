@@ -61,7 +61,7 @@ try {
       }),
       ok(`${w} แชตในหน้า: ถามได้คำตอบ พิมพ์แล้วไป Messenger พร้อมชื่อเล่ม ปิดได้`, async () => {
         const { p, log, done } = await open(w); await p.addInitScript(() => { window.open = (u) => { window.sent = u } }); await p.goto(G + '/p/usable-web'); await p.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' })); await p.locator('.chat').click(); const c = p.locator('.cw'); await c.waitFor()
-        await c.locator('.cw__q button', { hasText: 'ได้ไฟล์ทางไหน' }).click(); assert.match(await c.locator('.us').last().innerText(), /อีเมล/); await c.locator('input').fill('ราคา <b>&?'); await c.locator('form .btn').click()
+        await c.locator('.cw__q button', { hasText: 'ได้ไฟล์ทางไหน' }).click(); await c.locator('.cw__dots').waitFor(); await c.locator('.us', { hasText: 'อีเมล' }).waitFor({ timeout: 3000 }); assert.equal(await c.locator('.cw__dots').count(), 0); await c.locator('input').fill('ราคา <b>&?'); await c.locator('form .btn').click()
         const u = new URL(await p.evaluate(() => window.sent)); assert.equal(u.host, 'm.me'); assert.equal(u.searchParams.get('ref'), 'usable-web'); assert.match(u.searchParams.get('text'), /^\[.+\] ราคา <b>&\?$/); assert.equal(await c.locator('.me').last().innerText(), 'ราคา <b>&?')
         assert.ok(await c.evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1 && e.querySelector('form').getBoundingClientRect().bottom <= innerHeight + 1 }), 'หลุดจอ'); await p.keyboard.press('Escape'); assert.equal(await c.isVisible(), false); assert.deepEqual(log, []); await done()
       }),
