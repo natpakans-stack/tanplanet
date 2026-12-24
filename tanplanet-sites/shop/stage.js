@@ -2,16 +2,18 @@
 // atlas.webp สร้างจาก tools/shop-atlas.mjs (ช่อง 0–6 = ปก · 8–21 = ผลงาน) · ไม่มี WebGL/ลดการเคลื่อนไหว = หน้าแบบนิ่ง (ไม่ใส่ class live)
 (async () => {
   const stage = document.getElementById('stage'), cv = stage.querySelector('canvas'), root = document.documentElement
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
-  const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: true }); if (!gl) return
-  const img = new Image(); img.src = '/atlas.webp'; try { await img.decode() } catch { return }
+  // index.html ใส่ .live ตั้งแต่ก่อนวาดหน้า กันหน้าแบบนิ่งแวบ · ใช้ฉากไม่ได้ = ถอดออก กลับเป็นหน้านิ่ง
+  if (!root.classList.contains('live')) return
+  const still = () => root.classList.remove('live')
+  const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: true }); if (!gl) return still()
+  const img = new Image(); img.src = '/atlas.webp'; try { await img.decode() } catch { return still() }
 
   const N = 49, D = 16, H = 10, CW = 1.65, CH = 2.2, TAU = Math.PI * 2
   const prog = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, '#version 300 es\nprecision highp float;' + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o) } gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n) } return { p, u } }
-  const card = prog(`in vec2 a;uniform vec4 q;uniform vec3 pos;uniform vec3 k;uniform float W;out vec2 uv;out float sh;
+  const card = prog(`in vec2 a;uniform vec4 q;uniform vec3 pos;uniform vec4 k;uniform float W;out vec2 uv;out float sh;
     vec3 rot(vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
     void main(){uv=a;vec2 c=a-.5;float t=c.x+c.y*k.z;vec3 v=vec3(c.x*${CW},c.y*${CH},k.y*(t*t*2.2-.25));v=rot(v*k.x)+pos;
-      vec3 n=rot(normalize(vec3(-k.y*t*2.6,0.,1.)));sh=.8+.2*abs(n.z);float w=${D}.-v.z;gl_Position=vec4(v.x*2./W*${D}.,v.y*2./${H}.*${D}.,-v.z/14.*w,w);}`,
+      vec3 n=rot(normalize(vec3(-k.y*t*2.6,0.,1.)));sh=.8+.2*abs(n.z);float w=${D}.-v.z;gl_Position=vec4(v.x*2./W*${D}.,v.y*2./${H}.*${D}.,-mix(v.z,pos.z,k.w)/14.*w,w);}`,
     `in vec2 uv;in float sh;uniform sampler2D t;uniform vec2 cell;out vec4 o;
     void main(){vec2 p=(uv-.5)*vec2(384,512);vec2 d=abs(p)-vec2(192,256)+20.;float r=length(max(d,0.))-20.;float a=clamp(.5-r/max(fwidth(r),1e-4),0.,1.);if(a<=0.)discard;
       float id=gl_FrontFacing?cell.x:cell.y;vec2 u=vec2(gl_FrontFacing?uv.x:1.-uv.x,1.-uv.y);u=mix(vec2(.006),vec2(.994),u);
@@ -55,31 +57,32 @@
   const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, lerp = (a, b, t) => a + (b - a) * t
   const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x) }
   const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], back = Q(...Y, Math.PI)
-  // แต่ละท่า: { p ตำแหน่ง, q หมุน, s ขนาด, b งอ }
+  // แต่ละท่า: { p ตำแหน่ง, q หมุน, s ขนาด, b งอ, f 1 = ซ้อนเป็นชั้นทั้งใบ (กันกระดาษเสียบทะลุกันจนรอยตัดพริบ) + บิดได้ }
   const scatter = (i, t) => { // วงรีสองชั้นรอบจอ เว้นกลาง · ใบเกินไปรออยู่นอกจอ
     const near = i < (narrow ? 13 : 20), a = i * 2.39996, r = near ? .62 + rnd(i, 1) * .5 : 1.9 + rnd(i, 1), px = Math.cos(a) * r * Math.max(W * .47, 2.4); let py = Math.sin(a) * r * H * .43
     // หลบแถวหัวเรื่อง ไม่ให้ตัวหนังสือจม
     if (narrow) { if (py > 1.7 && py < 5.2) py = 5.6 + rnd(i, 4) * .8; else if (py > -2.9 && py < .5) py += py > -1.2 ? 1.9 : -1.9 } else if (py > .9 && py < 4.6 && Math.abs(px) > W * .12) py = py > 3 ? 5.3 + rnd(i, 4) * .8 : -.2 - rnd(i, 4) * 1.6
-    return { p: [px, py + Math.sin(t * .5 + i) * .12, -2 + rnd(i, 2) * 3], q: mul(Q(...Z, (rnd(i, 3) - .5) * 2.4 + Math.sin(t * .3 + i) * .08), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .15))), s: narrow ? .72 : .92, b: .5 + rnd(i, 6) * .4 }
+    return { p: [px, py + Math.sin(t * .5 + i) * .12, -2 + rnd(i, 2) * 3], q: mul(Q(...Z, (rnd(i, 3) - .5) * 2.4 + Math.sin(t * .3 + i) * .08), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .15))), s: narrow ? .72 : .92, b: .5 + rnd(i, 6) * .4, f: 1 }
   }
   const tilt = Q(...X, .3)
-  const ring = (i, spin) => { const a = i / N * TAU + spin, k = narrow ? .62 : 1, r = 2.15 * k; const p = app(tilt, [Math.sin(a) * r, 0, Math.cos(a) * r]); p[1] += narrow ? .9 : .7; return { p, q: mul(tilt, Q(...Y, a - Math.PI / 2)), s: 1.42 * k, b: .55 } }
+  const ring = (i, spin) => { const a = i / N * TAU + spin, k = narrow ? .62 : 1, r = 2.15 * k; const p = app(tilt, [Math.sin(a) * r, 0, Math.cos(a) * r]); p[1] += narrow ? .9 : .7; return { p, q: mul(tilt, Q(...Y, a - Math.PI / 2)), s: 1.42 * k, b: .55, f: 0 } }
   const plane = mul(Q(...X, -.72), Q(...Z, .42))
-  const grid = (i, off) => { const c = i % 7 - 3, r = (i / 7 | 0) - 3, k = narrow ? .74 : 1.12, p = app(plane, [c * 1.86 * k, (r * 2.42 + off) * k, 0]); return { p: [p[0] - (narrow ? 0 : W * .25), p[1] + (narrow ? 2.5 : .2), p[2] - 1], q: mul(plane, back), s: k, b: 0 } }
+  const grid = (i, off) => { const c = i % 7 - 3, r = (i / 7 | 0) - 3, k = narrow ? .74 : 1.12, p = app(plane, [c * 1.86 * k, (r * 2.42 + off) * k, 0]); return { p: [p[0] - (narrow ? 0 : W * .25), p[1] + (narrow ? 2.5 : .2), p[2] - 1], q: mul(plane, back), s: k, b: 0, f: 0 } }
   const book = (i) => ((i % 7) + 3 * (i / 7 | 0)) % 7
-  const rays = (i) => { const k = book(i), u = sun.u; if ((i / 7 | 0) !== 3) { const g = i * 2.4; return { p: [Math.cos(g) * W, -H * 1.1 - rnd(i, 7) * 4, 1], q: Q(...Z, g), s: .7, b: .6 } }
-    const a = -(k - 3) * 24 * Math.PI / 180, R = 71 * u, s = 40 * u / CH; return { p: [sun.x - Math.sin(a) * R, sun.y + Math.cos(a) * R, 0], q: mul(Q(...Z, a), back), s: s * .86, b: 0 } }
-  const mix = (A, B, t) => { if (t <= 0) return A; if (t >= 1) return B; let d = 0; for (let j = 0; j < 4; j++) d += A.q[j] * B.q[j]; const g = d < 0 ? -1 : 1, q = A.q.map((v, j) => lerp(v, B.q[j] * g, t)), l = Math.hypot(...q); return { p: A.p.map((v, j) => lerp(v, B.p[j], t) + (j === 2 ? Math.sin(t * Math.PI) * 1.6 : 0)), q: q.map((v) => v / l), s: lerp(A.s, B.s, t), b: lerp(A.b, B.b, t) + Math.sin(t * Math.PI) * .5 } }
+  const rays = (i) => { const k = book(i), u = sun.u; if ((i / 7 | 0) !== 3) { const g = i * 2.4; return { p: [Math.cos(g) * W, -H * 1.1 - rnd(i, 7) * 4, 1], q: Q(...Z, g), s: .7, b: .6, f: 0 } }
+    const a = -(k - 3) * 24 * Math.PI / 180, R = 71 * u, s = 40 * u / CH; return { p: [sun.x - Math.sin(a) * R, sun.y + Math.cos(a) * R, 0], q: mul(Q(...Z, a), back), s: s * .86, b: 0, f: 0 } }
+  const mix = (A, B, t) => { if (t <= 0) return A; if (t >= 1) return B; let d = 0; for (let j = 0; j < 4; j++) d += A.q[j] * B.q[j]; const g = d < 0 ? -1 : 1, q = A.q.map((v, j) => lerp(v, B.q[j] * g, t)), l = Math.hypot(...q); return { p: A.p.map((v, j) => lerp(v, B.p[j], t) + (j === 2 ? Math.sin(t * Math.PI) * 1.6 : 0)), q: q.map((v) => v / l), s: lerp(A.s, B.s, t), b: lerp(A.b, B.b, t) + Math.sin(t * Math.PI) * .5, f: lerp(A.f, B.f, t) } }
 
   // ---- จังหวะ (หน่วย = ความสูงจอที่เลื่อนไป) ----
   const K = { ring: [.35, 1.45], grid: [2.35, 3.45], rays: [4.45, 5.45], end: 6.1 }
-  stage.style.setProperty('--len', K.end); root.classList.add('live'); size(); addEventListener('resize', size); document.fonts?.ready.then(size)
+  stage.style.setProperty('--len', K.end); cv.style.opacity = 1; size(); addEventListener('resize', size); document.fonts?.ready.then(size)
   const seg = (x, [a, b]) => clamp((x - a) / (b - a)), acts = [...stage.querySelectorAll('[data-in]')].map((e) => ({ e, in: +e.dataset.in, out: +(e.dataset.out || 99) }))
   const lines = stage.querySelectorAll('.logo path'), want = () => Math.min(K.end, Math.max(0, -stage.getBoundingClientRect().top / vh))
   let cur = want(), vel = 0, last = 0, t0 = performance.now(), on = true, raf = 0
   const frame = (now) => {
     raf = on ? requestAnimationFrame(frame) : 0
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const t = (now - t0) / 1000, prev = cur
+    // เวลาเฟรมย้อนได้ตอนกลับมาที่แท็บ ต้องกันค่าติดลบ
+    const dt = Math.min(.05, Math.max(.004, (now - last) / 1000)); last = now; const t = (now - t0) / 1000, prev = cur
     cur += (want() - cur) * (1 - Math.exp(-dt * 7)); vel += (Math.min(1, Math.abs(cur - prev) / dt * .55) - vel) * (1 - Math.exp(-dt * 9))
     const g1 = seg(cur, K.ring), g2 = seg(cur, K.grid), g3 = seg(cur, K.rays), spin = cur * .9 + t * .05, off = (cur - 3.9) * 1.3
     for (const a of acts) { const o = clamp((cur - a.in) / .25) * clamp((a.out - cur) / .25); a.e.style.opacity = o; a.e.style.transform = `translateY(${(cur < a.in + .25 ? 1 - o : o - 1) * 28}px)`; a.e.style.visibility = o ? 'visible' : 'hidden' }
@@ -95,7 +98,7 @@
       if (g2 <= 0) s = mix(scatter(i, t), ring(i, spin), st(g1, i / N))
       else if (g3 <= 0) s = mix(ring(i, spin), grid(i, off), st(g2, 1 - (i / 7 | 0) / 6 * .7 - (i % 7) / 6 * .3))
       else s = mix(grid(i, off), rays(i), st(g3, (i / 7 | 0) === 3 ? .35 + Math.abs(book(i) - 3) * .15 : o * .5))
-      gl.uniform4fv(card.u.q, s.q); gl.uniform3fv(card.u.pos, s.p); gl.uniform3f(card.u.k, s.s, s.b, (rnd(i, 8) - .5) * .8); gl.uniform2f(card.u.cell, 8 + i % 14, book(i))
+      gl.uniform4fv(card.u.q, s.q); gl.uniform3fv(card.u.pos, s.p); gl.uniform4f(card.u.k, s.s, s.b, (rnd(i, 8) - .5) * .8 * s.f, s.f * .97); gl.uniform2f(card.u.cell, 8 + i % 14, book(i))
       gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0)
     }
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fout); gl.blitFramebuffer(0, 0, cv.width, cv.height, 0, 0, cv.width, cv.height, gl.COLOR_BUFFER_BIT, gl.NEAREST)

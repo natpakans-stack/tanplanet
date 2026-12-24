@@ -11,6 +11,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('live')</script>
+<link rel="preload" as="image" href="/atlas.webp">
 <style>
 /* CI หน้าบ้าน tanplanet: ขาวดำ · Google Sans · container 1120 (myfolio/tokens.css) */
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -54,9 +56,9 @@ footer{display:flex;gap:24px;padding-block:28px;color:#6b6b6b;font-size:15px}foo
 
 /* ฉากเลื่อน (stage.js ใส่ .live เมื่อพร้อม · ไม่มี = เห็น .hero แบบนิ่ง) */
 .pin{display:none}.big{margin:clamp(12px,3svh,40px) 20px 0;font-size:clamp(38px,6vw,76px)!important;line-height:1.18;font-weight:600;letter-spacing:-.03em;color:#1f1f1f!important}
-.live body{background:#f6f6f7}.live .hero{display:none}.live #stage{height:calc((var(--len) + 1)*100svh);background:#f6f6f7;margin-top:-88px}
+.live body{background:#f6f6f7}.live .hero{display:none}.live #stage{height:calc((var(--len,6.1) + 1)*100svh);background:#f6f6f7;margin-top:-88px}
 .live .pin{display:block;position:sticky;top:0;height:100svh;overflow:hidden}
-.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .5s}.pin [data-in]:not(h1){opacity:0}
 .pin>:not(canvas):not(svg){position:absolute;z-index:3;margin:0;will-change:transform,opacity}
 .pin h1{inset:clamp(110px,16vh,170px) max(20px,3vw) auto;display:flex;justify-content:space-between;gap:20px;font-size:clamp(46px,7.4vw,124px);line-height:1.15;font-weight:600;letter-spacing:-.04em}
 .pin .cap,.pin .rise{left:20px;right:20px;text-align:center;font-size:clamp(34px,5.4vw,84px);font-weight:600;line-height:1.25;letter-spacing:-.03em}
@@ -81,7 +83,7 @@ footer{display:flex;gap:24px;padding-block:28px;color:#6b6b6b;font-size:15px}foo
 <svg class="logo" viewBox="0 0 245 120" aria-hidden="true"><path pathLength="1" d="M45 77H70Q79 77 80 69A43 43 0 0 1 165 69Q166 77 175 77H200"/><path pathLength="1" d="M122.500 57L88 91C73 106 70 116 52 116H15A11.500 11.500 0 0 1 15 93H58C82 93 92 115 122.500 115S163 93 187 93H230A11.500 11.500 0 0 1 230 116H193C175 116 172 106 157 91Z"/></svg><canvas aria-hidden="true"></canvas>
 <h1 data-in="-1" data-out=".75"><span>ทำเองก็ได้</span> <span>ให้ผมทำให้ก็ได้</span></h1>
 <p class="cap" data-in="1.15" data-out="1.95">หยิบงานจริง 40 กว่าชิ้น</p>
-<p class="cap" data-in="1.8" data-out="2.75">มาเรียงเป็นหนังสือ</p>
+<p class="cap" data-in="1.95" data-out="2.8">มาเรียงเป็นหนังสือ</p>
 <div class="side" data-in="3.4" data-out="4.6"><h2>เริ่มจาก<br>เรื่องที่<br>ติดอยู่</h2><p>เล่มบาง ๆ เล่มละเรื่อง<br>อ่านจบแล้วลงมือได้เลย</p><p class="in">จะทยอยออกทีละเล่ม<br>จนครบ 7 เล่มแรก</p><a class="btn" href="#shelf">ดูทั้ง 7 เล่ม</a></div>
 <p class="rise" data-in="5.2">7 เล่มแรก กำลังจะขึ้น</p>
 </div>
