@@ -10,7 +10,7 @@ const SAMPLE = { ebook: 'ทดลองอ่าน', tool: 'ดูเดโม
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const baht = (n) => (n ? `฿${n.toLocaleString('en-US')}` : 'ฟรี')
 const abs = (u) => (u.startsWith('/') ? SITE + u : u)
-const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.status === 'SALE' ? `<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span>` : '<span class="price soon">เร็ว ๆ นี้</span>'}</a></li>`
+const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.desc ? `<span class="gain">${esc(p.desc)}</span>` : ''}${p.status === 'SALE' ? `<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span>` : '<span class="price soon">เร็ว ๆ นี้</span>'}</a></li>`
 
 // ผลงาน/บทความของเรื่องนั้น — แหล่งเดียวคือ index.html (แก้ที่นั่นที่เดียว หน้าสินค้าเปลี่ยนตาม)
 let home
@@ -26,6 +26,9 @@ function media(p) {
   return `<div class="pd__media${any}"><div class="shots" tabindex="0" role="region" aria-label="รูปสินค้า ${shots.length} รูป เลื่อนดูได้">${shots.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.title)} รูปที่ ${i + 1}" width="750" height="1000" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
 <div class="thumbs">${shots.map((u, i) => `<button type="button" aria-label="ดูรูปที่ ${i + 1}"${i ? '' : ' aria-current="true"'}><img src="${esc(u)}" alt="" width="75" height="100" loading="lazy"></button>`).join('')}</div></div>`
 }
+
+// รายละเอียดจากหลังบ้าน: หัวข้อ ## แต่ละอัน = หนึ่งแถว (หัวข้อซ้าย เนื้อหาขวา)
+const sell = (h) => (h ? `<div class="sell">${h.split(/(?=<h2)/).filter((s) => s.trim()).map((s) => { const m = s.match(/^(<h2.*?<\/h2>)(.*)$/s); return `<section>${m?.[1] ?? ''}<div class="prose">${m?.[2] ?? s}</div></section>` }).join('')}</div>` : '')
 
 export function render(p, work) {
   const sale = p.status === 'SALE', url = `${SITE}/p/${p.slug}`, desc = p.desc || `${p.title} สินค้าดิจิทัลจาก tanplanet`
@@ -58,9 +61,10 @@ ${sale ? `<p class="pd__price">${baht(p.price)}${p.fullPrice ? `<s>${baht(p.full
 <p class="note">ชำระแล้วรับลิงก์ดาวน์โหลดทางอีเมล ไม่ต้องสมัครสมาชิก · <a class="link" href="/terms">เงื่อนไขการซื้อ</a></p>` : `<p class="pd__price">เร็ว ๆ นี้</p><p class="note">สินค้านี้ยังไม่เปิดขาย ถ้ารีบใช้ ให้ผมทำให้ได้</p><div class="acts"><a class="btn" href="https://myfolio.tanplanet.work/contact">เล่าโจทย์ให้ฟัง</a></div>`}
 ${p.sampleUrl ? `<p class="note"><a class="link" href="${esc(p.sampleUrl)}" target="_blank" rel="noopener">${SAMPLE[p.kind] ?? 'ดูตัวอย่าง'}</a></p>` : ''}
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-${p.bodyHtml ? `<div class="prose">${p.bodyHtml}</div>` : ''}</div></div>
-${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}
-${work ? `<section class="sec">${work.replace(/h4>/g, 'h2>')}</section>` : ''}${TAIL}`
+</div></div>
+${sell(p.bodyHtml)}
+${work ? `<section class="sec">${work.replace(/h4>/g, 'h2>')}</section>` : ''}
+${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}${TAIL}`
 }
 
 export default async function handler(req, res) {

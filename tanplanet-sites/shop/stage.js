@@ -37,7 +37,8 @@
   const scr = tex(gl.LINEAR), fms = gl.createFramebuffer(), fout = gl.createFramebuffer(), rc = gl.createRenderbuffer(), rd = gl.createRenderbuffer()
 
   // ---- ขนาดจอ + ตำแหน่งรังสี (อ่านจาก svg โลโก้จริง) ----
-  let W, vw, vh, narrow, sun, gap
+  let W, vw, vh, narrow, sun, gap, atEnd = false
+  const end = document.querySelector('.end'), pin = cv.parentNode, home = cv.nextSibling
   const svg = stage.querySelector('.logo')
   const size = () => {
     vw = cv.clientWidth; vh = cv.clientHeight; W = H * vw / vh; narrow = vw < 760
@@ -46,6 +47,7 @@
     for (const [b, f, a] of [[rc, gl.RGBA8, gl.COLOR_ATTACHMENT0], [rd, gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, ms, f, cv.width, cv.height); gl.bindFramebuffer(gl.FRAMEBUFFER, fms); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, b) }
     gl.bindTexture(gl.TEXTURE_2D, scr); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cv.width, cv.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
     gl.bindFramebuffer(gl.FRAMEBUFFER, fout); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scr, 0)
+    if (atEnd) return
     const b = svg.getBoundingClientRect(), c = cv.getBoundingClientRect(), u = b.width / 245, px = H / vh
     const h1 = stage.querySelector('h1'), a = h1.offsetTop, z = a + h1.offsetHeight
     gap = [H / 2 - a * px, (a - 94) * px, H / 2 - z * px, (vh - z) * px] // จอแคบ: ที่ว่างเหนือหัวเรื่อง (ใต้เมนู) [ขอบ, สูง] + ใต้หัวเรื่อง [ขอบ, สูง]
@@ -75,6 +77,11 @@
     if (mid) px = px * .2 - W * .06
     return { p: [px, py + Math.sin(t * .5 + i) * .12, -2 + rnd(i, 2) * 3], q: mul(Q(...Z, (rnd(i, 3) - .5) * 2.4 + Math.sin(t * .3 + i) * .08), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .15))), s: narrow ? .72 : mid ? Math.min(.92, W * .092) : .92, b: .5 + rnd(i, 6) * .4, f: 1 }
   }
+  // ท่อนปิดหน้า: 14 ปกโคจรช้า ๆ รอบข้อความ เว้นกลางจอ
+  const around = (i, t) => { const a = i / 14 * TAU + t * .045, far = i % 2 ? 1.12 : .88
+    // จอแคบ: แถวบน/ล่างอย่างละ 7 ใบ ไม่โคจรทับข้อความ
+    const x = narrow ? (i % 7 - 3) / 3 * W * .46 : Math.cos(a) * W * .43 * far, y = narrow ? (i < 7 ? 1 : -1) * H * (i % 2 ? .43 : .31) : Math.sin(a) * H * .44 * far
+    return { p: [x, y + Math.sin(t * .5 + i) * .12, -1 + rnd(i, 2) * 2], q: mul(Q(...Z, (rnd(i, 3) - .5) * 1.8 + Math.sin(t * .3 + i) * .1), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .2))), s: narrow ? .46 : .8, b: .5 + rnd(i, 6) * .4, f: 1 } }
   const tilt = Q(...X, .3)
   const ring = (i, spin) => { const a = i / N * TAU + spin, k = narrow ? .62 : 1, r = 2.15 * k; const p = app(tilt, [Math.sin(a) * r, 0, Math.cos(a) * r]); p[1] += narrow ? .9 : .7; return { p, q: mul(tilt, Q(...Y, a - Math.PI / 2)), s: 1.42 * k, b: .55, f: 0 } }
   const plane = mul(Q(...X, -.72), Q(...Z, .42))
@@ -89,32 +96,39 @@
   stage.style.setProperty('--len', K.end); cv.style.opacity = 1; size(); addEventListener('resize', size); document.fonts?.ready.then(size)
   const seg = (x, [a, b]) => clamp((x - a) / (b - a)), acts = [...stage.querySelectorAll('[data-in]')].map((e) => ({ e, in: +e.dataset.in, out: +(e.dataset.out || 99) }))
   const lines = stage.querySelectorAll('.logo path'), want = () => Math.min(K.end, Math.max(0, -stage.getBoundingClientRect().top / vh))
-  let cur = want(), vel = 0, last = 0, t0 = performance.now(), on = true, raf = 0
+  let cur = want(), vel = 0, last = 0, t0 = performance.now(), on = true, raf = 0, sy = scrollY
   const frame = (now) => {
     raf = on ? requestAnimationFrame(frame) : 0
     // เวลาเฟรมย้อนได้ตอนกลับมาที่แท็บ ต้องกันค่าติดลบ
     const dt = Math.min(.05, Math.max(.004, (now - last) / 1000)); last = now; const t = (now - t0) / 1000, prev = cur
-    cur += (want() - cur) * (1 - Math.exp(-dt * 7)); vel += (Math.min(1, Math.abs(cur - prev) / dt * .55) - vel) * (1 - Math.exp(-dt * 9))
+    cur += (want() - cur) * (1 - Math.exp(-dt * 7)); const dy = atEnd ? (scrollY - sy) / vh : cur - prev; sy = scrollY; vel += (Math.min(1, Math.abs(dy) / dt * .55) - vel) * (1 - Math.exp(-dt * 9))
     const g1 = seg(cur, K.ring), g2 = seg(cur, K.grid), g3 = seg(cur, K.rays), spin = cur * .9 + t * .05, off = (cur - 3.9) * 1.3
     for (const a of acts) { const o = clamp((cur - a.in) / .25) * clamp((a.out - cur) / .25); a.e.style.opacity = o; a.e.style.transform = `translateY(${(cur < a.in + .25 ? 1 - o : o - 1) * 28}px)`; a.e.style.visibility = o ? 'visible' : 'hidden' }
     const cut = ease(clamp((cur - K.grid[1] + .35) / .35)) * (1 - ease(clamp((cur - K.rays[0] + .1) / .25))) // ตัดครึ่งจอเฉพาะตอนกำแพงปก
-    cv.style.clipPath = cut > .001 ? (narrow ? `inset(0 0 ${cut * 50}% 0)` : `inset(0 ${cut * 50}% 0 0)`) : 'none'
+    cv.style.clipPath = cut > .001 && !atEnd ? (narrow ? `inset(0 0 ${cut * 50}% 0)` : `inset(0 ${cut * 50}% 0 0)`) : 'none'
     const draw = ease(clamp((cur - K.rays[0] - .3) / .8)); svg.style.opacity = draw ? 1 : 0; lines.forEach((l) => l.style.strokeDashoffset = 1 - draw)
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fms); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.useProgram(card.p); gl.bindVertexArray(vao); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.uniform1f(card.u.W, W)
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < (atEnd ? 14 : N); i++) {
       const st = (g, k) => ease(clamp(g * 1.6 - k * .6)), o = rnd(i, 9)
-      let s = g3 < 1 || (i / 7 | 0) === 3 ? null : 0; if (s === 0) continue
-      if (g2 <= 0) s = mix(scatter(i, t), ring(i, spin), st(g1, i / N))
+      let s = atEnd || g3 < 1 || (i / 7 | 0) === 3 ? null : 0; if (s === 0) continue
+      if (atEnd) s = around(i, t)
+      else if (g2 <= 0) s = mix(scatter(i, t), ring(i, spin), st(g1, i / N))
       else if (g3 <= 0) s = mix(ring(i, spin), grid(i, off), st(g2, 1 - (i / 7 | 0) / 6 * .7 - (i % 7) / 6 * .3))
       else s = mix(grid(i, off), rays(i), st(g3, (i / 7 | 0) === 3 ? .35 + Math.abs(book(i) - 3) * .15 : o * .5))
-      gl.uniform4fv(card.u.q, s.q); gl.uniform3fv(card.u.pos, s.p); gl.uniform4f(card.u.k, s.s, s.b, (rnd(i, 8) - .5) * .8 * s.f, s.f * .97); gl.uniform2f(card.u.cell, 8 + i % 14, book(i))
+      gl.uniform4fv(card.u.q, s.q); gl.uniform3fv(card.u.pos, s.p); gl.uniform4f(card.u.k, s.s, s.b, (rnd(i, 8) - .5) * .8 * s.f, s.f * .97); gl.uniform2f(card.u.cell, atEnd ? i % 7 : 8 + i % 14, book(i))
       gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0)
     }
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fout); gl.blitFramebuffer(0, 0, cv.width, cv.height, 0, 0, cv.width, cv.height, gl.COLOR_BUFFER_BIT, gl.NEAREST)
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.useProgram(post.p); gl.bindVertexArray(empty); gl.bindTexture(gl.TEXTURE_2D, scr)
     gl.uniform1f(post.u.v, vel * .22); gl.uniform1f(post.u.asp, vw / vh); gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) } }).observe(stage)
+  // canvas ใบเดียวใช้สองที่: ฉากบน กับท่อนปิด (ไม่มีทางเห็นพร้อมกัน)
+  const seen = new Map(), io = new IntersectionObserver((es) => {
+    for (const e of es) seen.set(e.target, e.isIntersecting)
+    const go = !!seen.get(end) && !seen.get(stage)
+    if (go !== atEnd) { atEnd = go; go ? end.prepend(cv) : pin.insertBefore(cv, home); size() }
+    on = atEnd || !!seen.get(stage); if (on && !raf) { last = performance.now(); sy = scrollY; raf = requestAnimationFrame(frame) }
+  }); io.observe(stage); io.observe(end)
 })()

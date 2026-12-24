@@ -27,7 +27,7 @@ TH = f"""<h1>นโยบายความเป็นส่วนตัว</h1
 <li>ถ้าเบราว์เซอร์เปิด Do Not Track หรือ Global Privacy Control จะไม่นับเลย</li>
 <li>เก็บ 13 เดือนแล้วลบ</li></ul>
 <h2>3. คุกกี้และบริการภายนอก</h2>
-<ul><li>เว็บนี้ไม่ใช้คุกกี้ติดตามหรือโฆษณา จึงไม่มีแถบขอความยินยอมคุกกี้</li>
+<ul><li>เว็บนี้ไม่ใช้คุกกี้ติดตามหรือโฆษณา ส่วน shop.tanplanet.work จะถามก่อนเก็บสถิติการเข้าชม ถ้าไม่ให้ ตัวนับจะไม่ทำงาน และเปลี่ยนใจได้ที่ท้ายหน้าร้าน คำตอบเก็บไว้ในเบราว์เซอร์ของคุณ</li>
 <li>ฟอนต์บางส่วนโหลดจาก Google Fonts และเว็บฝากไว้ที่ Vercel และ GitHub Pages ผู้ให้บริการเหล่านี้อาจเห็น IP ตามปกติของการโหลดไฟล์ ตามนโยบายของแต่ละราย</li>
 <li>ตัวนับและข้อความติดต่อส่งไปที่หลังบ้านของเว็บ (Vercel) และเก็บในฐานข้อมูล Neon</li></ul>
 <h2>4. สิทธิ์ของคุณ</h2>
@@ -48,7 +48,7 @@ EN = f"""<h1>Privacy policy</h1>
 <li>If your browser sends Do Not Track or Global Privacy Control, you are not counted at all.</li>
 <li>Kept for 13 months, then deleted.</li></ul>
 <h2>3. Cookies and third parties</h2>
-<ul><li>The sites use no tracking or advertising cookies, so there is no cookie banner.</li>
+<ul><li>The sites use no tracking or advertising cookies. shop.tanplanet.work asks before counting visits. If you say no, the counter does not run, and you can change your answer at the bottom of any shop page. Your answer is stored in your own browser.</li>
 <li>Some fonts load from Google Fonts, and the sites are hosted on Vercel and GitHub Pages. These providers may see your IP address as part of serving files, under their own policies.</li>
 <li>Visit counts and contact messages go to the site's own backend (Vercel) and are stored in a Neon database.</li></ul>
 <h2>4. Your rights</h2>
