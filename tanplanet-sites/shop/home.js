@@ -23,9 +23,9 @@
   const size = () => { W = stage.clientWidth; H = stage.clientHeight; const h = Math.min(H, W * 1.3); tiles.forEach((t) => { t.style.width = `${h * .75}px`; t.style.height = `${h}px`; t.style.margin = `${-h / 2}px 0 0 ${-h * .375}px`; t.style.borderRadius = `${h * .02}px` }); wake(0) }
   const pose = (dt) => { const h = Math.min(H, W * 1.3), a = dt ? 1 - Math.exp(-dt * 7) : 1; let busy = false
     tiles.forEach((t, k) => { const j = k === on ? 0 : k < on ? k + 1 : k, q = poses[on](j, fr), u = q.k ? Math.min(W, H) : 0
-      const to = [q.x * (u || W) + (q.cx || 0) * h * q.s * .8, q.y * (u || H) + (q.cy || 0) * h * q.s * 1.05, q.s, q.r, q.ry, q.o], c = now[k] || to.slice()
+      const to = [q.x * (u || W) + (q.cx || 0) * h * q.s * .8, q.y * (u || H) + (q.cy || 0) * h * q.s * 1.05, q.s, q.r, q.ry, q.o, j ? h * (.012 + Math.min(j, 6) * .0025) : 0], c = now[k] || to.slice()
       now[k] = c.map((v, i) => { const d = to[i] - v; if (Math.abs(d) > (i === 2 || i === 5 ? .002 : .2)) { busy = true; return v + d * a } return to[i] })
-      const [x, y, s, r, ry, o] = now[k]; t.style.transform = `perspective(1200px) translate(${x}px,${y}px) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`; t.style.opacity = o; t.style.zIndex = q.z })
+      const [x, y, s, r, ry, o, b] = now[k]; t.style.transform = `perspective(1200px) translate(${x}px,${y}px) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`; t.style.opacity = o; t.style.filter = b > .3 && o ? `blur(${b.toFixed(1)}px)` : '' /* เล่มที่พูดถึงคมเล่มเดียว ที่เหลือเบลอตามลำดับ */; t.style.zIndex = q.z })
     return busy }
   const roll = (n) => { const dt = Math.min(.05, (n - slast) / 1000 || .016); slast = n; sraf = pose(dt) ? requestAnimationFrame(roll) : 0 }
   const wake = (move = 1) => { if (on < 0) return; if (!live || !move) return void pose(0); if (!sraf) { slast = 0; sraf = requestAnimationFrame(roll) } }

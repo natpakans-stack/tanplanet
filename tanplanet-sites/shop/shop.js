@@ -3,7 +3,7 @@
   const local = ['localhost', '127.0.0.1'].includes(location.hostname)
   const API = (local ? '' : 'https://tanplanet-cms.vercel.app') + '/api/shop'
   const $ = (s, r = document) => r.querySelector(s)
-  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null && k !== '')); return n }
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null && k !== '' && k !== false)); return n }
   const baht = (n) => (n ? '฿' + n.toLocaleString('en-US') : 'ฟรี')
   const fit = (p) => (p.kind === 'ebook' ? '' : 'fit') // ไม่ใช่หนังสือ = รูปสัดส่วนไหนก็ได้ เห็นทั้งรูป
   const KEY = 'tp-cart'
@@ -13,7 +13,7 @@
   const ask = () => {
     if ($('.ask')) return $('.ask button').focus()
     const was = stat.get(), pick = (v) => { stat.set(v); bar.remove(); dispatchEvent(new Event('resize')); if (v === was) return; if (v === 'yes') count(); else if (was) location.reload() } // ถอนคำยินยอม = โหลดใหม่ให้ตัวนับหยุด
-    const bar = el('section', { className: 'ask', ariaLabel: 'การเก็บสถิติ' }, el('p', {}, 'ขอเก็บสถิติการเข้าชมได้ไหม ', el('a', { href: 'https://myfolio.tanplanet.work/privacy' }, 'เก็บอะไรบ้าง')), el('div', {}, el('button', { type: 'button', className: 'btn', onclick: () => pick('no') }, 'ไม่ให้'), el('button', { type: 'button', className: 'btn', onclick: () => pick('yes') }, 'ได้')))
+    const bar = el('section', { className: 'ask', ariaLabel: 'การเก็บสถิติ' }, el('p', {}, 'ขอเก็บสถิติการเข้าชมได้ไหม ', el('a', { href: 'https://myfolio.tanplanet.work/privacy' }, 'เก็บอะไรบ้าง')), el('div', {}, el('button', { type: 'button', className: 'btn btn--line', onclick: () => pick('no') }, 'ไม่ให้'), el('button', { type: 'button', className: 'btn', onclick: () => pick('yes') }, 'ได้')))
     document.body.append(bar); dispatchEvent(new Event('resize')); return bar
   }
   if (stat.get() === 'yes') count(); else if (!stat.get()) ask()
@@ -28,6 +28,15 @@
     return j
   }
   badge()
+
+  // ตะกร้า → ของที่จ่ายจริง: ตัดของที่ปิดขายและเล่มที่อยู่ในชุดรวมแล้ว · offer = ชุดรวมที่มีเล่มในตะกร้าอยู่
+  const sort = (all) => {
+    const want = read(), sale = all.filter((p) => p.status === 'SALE' && want.includes(p.slug)), dup = new Set(sale.flatMap((p) => p.parts || [])), mine = sale.filter((p) => !dup.has(p.slug)), gone = want.length - sale.length
+    write(mine.map((p) => p.slug))
+    const set = all.find((s) => s.kind === 'bundle' && s.status === 'SALE' && !want.includes(s.slug) && mine.some((p) => s.parts.includes(p.slug)))
+    return { mine, note: [gone > 0 && `เอาสินค้าที่ปิดขายแล้วออก ${gone} รายการ`, sale.length > mine.length && 'เอาเล่มที่อยู่ในชุดแล้วออกให้ ไม่ต้องจ่ายซ้ำ'].filter(Boolean).join(' '),
+      offer: (redraw) => set ? el('div', { className: 'swap' }, el('p', {}, el('b', {}, `${set.title} ${baht(set.price)}`), el('span', {}, `ได้ครบ ${set.parts.length} เล่ม รวมเล่มที่เลือกไว้`)), el('button', { type: 'button', className: 'btn btn--line', onclick: () => { write([...read(), set.slug]); redraw() } }, 'เปลี่ยนเป็นชุดนี้')) : '' }
+  }
 
   // ข้อความเด้งบอกผล (ช่องเดียวทั้งหน้า โปรแกรมอ่านจออ่านให้) · act = ลิงก์หรือปุ่มทำต่อ
   const box0 = el('div', { className: 'toast off' }); box0.setAttribute('role', 'status'); document.body.append(box0)
@@ -53,27 +62,35 @@
   const side = el('dialog', { className: 'side-cart' }); side.setAttribute('aria-labelledby', 'sc-h'); document.body.append(side)
   side.addEventListener('click', (e) => { if (e.target === side) side.close() }) // กดพื้นมืด = ปิด
   const shut = (cls, text) => el('button', { type: 'button', className: cls, onclick: () => side.close() }, text)
+  const books = (list) => list.map((i) => el('li', {}, el('a', { href: `/p/${i.slug}` }, el('img', { src: i.cover, className: fit(i), alt: '', width: 120, height: 160, loading: 'lazy' }), i.title)))
   const paint = async () => {
     const x = shut('sc__x', ''); x.setAttribute('aria-label', 'ปิดตะกร้า')
     const body = el('div', { className: 'sc__body' }), foot = el('div', { className: 'sc__foot' }), h = el('h2', { id: 'sc-h', tabIndex: -1 }, 'ตะกร้า')
     side.replaceChildren(el('div', { className: 'sc__head' }, h, x), body, foot)
-    const empty = () => { body.replaceChildren(el('p', {}, 'ตะกร้ายังว่าง'), el('p', { className: 'muted' }, 'เลือกเรื่องที่ติดอยู่ก่อน จ่ายแล้วไฟล์ส่งเข้าอีเมล')); foot.replaceChildren(el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูสินค้าทั้งหมด')) }
+    // ตะกร้าว่าง: บอกว่าทำอะไรต่อได้ + หนังสือให้เลือก + น้องแกะโผล่เหนือปุ่ม
+    const empty = async () => {
+      const pick = el('ul', { className: 'lk__more' })
+      body.className = 'sc__body sc__none'
+      body.replaceChildren(el('p', { className: 'sc__big' }, 'ยังไม่มีอะไรในตะกร้า'), el('p', { className: 'muted' }, 'หยิบเรื่องที่ติดอยู่ใส่ไว้ก่อนได้ จ่ายแล้วไฟล์ส่งเข้าอีเมล'), pick, el('img', { className: 'sc__baa', src: '/mail/sheep.png', alt: '', width: 220, height: 130 }))
+      foot.replaceChildren(el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูสินค้าทั้งหมด'))
+      const { items } = await call('/products').catch(() => ({ items: [] }))
+      pick.append(...books(items.filter((i) => i.kind !== 'bundle')))
+    }
     if (!read().length) return empty()
     body.replaceChildren(el('p', { className: 'muted' }, 'กำลังโหลด'))
     let items
     try { ({ items } = await call('/products')) } catch (e) { body.replaceChildren(el('p', {}, e.message)); foot.replaceChildren(el('button', { type: 'button', className: 'btn', onclick: paint }, 'ลองอีกครั้ง')); return }
-    const mine = items.filter((p) => p.status === 'SALE' && read().includes(p.slug)), gone = read().length - mine.length
-    if (gone > 0) write(mine.map((p) => p.slug))
+    const { mine, note, offer } = sort(items)
     if (!mine.length) empty()
     else {
       body.replaceChildren(el('ul', { className: 'lines' }, ...mine.map((p) => {
         const rm = el('button', { type: 'button', onclick: async () => { write(read().filter((s) => s !== p.slug)); await paint(); $('#sc-h').focus() } }, 'เอาออก'); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
         return el('li', {}, el('img', { src: p.cover, className: fit(p), alt: '', width: 72, height: 96 }), el('div', {}, el('a', { href: `/p/${p.slug}` }, p.title), rm), el('strong', {}, baht(p.price), p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null))
-      })))
+      })), offer(async () => { await paint(); $('#sc-h').focus() }))
       const total = mine.reduce((s, p) => s + p.price, 0)
       foot.replaceChildren(el('p', { className: 'sum' }, el('span', {}, 'รวม'), el('span', {}, baht(total))), el('a', { className: 'btn', href: '/cart' }, total ? 'ไปชำระเงิน' : 'ไปรับไฟล์'), shut('btn btn--line', 'เลือกดูต่อ'))
     }
-    if (gone > 0) body.prepend(el('p', { className: 'msg' }, `เอาสินค้าที่ปิดขายแล้วออก ${gone} รายการ`))
+    if (note) body.prepend(el('p', { className: 'msg' }, note))
   }
   const openCart = () => { paint(); if (!side.open) side.showModal(); $('#sc-h').focus() }
   // เอาออกในแผง → ปุ่มในหน้าสินค้ากลับเป็น "ใส่ตะกร้า"
@@ -90,6 +107,48 @@
     if (b.dataset.buy) location.href = '/cart'
     else { inCart(b); openCart() }
   })
+
+  // ทดลองอ่านแล้วกลับมาหน้าสินค้า = ถามครั้งเดียวว่าถูกใจไหม (read.js ฝากชื่อเล่มไว้ตอนเลื่อนเลยหน้าแรก) · ปุ่มย้อนกลับของเบราว์เซอร์ก็ใช้ได้
+  const liked = async () => {
+    const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1]
+    try { if (!slug || sessionStorage.getItem('tp-liked') !== slug) return; sessionStorage.removeItem('tp-liked') } catch { return }
+    if (read().includes(slug)) return
+    const { items } = await call('/products').catch(() => ({ items: [] })), p = items.find((x) => x.slug === slug && x.status === 'SALE')
+    if (!p || side.open) return
+    const x = shut('sc__x', ''); x.setAttribute('aria-label', 'ปิด')
+    const buy = el('button', { type: 'button', className: 'btn' }, p.price ? 'ซื้อเลย' : 'รับฟรีทางอีเมล'), add = el('button', { type: 'button', className: 'btn btn--line' }, 'ใส่ตะกร้า'); buy.dataset.buy = add.dataset.add = slug
+    const more = items.filter((i) => i.slug !== slug && i.kind !== 'bundle').sort((m, n) => (n.topic === p.topic) - (m.topic === p.topic)).slice(0, 4)
+    side.replaceChildren(el('div', { className: 'sc__head' }, el('h2', { id: 'sc-h', tabIndex: -1 }, 'ถูกใจเล่มนี้ไหม'), x),
+      el('div', { className: 'sc__body' }, el('p', {}, 'ซื้อแล้วอ่านต่อได้เลย หรือใส่ตะกร้าไว้ก่อนก็ได้'),
+        el('div', { className: 'lk' }, el('img', { src: p.cover, className: fit(p), alt: '', width: 120, height: 160 }), el('div', {}, el('b', {}, p.title), el('strong', {}, baht(p.price), p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null))),
+        more.length ? el('h3', {}, 'เล่มอื่นที่น่าจะชอบ') : '', el('ul', { className: 'lk__more' }, ...books(more))),
+      el('div', { className: 'sc__foot' }, buy, add))
+    side.showModal(); $('#sc-h').focus()
+  }
+  addEventListener('pageshow', liked)
+
+  // คลิปในหน้าสินค้า: เล่นเมื่อเห็นบนจอ · คนที่ตั้งลดการเคลื่อนไหวต้องกดเล่นเอง
+  for (const v of document.querySelectorAll('[data-clip]')) {
+    const b = v.nextElementSibling; let off = matchMedia('(prefers-reduced-motion:reduce)').matches
+    const mark = () => { b.classList.toggle('is-off', v.paused); b.setAttribute('aria-label', v.paused ? 'เล่นคลิป' : 'หยุดคลิป') }
+    v.onplay = v.onpause = mark; mark(); b.onclick = () => { off = !v.paused; off ? v.pause() : v.play() }
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!off) v.play().catch(() => {}) }, { threshold: .25 }).observe(v)
+  }
+
+  // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
+  const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
+  up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+  const far = () => { up.hidden = scrollY < innerHeight * 1.5 }
+  addEventListener('scroll', far, { passive: true }); far()
+
+  // ปุ่มทักเพจลอยมุมขวา: หน้าแรกขึ้นเมื่อเลื่อนถึงชั้นหนังสือ · ถึง footer แล้วหลบ (ใน footer มีลิงก์เดียวกัน)
+  const from = $('#shelf'), end = $('footer'), cta = $('.pd .acts') // มือถือ: รอให้เลื่อนพ้นปุ่มหลักก่อน ไม่ให้ลอยทับ
+  if (end && !$('.rdp') && (from || /^\/(p\/|cart|order)/.test(location.pathname))) {
+    const chat = el('a', { className: 'chat', href: 'https://m.me/61593379727249', target: '_blank', rel: 'noopener' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('span', {}, 'ทักเพจ', el('small', {}, 'แกะเรื่องเล่า')))
+    const see = () => { chat.hidden = (cta && innerWidth <= 720 && cta.getBoundingClientRect().bottom > 0) || (from && from.getBoundingClientRect().top > innerHeight / 2) || end.getBoundingClientRect().top < innerHeight }
+    document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
+  }
+  document.body.append(up)
 
   // หน้าสินค้าหลายรูป: กดรูปย่อ = เลื่อนไปรูปนั้น · ปัดเอง = รูปย่อตาม
   const shots = $('.shots')
@@ -117,7 +176,17 @@
   $('[data-picks]')?.replaceWith(picks())
 
   // หน้าแรก: รายชื่อเล่มในแต่ละเรื่อง → การ์ดสินค้าจากหลังบ้าน (ดึงไม่ได้ = การ์ดที่ฝังใน index.html อยู่ครบ)
-  if ($('#shelf')) call('/products').then(({ items }) => {
+  if ($('#shelf')) call('/products').then(({ items: all }) => {
+    const items = all.filter((p) => p.kind !== 'bundle')
+    // ชุดรวม: แถบใต้ชั้นหนังสือ
+    $('#set').append(...all.filter((p) => p.kind === 'bundle').map((s) => {
+      const inn = all.filter((p) => s.parts.includes(p.slug)), out = inn.filter((p) => p.status === 'SALE').length, sale = s.status === 'SALE'
+      const mid = (inn.length - 1) / 2, act = el('div', {}, sale ? el('p', { className: 'pd__price' }, baht(s.price), s.fullPrice ? el('s', {}, baht(s.fullPrice)) : null) : '', el('p', { className: 'acts' }, sale ? el('button', { type: 'button', className: 'btn' }, 'ซื้อทั้งชุด') : '', el('a', { className: sale ? 'btn btn--line' : 'btn', href: `/p/${s.slug}` }, sale ? 'ดูรายละเอียด' : 'ดูว่าได้อะไรบ้าง')))
+      return el('article', { className: 'set' }, el('div', {}, el('h2', {}, s.title), el('p', { className: 'pd__lead' }, s.desc),
+        sale && out < inn.length && el('p', { className: 'note' }, `อ่านได้ทันที ${out} เล่ม อีก ${inn.length - out} เล่มได้เองเมื่อออก ไม่ต้องจ่ายเพิ่ม`)), act,
+        el('div', { className: 'fan' }, ...inn.map((p, i) => { const a = el('a', { href: `/p/${p.slug}` }, el('img', { src: p.cover, alt: '', width: 375, height: 500, loading: 'lazy' }), el('span', {}, p.title)); a.style.cssText = `--i:${i - mid};--y:${(i - mid) ** 2}`; a.setAttribute('aria-label', p.title); return a })))
+    }))
+    for (const b of document.querySelectorAll('#set button')) b.dataset.buy = b.closest('.set').querySelector('.acts a').pathname.slice(3)
     // สินค้าที่ไม่เข้า 3 เรื่องหลัก → เพิ่มแถว "เรื่องอื่น" ท้ายชั้นเมื่อมีของ
     if (items.some((p) => p.topic === 'other')) { const a = $('#web').cloneNode(true); a.id = 'other'; $('h3', a).textContent = 'เรื่องอื่น'; $('.svc span', a).textContent = 'มีเรื่องอื่นที่อยากให้ช่วย เล่ามาได้'; $('.more', a).remove(); $('.cols').append(a) }
     for (const art of document.querySelectorAll('#shelf article')) {
@@ -136,9 +205,7 @@
     h1.textContent = 'ตะกร้า'
     let data
     try { data = await call('/products') } catch (e) { return cart.replaceChildren(el('p', { className: 'pd__lead' }, e.message), el('p', { className: 'acts' }, el('button', { type: 'button', className: 'btn', onclick: draw }, 'ลองอีกครั้ง'))) }
-    const items = data.items.filter((p) => p.status === 'SALE' && read().includes(p.slug))
-    const gone = read().length - items.length
-    write(items.map((p) => p.slug)); const note = gone > 0 && el('p', { className: 'msg' }, `เอาสินค้าที่ปิดขายแล้วออก ${gone} รายการ`)
+    const { mine: items, note: said, offer } = sort(data.items), note = said && el('p', { className: 'msg' }, said)
     if (!items.length) { empty(); if (note) cart.prepend(note); return }
     const total = items.reduce((s, p) => s + p.price, 0)
     const err = el('p', { className: 'err' }); err.setAttribute('role', 'alert')
@@ -160,10 +227,10 @@
     // กลับจากหน้า Stripe ด้วยปุ่มย้อน (bfcache) → ปุ่มต้องกดได้อีก
     addEventListener('pageshow', () => busy(go, false, label))
     const back = new URLSearchParams(location.search).has('cancelled') && el('p', { className: 'msg' }, 'ยังไม่ได้ชำระเงิน สินค้ายังอยู่ในตะกร้า กดชำระเงินใหม่ได้เลย')
-    cart.replaceChildren(back || '', note || '', el('div', { className: 'co' }, el('ul', { className: 'lines' }, ...items.map((p) => {
+    cart.replaceChildren(back || '', note || '', el('div', { className: 'co' }, el('div', {}, el('ul', { className: 'lines' }, ...items.map((p) => {
       const rm = el('button', { type: 'button', onclick: () => { const was = read(); write(was.filter((s) => s !== p.slug)); draw(); cart.focus(); toast(`เอา “${p.title}” ออกแล้ว`, el('button', { type: 'button', onclick: () => { write(was); draw(); box0.classList.add('off') } }, 'เลิกทำ')) } }, 'เอาออก'); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
       return el('li', {}, el('img', { src: p.cover, className: fit(p), alt: '', width: 72, height: 96 }), el('div', {}, el('a', { href: `/p/${p.slug}` }, p.title), rm), el('strong', {}, baht(p.price)))
-    })), form))
+    })), offer(() => { draw(); cart.focus() })), form))
   })()
 
   // คำสั่งซื้อ: /order?k=<ลิงก์จากอีเมลหรือหลังจ่าย> · ไม่มี k = ของที่ซื้อ หรือฟอร์มขอลิงก์เข้าดู
@@ -172,7 +239,7 @@
   const kind = (f) => (f.match(/\.([a-z0-9]{2,5})$/i) || [, 'ไฟล์'])[1].toUpperCase()
   // การ์ดต่อเล่ม: ปกบนพื้นม่วงอ่อน (ชุดเดียวกับอีเมล) + ไฟล์ทุกไฟล์ของเล่มนั้น · token = ลิงก์คำสั่งซื้อของเล่มนั้น
   const owned = (i, token) => el('li', { className: 'dl' }, el('div', { className: 'dl__cover' }, i.cover && el('img', { src: i.cover, className: i.kind === 'ebook' ? '' : 'any', alt: '', width: 210, height: 280 })),
-    el('div', { className: 'dl__body' }, el('h2', {}, i.title), i.no && el('p', { className: 'muted' }, `ซื้อเมื่อ ${new Date(i.paidAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })} · ${i.no}`), el('ul', {}, ...i.files.map((f, x) => {
+    el('div', { className: 'dl__body' }, el('h2', {}, i.title), i.no && el('p', { className: 'muted' }, `ซื้อเมื่อ ${new Date(i.paidAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })} · ${i.no}`), i.soon && el('p', { className: 'muted' }, 'ยังไม่ออก ออกเมื่อไรจะขึ้นที่นี่เอง'), el('ul', {}, ...i.files.map((f, x) => {
       const go = el('a', { className: 'btn', href: `${API}/orders/${encodeURIComponent(token)}/files/${i.slug}/${x}`, rel: 'nofollow', onclick: () => { go.textContent = 'กำลังเริ่มดาวน์โหลด'; setTimeout(() => { go.textContent = 'ดาวน์โหลดอีกครั้ง' }, 5000) } }, 'ดาวน์โหลด'); go.setAttribute('aria-label', `ดาวน์โหลด ${f}`)
       return el('li', {}, el('b', {}, kind(f)), el('span', {}, f), go)
     }))))
@@ -203,6 +270,20 @@
     const form = [...box.children]
     say('กำลังตรวจคำสั่งซื้อ', 'รอสักครู่')
     let n = 0
+    // ชื่อในใบเสร็จ: ไม่กรอก = ใช้อีเมล · แก้ได้เรื่อย ๆ
+    const nameForm = (o) => {
+      const b = o.buyer || {}, er = el('p', { className: 'err' }), go = el('button', { className: 'btn' }, 'บันทึก'), field = (label, node) => el('label', {}, label, node)
+      er.setAttribute('role', 'alert')
+      const name = el('input', { name: 'name', type: 'text', value: b.name || '', maxLength: 150, autocomplete: 'name' }), address = el('textarea', { name: 'address', rows: 2, value: b.address || '', maxLength: 400, autocomplete: 'street-address' }), tax = el('input', { name: 'tax', type: 'text', inputMode: 'numeric', value: b.taxId || '', maxLength: 20 })
+      const f = el('form', { className: 'f f--name', noValidate: true, onsubmit: async (e) => {
+        e.preventDefault(); er.textContent = ''; const id = tax.value.replace(/[\s-]/g, '')
+        if (!name.value.trim()) { er.textContent = 'ใส่ชื่อก่อน'; return name.focus() }
+        if (id && !/^\d{13}$/.test(id)) { er.textContent = 'เลขผู้เสียภาษีมี 13 หลัก'; return tax.focus() }
+        busy(go, true, 'กำลังบันทึก')
+        try { await call(`/orders/${encodeURIComponent(k)}/buyer`, { name: name.value, address: address.value, taxId: id }); busy(go, false, 'บันทึกแล้ว'); setTimeout(() => { go.textContent = 'บันทึก' }, 2500) } catch (x) { er.textContent = x.message; busy(go, false, 'บันทึก') }
+      } }, field('ชื่อหรือบริษัท', name), field('ที่อยู่ (ไม่ใส่ก็ได้)', address), field('เลขผู้เสียภาษี (ไม่ใส่ก็ได้)', tax), er, go)
+      return el('details', { className: 'nm' }, el('summary', {}, o.buyer ? 'แก้ชื่อในใบเสร็จ' : 'ใส่ชื่อในใบเสร็จ'), f)
+    }
     // ดาวน์โหลดไม่ได้ → หลังบ้านพากลับมาหน้านี้พร้อม err (ไม่ทิ้งลูกค้าไว้กับหน้าข้อความดิบ)
     const why = { limit: 'ดาวน์โหลดครบจำนวนครั้งแล้ว', file: 'ไฟล์นี้ดาวน์โหลดไม่ได้ชั่วคราว ลองอีกครั้งในอีกสักครู่' }[new URLSearchParams(location.search).get('err')]
     const poll = async () => {
@@ -216,7 +297,7 @@
         const cards = o.items.map((i) => owned(i, k))
         box.classList.add('done')
         return say('ไฟล์ของคุณพร้อมแล้ว', o.emailed ? `ส่งลิงก์นี้ไปที่ ${o.email} ด้วย เปิดมาดาวน์โหลดซ้ำได้` : `กำลังส่งลิงก์ไปที่ ${o.email} ระหว่างนี้ดาวน์โหลดจากหน้านี้ได้เลย`,
-          why && el('p', { className: 'msg', style: 'margin:24px 0 0' }, why + ' ', mail('ติดต่อร้าน', `ดาวน์โหลดไม่ได้ ${o.no}`)), el('ul', { className: 'dls' }, ...cards), el('dl', { className: 'facts' }, el('div', {}, el('dt', {}, 'คำสั่งซื้อ'), el('dd', {}, o.no)), el('div', {}, el('dt', {}, 'ยอดชำระ'), el('dd', {}, o.total)), el('div', {}, el('dt', {}, 'เปิดไฟล์ไม่ได้หรือไฟล์ไม่ตรง'), el('dd', {}, mail('แจ้งร้าน', `ปัญหาไฟล์ ${o.no}`)))))
+          why && el('p', { className: 'msg', style: 'margin:24px 0 0' }, why + ' ', mail('ติดต่อร้าน', `ดาวน์โหลดไม่ได้ ${o.no}`)), el('ul', { className: 'dls' }, ...cards), el('dl', { className: 'facts' }, el('div', {}, el('dt', {}, 'คำสั่งซื้อ'), el('dd', {}, o.no)), o.discount && el('div', {}, el('dt', {}, 'ส่วนลด'), el('dd', {}, o.discount)), el('div', {}, el('dt', {}, 'ยอดชำระ'), el('dd', {}, o.total)), o.receipt && el('div', {}, el('dt', {}, 'ใบเสร็จ'), el('dd', {}, el('a', { className: 'link', href: o.receipt, target: '_blank', rel: 'noopener' }, 'เปิดใบเสร็จ'))), el('div', {}, el('dt', {}, 'เปิดไฟล์ไม่ได้หรือไฟล์ไม่ตรง'), el('dd', {}, mail('แจ้งร้าน', `ปัญหาไฟล์ ${o.no}`)))), o.receipt && nameForm(o))
       }
       if (o.status === 'REFUNDED') return say('คำสั่งซื้อนี้คืนเงินแล้ว', `${o.no} ดาวน์โหลดไม่ได้แล้ว เงินเข้าช้าหรือเร็วขึ้นกับธนาคาร`, el('p', { className: 'acts' }, el('a', { className: 'btn', href: '/#shelf' }, 'กลับไปหน้าร้าน'), mail('สอบถามเรื่องเงินคืน', `เงินคืน ${o.no}`)))
       if (o.status === 'PENDING' && n++ < 20) { if (n === 1) say('กำลังรอยืนยันการชำระเงิน', 'หน้านี้จะเปลี่ยนเองเมื่อเงินเข้า ปิดหน้านี้ก็ได้ ลิงก์จะส่งไปทางอีเมลด้วย'); return setTimeout(poll, 3000) }
@@ -236,6 +317,20 @@
     busy(b, false, label)
   } }
 })()
+
+// แชร์: ไอคอนชุดเดียวกับบล็อก + คัดลอกลิงก์ + แผ่นแชร์ของเครื่อง (Messenger, IG, แอปอื่น) ถ้าเบราว์เซอร์มี
+document.querySelectorAll('[data-share]').forEach((box) => {
+  const url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(' · tanplanet Shop', ''), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${d}</svg>`, line = (d) => svg(`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)
+  const to = [['LINE', 'https://social-plugins.line.me/lineit/share?url=', '<rect x="1.5" y="3" width="21" height="18" rx="5.5" fill="currentColor"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="900" fill="#fff">LINE</text>'],
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=', '<path fill="currentColor" d="M14 8h3V4h-3c-2.9 0-4.5 1.9-4.5 4.6V11H7v4h2.5v9h4v-9h3.1l.6-4h-3.7V8.9c0-.5.3-.9.9-.9Z"/>'],
+    ['Threads', 'https://www.threads.net/intent/post?text=', '<path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/>'],
+    ['X', 'https://twitter.com/intent/tweet?url=', '<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4Z"/>'],
+    ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=', '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/>']]
+  box.innerHTML = to.map(([n, u, d]) => `<a href="${u}${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="แชร์ไป ${n}" title="${n}">${svg(d)}</a>`).join('') + `<button type="button" class="share__copy">${line('M9 15l6-6M10.5 6.5l1.8-1.8a4.95 4.95 0 0 1 7 7l-1.8 1.8M13.5 17.500l-1.800 1.800a4.950 4.950 0 0 1-7-7l1.800-1.800')}<span aria-live="polite">คัดลอกลิงก์</span></button>` + (navigator.share ? `<button type="button" aria-label="แชร์ไปแอปอื่น" title="แอปอื่น">${line('M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6')}</button>` : '')
+  const [copy, more] = box.querySelectorAll('button'), t = copy.querySelector('span')
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(url); t.textContent = 'คัดลอกแล้ว' } catch { t.textContent = 'คัดลอกไม่ได้' } setTimeout(() => { t.textContent = 'คัดลอกลิงก์' }, 2000) }
+  if (more) more.onclick = () => navigator.share({ title, url }).catch(() => {})
+})
 
 // หัวเว็บ: เลื่อนพ้นบนสุดแล้วเปลี่ยนเป็นแคปซูล · เปิดเมนูอยู่ = แถบเต็มให้ต่อกับแผ่นเมนู
 const menu = document.getElementById('menu')

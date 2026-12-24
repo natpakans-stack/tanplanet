@@ -3,5 +3,13 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": { "api/p.js": { "includeFiles": "index.html" } },
+  "redirects": [
+    { "source": "/p/first-3-seconds", "destination": "/p/youtube-channel", "permanent": true },
+    { "source": "/p/thumbnails-people-tap", "destination": "/p/clip-covers", "permanent": true },
+    { "source": "/p/ai-summary-telegram", "destination": "/p/ai-routine", "permanent": true },
+    { "source": "/p/auto-posting", "destination": "/p/ai-routine", "permanent": true },
+    { "source": "/p/web-that-gets-messages", "destination": "/p/usable-web", "permanent": true },
+    { "source": "/p/before-hiring-a-web-designer", "destination": "/p/usable-web", "permanent": true }
+  ],
   "rewrites": [{ "source": "/p/:slug", "destination": "/api/p?slug=:slug" }]
 }

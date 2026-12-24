@@ -3,7 +3,7 @@ import { createRequire } from 'module'; import { readFileSync, writeFileSync } f
 const root = new URL('../', import.meta.url).pathname
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright-core')
 // ลำดับ = รังสีซ้าย→ขวา
-const books = ['web-that-gets-messages', 'ai-summary-telegram', 'thumbnails-people-tap', 'first-3-seconds', 'faceless-clips', 'auto-posting', 'before-hiring-a-web-designer']
+const books = ['trip-web', 'money-coach', 'clip-covers', 'youtube-channel', 'faceless-clips', 'ai-routine', 'usable-web']
 const works = ['content-engine-portfolio', 'saju-kaaju-portfolio', 'linen-lookbook-portfolio', 'android-box-portfolio', 'motion-reel-portfolio', 'hospital-site-portfolio', 'live-arduino-portfolio', 'megacoach-portfolio', 'flower-shop-portfolio', 'avatar-commerce-portfolio', 'jump-ui-travel-app-v2', 'pukao-budget-spending', 'foodlab', 'kollab-webapp-uxui']
 const cell = (i, h) => `<div style="position:absolute;left:${(i % 8) * 384}px;top:${(i >> 3) * 512}px;width:384px;height:512px;overflow:hidden">${h}</div>`
 const html = `<style>body{margin:0;background:#888}</style>` +

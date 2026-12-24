@@ -14,6 +14,7 @@ python3 tools/gen-404.py $L
 python3 tools/gen-privacy.py
 python3 tools/gen-seo.py
 bash tools/sync-tokens.sh
+python3 tools/shop-cards.py  # การ์ดหนังสือท้ายบทความ
 OUT=(tanplanet-sites/myfolio/*.html tanplanet-sites/myfolio/en/*.html tanplanet-sites/myfolio/*/*.html tanplanet-sites/myfolio/en/*/*.html */index.html en/*/index.html index.html en/index.html)
 OUT=($(printf "%s\n" "${OUT[@]}" | grep -v "^claude-skills-registry/"))  # VitePress คุมขนาดโลโก้ด้วย CSS เอง — ใส่ width/height แล้วโลโก้บาน 720px
 python3 tools/fix-headings.py "${OUT[@]}"
