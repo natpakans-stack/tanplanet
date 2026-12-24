@@ -3,7 +3,13 @@
   const local = ['localhost', '127.0.0.1'].includes(location.hostname)
   const API = (local ? '' : 'https://tanplanet-cms.vercel.app') + '/api/shop'
   const $ = (s, r = document) => r.querySelector(s)
-  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null && k !== '' && k !== false)); return n }
+  // รูปที่ยังมาไม่ถึง = กล่องเทามีแสงวิ่ง · โหลดเสร็จหรือพังก็เอาออก
+  const wait = (i) => { if (i.complete && i.naturalWidth) return; i.classList.add('sk'); for (const t of ['load', 'error']) i.addEventListener(t, () => i.classList.remove('sk'), { once: true }) }
+  document.querySelectorAll('main img:not(.pk__cover img)').forEach(wait) // ปกในฉากเปิดถูกก๊อปต่อโดย home.js ไม่ใส่
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); if (tag === 'img') wait(n); n.append(...kids.filter((k) => k != null && k !== '' && k !== false)); return n }
+  const skel = (n, cls = 'sk-row') => Array.from({ length: n }, () => el('div', { className: cls, ariaHidden: 'true' }, el('i', { className: 'sk' }), el('div', {}, el('i', { className: 'sk' }), el('i', { className: 'sk' }))))
+  const loading = (text = 'กำลังโหลด') => el('p', { className: 'sr', role: 'status' }, text)
+  const PAGE = 'https://m.me/61593379727249' // แชตของเพจ แกะเรื่องเล่า
   const baht = (n) => (n ? '฿' + n.toLocaleString('en-US') : 'ฟรี')
   const fit = (p) => (p.kind === 'ebook' ? '' : 'fit') // ไม่ใช่หนังสือ = รูปสัดส่วนไหนก็ได้ เห็นทั้งรูป
   const KEY = 'tp-cart'
@@ -69,15 +75,15 @@
     side.replaceChildren(el('div', { className: 'sc__head' }, h, x), body, foot)
     // ตะกร้าว่าง: บอกว่าทำอะไรต่อได้ + หนังสือให้เลือก + น้องแกะโผล่เหนือปุ่ม
     const empty = async () => {
-      const pick = el('ul', { className: 'lk__more' })
+      const pick = el('ul', { className: 'lk__more' }, ...[1, 2, 3].map(() => el('li', { className: 'ph sk' })))
       body.className = 'sc__body sc__none'
       body.replaceChildren(el('p', { className: 'sc__big' }, 'ยังไม่มีอะไรในตะกร้า'), el('p', { className: 'muted' }, 'หยิบเรื่องที่ติดอยู่ใส่ไว้ก่อนได้ จ่ายแล้วไฟล์ส่งเข้าอีเมล'), pick, el('img', { className: 'sc__baa', src: '/mail/sheep.png', alt: '', width: 220, height: 130 }))
       foot.replaceChildren(el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูสินค้าทั้งหมด'))
       const { items } = await call('/products').catch(() => ({ items: [] }))
-      pick.append(...books(items.filter((i) => i.kind !== 'bundle')))
+      pick.replaceChildren(...books(items.filter((i) => i.kind !== 'bundle')))
     }
     if (!read().length) return empty()
-    body.replaceChildren(el('p', { className: 'muted' }, 'กำลังโหลด'))
+    body.replaceChildren(loading(), ...skel(Math.min(read().length, 3)))
     let items
     try { ({ items } = await call('/products')) } catch (e) { body.replaceChildren(el('p', {}, e.message)); foot.replaceChildren(el('button', { type: 'button', className: 'btn', onclick: paint }, 'ลองอีกครั้ง')); return }
     const { mine, note, offer } = sort(items)
@@ -135,6 +141,10 @@
     new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!off) v.play().catch(() => {}) }, { threshold: .25 }).observe(v)
   }
 
+  // ตัวอย่างอ่านของเล่มที่ยังไม่เปิดขาย: ปุ่มซื้อท้ายเล่ม → ทักเพจ (ไม่พาไปตะกร้าว่าง)
+  const buys = $('.rdp') ? [...document.querySelectorAll('[data-buy]')] : []
+  if (buys.length) call('/products').then(({ items }) => { for (const b of buys) { const p = items.find((x) => x.slug === b.dataset.buy); if (p && p.status !== 'SALE') b.replaceWith(el('a', { className: b.className, href: `${PAGE}?ref=${p.slug}&text=${encodeURIComponent(`สนใจ "${p.title}" เปิดขายแล้วบอกด้วยนะ`)}`, target: '_blank', rel: 'noopener' }, 'บอกฉันเมื่อเปิดขาย')) } }).catch(() => {})
+
   // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
   const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
   up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
@@ -145,7 +155,7 @@
   // ปุ่มทักเพจลอยมุมขวา: หน้าแรกขึ้นเมื่อเลื่อนถึงชั้นหนังสือ · ถึง footer แล้วหลบ (ใน footer มีลิงก์เดียวกัน)
   const from = $('#shelf'), end = $('footer'), cta = $('.pd .acts') // มือถือ: รอให้เลื่อนพ้นปุ่มหลักก่อน ไม่ให้ลอยทับ
   if (end && !$('.rdp') && (from || /^\/(p\/|cart|order)/.test(location.pathname))) {
-    const chat = el('a', { className: 'chat', href: 'https://m.me/61593379727249', target: '_blank', rel: 'noopener' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('span', {}, 'ทักเพจ', el('small', {}, 'แกะเรื่องเล่า')))
+    const chat = el('a', { className: 'chat', href: PAGE, target: '_blank', rel: 'noopener' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('span', {}, 'ทักเพจ', el('small', {}, 'แกะเรื่องเล่า')))
     const see = () => { chat.hidden = playing() || (cta && innerWidth <= 720 && cta.getBoundingClientRect().bottom > 0) || (from && from.getBoundingClientRect().top > innerHeight / 2) || end.getBoundingClientRect().top < innerHeight }
     document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
@@ -165,7 +175,7 @@
   }
   // หน้าว่าง (ตะกร้าว่าง · ไม่พบหน้า): สินค้า 4 ชิ้นให้ไปต่อ ของที่ซื้อได้ขึ้นก่อน · กล่องเทาจองที่ไว้ หน้าไม่กระโดดตอนโหลดเสร็จ
   const picks = () => {
-    const ul = el('ul', { className: 'books' }, ...[1, 2, 3, 4].map(() => el('li', { className: 'ph' }))), h = el('h2', {}, 'สินค้าในร้าน'), sec = el('section', { className: 'sec' }, h, ul)
+    const ul = el('ul', { className: 'books' }, ...[1, 2, 3, 4].map(() => el('li', { className: 'ph sk' }))), h = el('h2', {}, 'สินค้าในร้าน'), sec = el('section', { className: 'sec' }, h, ul)
     call('/products').then(({ items }) => {
       if (!items.length) return sec.remove()
       const sale = items.filter((p) => p.status === 'SALE')
@@ -180,7 +190,7 @@
   if ($('#shelf')) call('/products').then(({ items: all }) => {
     const items = all.filter((p) => p.kind !== 'bundle')
     // ชุดรวม: แถบใต้ชั้นหนังสือ
-    $('#set').append(...all.filter((p) => p.kind === 'bundle').map((s) => {
+    $('#set').replaceChildren(...all.filter((p) => p.kind === 'bundle').map((s) => {
       const inn = all.filter((p) => s.parts.includes(p.slug)), out = inn.filter((p) => p.status === 'SALE').length, sale = s.status === 'SALE'
       const mid = (inn.length - 1) / 2, act = el('div', {}, sale ? el('p', { className: 'pd__price' }, baht(s.price), s.fullPrice ? el('s', {}, baht(s.fullPrice)) : null) : '', el('p', { className: 'acts' }, sale ? el('button', { type: 'button', className: 'btn' }, 'ซื้อทั้งชุด') : '', el('a', { className: sale ? 'btn btn--line' : 'btn', href: `/p/${s.slug}` }, sale ? 'ดูรายละเอียด' : 'ดูว่าได้อะไรบ้าง')))
       return el('article', { className: 'set' }, el('div', {}, el('h2', {}, s.title), el('p', { className: 'pd__lead' }, s.desc),
@@ -196,7 +206,7 @@
       svc.classList.toggle('wide', n % 4 < 3); svc.classList.toggle('row', n % 2 === 0)
       $('.books', art).replaceChildren(...mine.map(card), svc)
     }
-  }).catch(() => {})
+  }).catch(() => $('#set').replaceChildren())
 
   // ตะกร้า + จ่ายเงิน
   const cart = $('#cart')
@@ -205,6 +215,7 @@
     if (!read().length) return empty()
     h1.textContent = 'ตะกร้า'
     let data
+    cart.replaceChildren(loading(), ...skel(Math.min(read().length, 3)))
     try { data = await call('/products') } catch (e) { return cart.replaceChildren(el('p', { className: 'pd__lead' }, e.message), el('p', { className: 'acts' }, el('button', { type: 'button', className: 'btn', onclick: draw }, 'ลองอีกครั้ง'))) }
     const { mine: items, note: said, offer } = sort(data.items), note = said && el('p', { className: 'msg' }, said)
     if (!items.length) { empty(); if (note) cart.prepend(note); return }
@@ -254,7 +265,7 @@
   if (box && me && !k) {
     const form = [...box.children], back = (h) => { keep(''); box.classList.remove('done'); box.replaceChildren(...form); if (h) $('h1', box).textContent = h }
     const open = async () => {
-      say('ของที่ซื้อ', 'กำลังเปิดรายการ')
+      say('ของที่ซื้อ', 'กำลังเปิดรายการ', ...skel(3))
       let o
       try { o = await call('/library/' + encodeURIComponent(me)) } catch (e) {
         if (e.status === 404) return back('ลิงก์หมดอายุแล้ว ขอใหม่ได้เลย')
@@ -269,7 +280,7 @@
   }
   if (box && k) {
     const form = [...box.children]
-    say('กำลังตรวจคำสั่งซื้อ', 'รอสักครู่')
+    say('กำลังตรวจคำสั่งซื้อ', 'รอสักครู่', ...skel(2))
     let n = 0
     // ชื่อในใบเสร็จ: ไม่กรอก = ใช้อีเมล · แก้ได้เรื่อย ๆ
     const nameForm = (o) => {

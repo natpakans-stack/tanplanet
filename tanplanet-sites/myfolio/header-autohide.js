@@ -115,18 +115,6 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 
-/* ปิดหน้าโหลด (โลโก้) เมื่อรูปพร้อม: window load · หรือช้าสุด 4s */
-(function () {
-  var ready = function () {
-    var h = document.documentElement;
-    if (h.classList.contains("tp-ready")) return;
-    h.classList.add("tp-fading");
-    h.classList.add("tp-ready");
-  };
-  if (document.readyState === "complete") ready(); else window.addEventListener("load", ready, { once: true });
-  setTimeout(ready, 4000);
-})();
-
 /* ดูรูปเต็มจอ: กดรูปในเนื้อหา → <dialog> · ←/→ เลื่อนรูป · Esc/กดพื้นหลัง ปิด · ไม่จับรูปที่เป็นลิงก์อยู่แล้วหรือรูปเล็ก (ไอคอน) */
 (function () {
   var SEL = ".ap-content img, .cs article img, .pv-demo img";
