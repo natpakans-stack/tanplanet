@@ -1,5 +1,8 @@
 // ร้านค้า: ชั้นสินค้าหน้าแรก · ตะกร้า (localStorage) · จ่ายเงิน · หน้าคำสั่งซื้อ — ข้อมูลและราคาจริงอยู่ที่หลังบ้านเสมอ
-(() => {
+// ไอคอนทั้งร้านมาจาก Lucide (lucide.dev · ISC) ห้ามวาดเอง · เพิ่มตัวใหม่ = ก๊อปเส้นจาก lucide-static
+const LU = { pause: '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>', play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', check: '<path d="M20 6 9 17l-5-5"/>', up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', chat: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>', link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>', share: '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>' }
+const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n]}</svg>`
+;(() => {
   const local = ['localhost', '127.0.0.1'].includes(location.hostname)
   const API = (local ? '' : 'https://tanplanet-cms.vercel.app') + '/api/shop'
   const $ = (s, r = document) => r.querySelector(s)
@@ -114,21 +117,21 @@
   })
 
   // ฝากอีเมลรอเปิดขาย: แผงเดียวกับตะกร้า → ส่งอีเมลยืนยัน → ปุ่มในหน้าเปลี่ยนเป็นติ๊กถูก (จำในเครื่องว่าฝากเล่มไหนไว้)
-  const TICK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'
+  const TICK = lu('check', 22, 2.5)
   const waits = (set) => { try { if (set) localStorage.setItem('tp-wait', JSON.stringify(set)); return JSON.parse(localStorage.getItem('tp-wait')) || {} } catch { return {} } }
   const waited = (b) => { const on = !!waits()[b.dataset.wait]; b.classList.toggle('btn--ok', on); on ? b.innerHTML = `${TICK}<span>จะส่งอีเมลบอกคุณ</span>` : b.textContent = 'บอกฉันเมื่อเปิดขาย' }
   const waitBtns = () => document.querySelectorAll('[data-wait]').forEach(waited)
   waitBtns(); addEventListener('pageshow', waitBtns)
   const panel = (title, body, ...foot) => { const x = shut('sc__x', ''); x.setAttribute('aria-label', 'ปิด'); side.replaceChildren(el('div', { className: 'sc__head' }, el('h2', { id: 'sc-h', tabIndex: -1 }, title), x), el('div', { className: 'sc__body' }, ...body), el('div', { className: 'sc__foot' }, ...foot)); if (!side.open) side.showModal(); $('#sc-h').focus() }
   const done = (title, text) => [el('div', { className: 'sc__ok', innerHTML: TICK }), el('p', { className: 'sc__big' }, title), el('p', { className: 'muted' }, text)]
-  const waitDone = (slug) => { const again = el('button', { type: 'button', className: 'btn btn--line', onclick: () => { const w = waits(); delete w[slug]; waits(w); waitBtns(); waitFor(slug) } }, 'ใช้อีเมลอื่น')
-    panel('บอกฉันเมื่อเปิดขาย', done('รับเรื่องไว้แล้ว', `ส่งอีเมลยืนยันไปที่ ${waits()[slug]} แล้ว ไม่เจอให้ดูในโฟลเดอร์สแปม`), el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูเล่มอื่น'), again) }
+  const waitDone = (slug, mailed) => { const again = el('button', { type: 'button', className: 'btn btn--line', onclick: () => { const w = waits(); delete w[slug]; waits(w); waitBtns(); waitFor(slug) } }, 'ใช้อีเมลอื่น')
+    panel('บอกฉันเมื่อเปิดขาย', done('รับเรื่องไว้แล้ว', mailed ? `ส่งอีเมลยืนยันไปที่ ${waits()[slug]} แล้ว ไม่เจอให้ดูในโฟลเดอร์สแปม` : `เปิดขายเมื่อไหร่ จะส่งอีเมลไปบอกที่ ${waits()[slug]}`), el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูเล่มอื่น'), again) }
   const waitFor = (slug) => {
     if (waits()[slug]) return waitDone(slug)
     const mailBox = el('input', { type: 'email', name: 'email', required: true, maxLength: 200, autocomplete: 'email', inputMode: 'email', placeholder: 'name@example.com' }), er = el('p', { className: 'err' }), go = el('button', { type: 'submit', className: 'btn' }, 'ฝากอีเมลไว้'); er.setAttribute('role', 'alert'); go.setAttribute('form', 'wf')
     const f = el('form', { className: 'f', id: 'wf', noValidate: true, onsubmit: async (e) => { e.preventDefault(); er.textContent = ''; if (!valid(f)) return
       const email = mailBox.value.trim(); busy(go, true, 'กำลังส่ง…')
-      try { await call('/wait', { email, slug }); waits({ ...waits(), [slug]: email }); waitBtns(); waitDone(slug) } catch (x) { er.textContent = x.message; busy(go, false, 'ฝากอีเมลไว้') } } }, el('label', {}, 'อีเมล', mailBox), er)
+      try { const { mailed } = await call('/wait', { email, slug }); waits({ ...waits(), [slug]: email }); waitBtns(); waitDone(slug, mailed) } catch (x) { er.textContent = x.message; busy(go, false, 'ฝากอีเมลไว้') } } }, el('label', {}, 'อีเมล', mailBox), er)
     const book = el('div', { className: 'lk' })
     panel('บอกฉันเมื่อเปิดขาย', [book, el('p', {}, 'เปิดขายเมื่อไหร่ เราส่งอีเมลบอกครั้งเดียว เลิกรับได้ทุกเมื่อ'), f, el('p', { className: 'muted sc__fine' }, 'ใช้อีเมลเพื่อเรื่องนี้เท่านั้น ', el('a', { href: '/terms' }, 'อ่านวิธีเก็บข้อมูล'))], go, shut('btn btn--line', 'ไว้ทีหลัง'))
     mailBox.focus()
@@ -163,10 +166,11 @@
   }
   addEventListener('pageshow', liked)
 
+  const mc = $('.mcp'); if (mc) new IntersectionObserver(([e]) => mc.classList.toggle('go', e.isIntersecting), { threshold: .3 }).observe(mc) // แถบ MCP ขยับเมื่อเห็นบนจอ
   // คลิปในหน้าสินค้า: เล่นเมื่อเห็นบนจอ · คนที่ตั้งลดการเคลื่อนไหวต้องกดเล่นเอง
   for (const v of document.querySelectorAll('[data-clip]')) {
     const b = v.nextElementSibling; let off = matchMedia('(prefers-reduced-motion:reduce)').matches
-    const mark = () => { b.classList.toggle('is-off', v.paused); b.setAttribute('aria-label', v.paused ? 'เล่นคลิป' : 'หยุดคลิป') }
+    const mark = () => { b.innerHTML = lu(v.paused ? 'play' : 'pause'); b.setAttribute('aria-label', v.paused ? 'เล่นคลิป' : 'หยุดคลิป') }
     v.onplay = v.onpause = mark; mark(); b.onclick = () => { off = !v.paused; off ? v.pause() : v.play() }
     new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!off) v.play().catch(() => {}) }, { threshold: .25 }).observe(v)
   }
@@ -177,7 +181,7 @@
 
   // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
   const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
-  up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+  up.innerHTML = lu('up', 22)
   const play = $('#shelf') && $('.st')?.closest('section'), playing = () => { const r = play?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2 } // ฉากสาธิตหน้าแรกเต็มจอ ปุ่มลอยหลบ
   const far = () => { up.hidden = scrollY < innerHeight * 1.5 || playing() }
   addEventListener('scroll', far, { passive: true }); far()
@@ -185,7 +189,7 @@
   // ปุ่มแชตลอยมุมล่างขวาทุกหน้า (ยกเว้นตัวอ่าน) · หลบเฉพาะฉากสาธิตหน้าแรก และตอนจะบังปุ่มซื้อ/ปุ่มจ่าย
   if ($('footer') && !$('.rdp')) {
     const chat = el('button', { type: 'button', className: 'chat', ariaLabel: 'เปิดแชต', title: 'ถามร้าน' })
-    chat.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a7.500 7.500 0 0 1-7.500 7.500H5l1.700-2.600A7.500 7.500 0 1 1 20 11.500Z"/><path d="M9 11.500h.01M12.500 11.500h.01M16 11.500h.01"/></svg>'
+    chat.innerHTML = lu('chat', 28)
     const under = (b) => { const r = b.getBoundingClientRect(); return r.height && r.right > innerWidth - 80 && r.bottom > innerHeight - 80 && r.top < innerHeight - 8 }
     const see = () => { chat.hidden = playing() || [...document.querySelectorAll('.pd .acts .btn, .pay .btn')].some(under) }
     // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · คำถามที่ถามบ่อยตอบทันที · พิมพ์เองส่งถึงร้านจริง (Telegram → หลังบ้าน › แชต) คำตอบขึ้นตรงนี้
@@ -204,7 +208,9 @@
     // คุยกับร้าน: กุญแจแชตเก็บในเครื่องนี้ กลับมาใหม่คุยต่อได้ · ถามหาคำตอบทุก 5 วิเฉพาะตอนเปิดหน้าต่างอยู่ เกิน 5 นาทีเหลือทุก 30 วิ
     const CK = 'tp-chat', key = (v) => { try { if (v) localStorage.setItem(CK, v); else if (v === null) localStorage.removeItem(CK); return localStorage.getItem(CK) } catch { return v } }
     const seen = (v) => { try { if (v) localStorage.setItem('tp-chat-seen', v); return +localStorage.getItem('tp-chat-seen') || 0 } catch { return 0 } }
-    let token = key(), got = 0, since = 0, timer, asked = false
+    const mailed = location.hash.match(/^#chat=([\w.-]+)$/)?.[1] // มาจากปุ่ม "ตอบร้าน" ในอีเมล: เก็บกุญแจแล้วลบออกจากแถบที่อยู่
+    if (mailed) { key(mailed); history.replaceState(null, '', location.pathname + location.search) }
+    let token = mailed ?? key(), got = 0, since = 0, timer, asked = false
     const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (!d.hasEmail && !asked && d.messages.length) { asked = true; mailAsk() } }
     const poll = async () => { clearTimeout(timer); if (!token) return
       try { show(await call('/chat/' + token)) } catch (x) { if (x.status === 404) { token = key(null) ?? ''; got = 0; return } }
@@ -224,8 +230,8 @@
     chat.addEventListener('click', () => call('/products').then(({ items }) => { if (items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug))) [...asks.children].find((b) => b.textContent === FAQ[0][0])?.remove() }).catch(() => {}), { once: true }) // เปิดขายแล้ว = ไม่ต้องมีคำถามนี้
     win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
     document.addEventListener('visibilitychange', () => { if (!document.hidden && win.matches(':popover-open')) poll() })
-    if (token) call('/chat/' + token).then(show).catch((x) => { if (x.status === 404) token = key(null) ?? '' }) // กลับมาอีกครั้ง: มีคำตอบค้าง = จุดแดงที่ปุ่ม
-    document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
+    if (token && !mailed) call('/chat/' + token).then(show).catch((x) => { if (x.status === 404) token = key(null) ?? '' }) // กลับมาอีกครั้ง: มีคำตอบค้าง = จุดแดงที่ปุ่ม
+    document.body.append(chat); if (mailed) win.showPopover(); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
   document.body.append(up)
 
@@ -400,15 +406,15 @@
 
 // แชร์: ไอคอนชุดเดียวกับบล็อก + คัดลอกลิงก์ + แผ่นแชร์ของเครื่อง (Messenger, IG, แอปอื่น) ถ้าเบราว์เซอร์มี
 document.querySelectorAll('[data-share]').forEach((box) => {
-  const url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(' · tanplanet Shop', ''), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${d}</svg>`, line = (d) => svg(`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)
+  const url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(' · tanplanet Shop', ''), svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${d}</svg>`
   const to = [['LINE', 'https://social-plugins.line.me/lineit/share?url=', '<rect x="1.5" y="3" width="21" height="18" rx="5.5" fill="currentColor"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="900" fill="#fff">LINE</text>'],
     ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=', '<path fill="currentColor" d="M14 8h3V4h-3c-2.9 0-4.5 1.9-4.5 4.6V11H7v4h2.5v9h4v-9h3.1l.6-4h-3.7V8.9c0-.5.3-.9.9-.9Z"/>'],
     ['Threads', 'https://www.threads.net/intent/post?text=', '<path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/>'],
     ['X', 'https://twitter.com/intent/tweet?url=', '<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4Z"/>'],
     ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=', '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/>']]
-  box.innerHTML = to.map(([n, u, d]) => `<a href="${u}${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="แชร์ไป ${n}" title="${n}">${svg(d)}</a>`).join('') + `<button type="button" class="share__copy">${line('M9 15l6-6M10.5 6.5l1.8-1.8a4.95 4.95 0 0 1 7 7l-1.8 1.8M13.5 17.500l-1.800 1.800a4.950 4.950 0 0 1-7-7l1.800-1.800')}<span aria-live="polite">คัดลอกลิงก์</span></button>` + (navigator.share ? `<button type="button" aria-label="แชร์ไปแอปอื่น" title="แอปอื่น">${line('M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6')}</button>` : '')
+  box.innerHTML = to.map(([n, u, d]) => `<a href="${u}${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="แชร์ไป ${n}" title="${n}">${svg(d)}</a>`).join('') + `<button type="button" class="share__copy">${lu('link')}<span aria-live="polite">คัดลอกลิงก์</span></button>` + (navigator.share ? `<button type="button" aria-label="แชร์ไปแอปอื่น" title="แอปอื่น">${lu('share')}</button>` : '')
   const [copy, more] = box.querySelectorAll('button'), t = copy.querySelector('span')
-  const link = copy.querySelector('svg').outerHTML, tick = line('M5 12.500l4.500 4.500L19 7.500'); let back
+  const link = copy.querySelector('svg').outerHTML, tick = lu('check'); let back
   const say = (cls, icon, text) => { copy.classList.remove('is-ok', 'is-bad'); if (cls) copy.classList.add(cls); copy.querySelector('svg').outerHTML = icon; t.textContent = text }
   copy.onclick = async () => { clearTimeout(back); try { await navigator.clipboard.writeText(url); say('is-ok', tick, 'คัดลอกแล้ว') } catch { say('is-bad', link, 'คัดลอกไม่ได้') } back = setTimeout(() => say('', link, 'คัดลอกลิงก์'), 2400) }
   if (more) more.onclick = () => navigator.share({ title, url }).catch(() => {})

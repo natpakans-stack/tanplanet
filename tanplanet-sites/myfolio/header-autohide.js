@@ -96,13 +96,15 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   function boot() {
     document.querySelectorAll(IMG).forEach(skeleton);
     if (reduce) return;
+    var t0 = performance.now(); // ไลบรารีมาช้า = คนเห็นหน้าไปแล้ว ห้ามซ่อนแล้วค่อยเฟดกลับ (หน้าวาบ)
     import("https://cdn.jsdelivr.net/npm/motion@11/+esm").then(function (M) {
       window.__tpMotion = M;
       // หัวเพจ: ไล่ขึ้นทีละบรรทัดตอนเปิดหน้า
       var head = document.querySelectorAll(GROUPS[0]);
-      if (head.length) M.animate(head, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.07), ease: [0.22, 1, 0.36, 1] });
+      var late = performance.now() - t0 > 400;
+      if (head.length && !late) M.animate(head, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.07), ease: [0.22, 1, 0.36, 1] });
       // การ์ด/รายการ: เข้าเมื่อเลื่อนมาถึง (ไล่ทีละใบในกลุ่มเดียวกัน)
-      var items = Array.prototype.slice.call(document.querySelectorAll(GROUPS[1])).filter(function (el) { return el.getBoundingClientRect().height; });
+      var items = Array.prototype.slice.call(document.querySelectorAll(GROUPS[1])).filter(function (el) { var r = el.getBoundingClientRect(); return r.height && !(late && r.top < innerHeight && r.bottom > 0); });
       items.forEach(function (el) { el.classList.add("tp-enter"); });
       M.inView(items, function (a) {
         var el = a && a.target ? a.target : a; // motion@11 ส่ง entry · @12 ส่ง element

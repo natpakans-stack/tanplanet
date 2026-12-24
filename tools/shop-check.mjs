@@ -6,10 +6,12 @@ const root = path.resolve(import.meta.dirname, '../tanplanet-sites/shop'), G = p
 const bad = [], ok = async (name, f) => { try { await f(); console.log('ผ่าน', name) } catch (e) { bad.push(name); console.log('พัง ', name, '\n     ', e.message.split('\n').slice(0, 6).join('\n      ')) } }
 
 for (const f of [...readdirSync(root).filter((x) => x.endsWith('.js')), 'api/p.js', 'api/_shell.js', 'api/_story.js']) await ok(`ไวยากรณ์ ${f}`, () => execFileSync('node', ['--check', path.join(root, f)], { stdio: 'pipe' }))
-const { sell, soon } = await import(path.join(root, 'api/_story.js'))
+const { film, sell, soon } = await import(path.join(root, 'api/_story.js'))
 await ok('sell: แต่ละแบบของหัวข้อ', () => {
   const h = sell('<h2>หนึ่ง สอง</h2><p><img src="/story/a-1.webp" alt="x"></p><p>ก</p><h2>ขั้น</h2><ol><li>ก</li></ol><h2>สารบัญ</h2><h3>บท 1</h3><ul><li>ก</li></ul><h3>บท 2</h3><h2>อื่น</h2><p>ข</p>', 'trip-web')
   assert.match(h, /class="st st--top"[^>]*--c:/); assert.match(h, /<span>หนึ่ง<\/span> <span>สอง<\/span>/); assert.match(h, /class="steps"/); assert.equal(h.match(/<details/g).length, 2); assert.equal(h.match(/<details open/g).length, 1); assert.match(h, /class="row"/)
+  for (const s of ['youtube-channel', 'clip-covers', 'faceless-clips', 'ai-routine', 'money-coach', 'usable-web', 'trip-web']) for (const [, f] of film(s, 'x').matchAll(/(?:src|poster)="([^"]+)"/g)) assert.ok(readdirSync(path.join(root, 'story')).includes(path.basename(f)), f)
+  assert.equal(film('ไม่มี', 'x'), '')
   assert.match(sell('<h2>ก</h2><p><img src="/story/trip-web-1.webp" alt="x"></p>', 'trip-web'), /<video [^>]*trip-web-1\.mp4/); assert.doesNotThrow(() => sell(undefined ?? '', 'x'))
 })
 await ok('soon: ไม่มีทางตัน + ชื่อที่มีอักขระพิเศษไม่หลุดออกจากแท็ก', () => {

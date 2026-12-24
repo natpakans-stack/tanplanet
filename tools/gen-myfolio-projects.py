@@ -100,7 +100,7 @@ def body(lang, cs):
 </div>
 <div class="pj-empty" hidden><span class="pj-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg></span><p class="pj-empty-t">{t["empty_t"]}</p><p>{t["empty_p"]}</p></div>
 </div></div>
-<link rel="stylesheet" href="{pre}pj/projects.css?v=11"/><script src="{pre}pj/projects.js?v=7" defer></script>
+<script src="{pre}pj/projects.js?v=7" defer></script>
 '''
 
 
@@ -147,7 +147,8 @@ def build(lang, cs):
     # structured data: คงของในหน้าจริง (มีที่แก้มือ เช่น disambiguatingDescription, WebPage) · ไม่มีหน้า = ใช้ pj/jsonld.json
     old = re.findall(r'<script type="application/ld\+json">.*?</script>', out.read_text(), re.S) if out.exists() else []
     ld = "".join(old) or f'<script type="application/ld+json">{(ROOT / "pj/jsonld.json").read_text()}</script>'
-    shell = shell.replace("</head>", ld + "</head>", 1)
+    css = f'<link rel="stylesheet" href="{"../" if lang == "en" else ""}pj/projects.css?v=12"/>' # อยู่ใน head: มาช้ากว่าเนื้อหาแล้วไอคอนค้นหาจะเต็มจอ
+    shell = shell.replace("</head>", css + ld + "</head>", 1)
     out.parent.mkdir(exist_ok=True)
     out.write_text(shell.replace("@@BODY@@", body(lang, cs)))
 

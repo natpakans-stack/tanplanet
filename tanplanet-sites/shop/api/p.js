@@ -1,7 +1,7 @@
 // /p/<slug> — หน้าสินค้า สร้างที่เซิร์ฟเวอร์จากหลังบ้าน (Google และ preview ลิงก์เห็นชื่อ รูป ราคา) · CDN จำ 60 วินาที
 import { readFile } from 'node:fs/promises'
 import { HEADER, TAIL } from './_shell.js'
-import { esc, sell, soon } from './_story.js'
+import { esc, film, sell, soon } from './_story.js'
 
 const CMS = process.env.CMS_URL || 'https://tanplanet-cms.vercel.app', SITE = 'https://shop.tanplanet.work'
 const TOPIC = { clip: 'คลิป', ai: 'ระบบ AI', web: 'เว็บและแอป', other: 'เรื่องอื่น' }
@@ -70,6 +70,7 @@ ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><
 <p class="share__h" id="sh">แชร์</p><div class="share" data-share role="group" aria-labelledby="sh"></div>
 </div></div>
 ${parts.length ? `<section class="sec"><h2>ในชุดมี ${parts.length} เล่ม</h2><ul class="books books--in">${parts.map(book).join('')}</ul></section>` : ''}
+${film(p.slug, p.title)}
 ${story}
 ${reviews(p.reviews)}
 ${work && !story.includes('class="reads"') ? `<section class="sec">${work.replace(/h4>/g, 'h2>')}</section>` : ''}
