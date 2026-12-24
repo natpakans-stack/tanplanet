@@ -148,16 +148,36 @@
   // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
   const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
   up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
-  const play = $('.st')?.closest('section'), playing = () => { const r = play?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2 } // ฉากสาธิตหน้าแรกเต็มจอ ปุ่มลอยหลบ
+  const play = $('#shelf') && $('.st')?.closest('section'), playing = () => { const r = play?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2 } // ฉากสาธิตหน้าแรกเต็มจอ ปุ่มลอยหลบ
   const far = () => { up.hidden = scrollY < innerHeight * 1.5 || playing() }
   addEventListener('scroll', far, { passive: true }); far()
 
   // ไอคอน Messenger ลอยมุมล่างขวาทุกหน้า (ยกเว้นตัวอ่าน) · หลบเฉพาะฉากสาธิตหน้าแรก และตอนจะบังปุ่มซื้อ/ปุ่มจ่าย
   if ($('footer') && !$('.rdp')) {
-    const chat = el('a', { className: 'chat', href: PAGE, target: '_blank', rel: 'noopener', ariaLabel: 'ทักเพจทาง Messenger', title: 'ทักเพจทาง Messenger' })
+    const chat = el('button', { type: 'button', className: 'chat', ariaLabel: 'เปิดแชต', title: 'ถามร้าน' })
     chat.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.43 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm6 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63L8.93 9.9a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .73 0l3.15-2.4c.42-.32.97.18.69.61Z"/></svg>'
     const under = (b) => { const r = b.getBoundingClientRect(); return r.height && r.right > innerWidth - 80 && r.bottom > innerHeight - 80 && r.top < innerHeight - 8 }
     const see = () => { chat.hidden = playing() || [...document.querySelectorAll('.pd .acts .btn, .pay .btn')].some(under) }
+    // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · Facebook เลิกให้ฝัง Messenger แล้ว: ตอบเรื่องที่ถามบ่อยตรงนี้ พิมพ์เองส่งต่อเข้า Messenger ของเพจ
+    const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1], name = slug && $('h1')?.textContent.trim(), log = el('div', { className: 'cw__log' }); log.setAttribute('role', 'log')
+    const line = (who, ...kids) => { const n = el('p', { className: who }, ...kids); log.append(n); n.scrollIntoView({ block: 'nearest' }) }
+    const FAQ = [
+      ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ ทักเพจทิ้งไว้ เปิดเมื่อไหร่ผมทักกลับ'],
+      ['ซื้อแล้วได้อะไร', 'ได้หนังสือ PDF กับไฟล์ให้ AI ของคุณทำตาม ในหน้าหนังสือแต่ละเล่มมีรายการบอกครับ'],
+      ['ได้ไฟล์ทางไหน', 'จ่ายแล้วลิงก์ดาวน์โหลดเข้าอีเมล เปิดซ้ำได้ที่หน้า "ของที่ซื้อ"'],
+      ['ให้ทำให้ได้ไหม', 'ได้ครับ เล่ามาว่าอยากได้อะไร พิมพ์ด้านล่างได้เลย'],
+    ]
+    const asks = el('div', { className: 'cw__q' }, ...FAQ.map(([q, a]) => el('button', { type: 'button', onclick: (e) => { line('me', q); line('us', a); e.currentTarget.remove() } }, q)))
+    const box = el('input', { name: 'm', autocomplete: 'off', maxLength: 300, placeholder: 'พิมพ์ข้อความ', ariaLabel: 'ข้อความถึงร้าน' })
+    const form = el('form', { onsubmit: (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus()
+      const href = `${PAGE}?ref=${slug || 'shop'}&text=${encodeURIComponent(name ? `[${name}] ${t}` : t)}`
+      line('me', t); line('us', 'กดส่งใน Messenger ที่เปิดขึ้นมาอีกครั้ง ผมจะตอบในนั้น ', el('a', { href, target: '_blank', rel: 'noopener' }, 'เปิด Messenger')); box.value = ''; open(href, '_blank', 'noopener') } }, box, el('button', { className: 'btn' }, 'ส่งต่อ'))
+    const shut = el('button', { type: 'button', className: 'cw__x', ariaLabel: 'ปิดแชต', onclick: () => win.hidePopover() })
+    const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ตอบใน Messenger'), shut), log, asks, form)
+    line('us', name ? `สนใจ "${name}" อยู่ไหมครับ ถามได้เลย` : 'สวัสดีครับ อยากรู้เรื่องไหน ถามได้เลย')
+    document.body.append(win); chat.popoverTargetElement = win
+    chat.addEventListener('click', () => call('/products').then(({ items }) => { if (items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug))) [...asks.children].find((b) => b.textContent === FAQ[0][0])?.remove() }).catch(() => {}), { once: true }) // เปิดขายแล้ว = ไม่ต้องมีคำถามนี้
+    win.addEventListener('toggle', (e) => { if (e.newState === 'open' && matchMedia('(min-width:721px)').matches) box.focus() })
     document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
   document.body.append(up)

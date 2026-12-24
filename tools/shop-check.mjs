@@ -54,9 +54,16 @@ try {
       }),
       ok(`${w} ไอคอน Messenger: ลอยทุกหน้า ไม่ทับแถบสถิติ ไม่บังปุ่มซื้อ`, async () => {
         const { p, done } = await open(w), clash = () => p.evaluate(() => { const c = document.querySelector('.chat')?.getBoundingClientRect(); return !!c?.width && [...document.querySelectorAll('.ask, .pd .acts .btn, .pay .btn')].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top }) })
-        for (const u of ['/p/usable-web', '/cart', '/order', '/terms']) { await p.goto(G + u); assert.ok(await p.locator('.chat').isVisible(), u); assert.match(await p.locator('.chat').getAttribute('href'), /m\.me/) }
+        for (const u of ['/p/usable-web', '/cart', '/order', '/terms']) { await p.goto(G + u); assert.ok(await p.locator('.chat').isVisible(), u) }
         await p.goto(G + '/p/usable-web'); await p.evaluate(() => { const s = document.querySelector('[data-stat]'); s?.click() }); await p.waitForTimeout(700); assert.ok(await p.locator('.chat').isVisible(), 'หายตอนมีแถบสถิติ'); assert.equal(await clash(), false, 'ทับแถบสถิติ'); await p.locator('.ask .btn').first().click()
+        for (const y of [1400, 2200, 3000]) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); await p.waitForTimeout(80); assert.ok(await p.locator('.chat').isVisible(), `ไอคอนหายที่ ${y}`) }
         for (let y = 0; y < 900; y += 40) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); await p.waitForTimeout(40); assert.equal(await clash(), false, `บังปุ่มที่ ${y}`) } await done()
+      }),
+      ok(`${w} แชตในหน้า: ถามได้คำตอบ พิมพ์แล้วไป Messenger พร้อมชื่อเล่ม ปิดได้`, async () => {
+        const { p, log, done } = await open(w); await p.addInitScript(() => { window.open = (u) => { window.sent = u } }); await p.goto(G + '/p/usable-web'); await p.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' })); await p.locator('.chat').click(); const c = p.locator('.cw'); await c.waitFor()
+        await c.locator('.cw__q button', { hasText: 'ได้ไฟล์ทางไหน' }).click(); assert.match(await c.locator('.us').last().innerText(), /อีเมล/); await c.locator('input').fill('ราคา <b>&?'); await c.locator('form .btn').click()
+        const u = new URL(await p.evaluate(() => window.sent)); assert.equal(u.host, 'm.me'); assert.equal(u.searchParams.get('ref'), 'usable-web'); assert.match(u.searchParams.get('text'), /^\[.+\] ราคา <b>&\?$/); assert.equal(await c.locator('.me').last().innerText(), 'ราคา <b>&?')
+        assert.ok(await c.evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1 && e.querySelector('form').getBoundingClientRect().bottom <= innerHeight + 1 }), 'หลุดจอ'); await p.keyboard.press('Escape'); assert.equal(await c.isVisible(), false); assert.deepEqual(log, []); await done()
       }),
       ok(`${w} คลิป: เล่นเอง หยุดได้`, async () => {
         const { p, done } = await open(w); await p.goto(G + '/p/trip-web'); await p.locator('[data-clip]').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('[data-clip]').currentTime > .3, null, { timeout: 15000 }); await p.locator('.clip').click(); assert.ok(await p.evaluate(() => document.querySelector('[data-clip]').paused)); await done()
@@ -72,6 +79,7 @@ try {
       }),
     ])
   }
+  await ok('แชต: เปิดขายแล้ว ไม่ตอบว่ายังไม่เปิด', async () => { const { p, done } = await open(1280, { sale: 'usable-web' }); await p.goto(G + '/terms'); await p.locator('.chat').click(); await p.waitForTimeout(600); assert.equal(await p.locator('.cw__q button', { hasText: 'เปิดขายเมื่อไหร่' }).count(), 0); assert.equal(await p.locator('.cw__q button').count(), 3); await done() })
   await ok('ร้านล่ม: หน้าแรกยังใช้ได้ skeleton ไม่ค้าง', async () => { const { p, done } = await open(1280); await p.route('**/api/shop/products', (r) => r.abort()); await p.goto(G, { waitUntil: 'load' }); await p.waitForTimeout(500); assert.equal(await p.locator('.set--sk').count(), 0); assert.ok((await p.locator('#shelf .book').count()) >= 7); await done() })
 } finally { await b.close() }
 console.log(bad.length ? `\nไม่ผ่าน ${bad.length} ข้อ ห้าม push` : '\nผ่านทุกข้อ'); process.exitCode = bad.length ? 1 : 0
