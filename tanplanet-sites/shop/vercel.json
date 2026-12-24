@@ -2,5 +2,6 @@
   "ignoreCommand": "echo \"$VERCEL_GIT_COMMIT_MESSAGE\" | grep -qF \"[no-deploy]\" && exit 0; B=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git cat-file -e \"$B^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$B\" HEAD -- .",
   "cleanUrls": true,
   "trailingSlash": false,
-  "headers": [{ "source": "/products.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }]
+  "functions": { "api/p.js": { "includeFiles": "index.html" } },
+  "rewrites": [{ "source": "/p/:slug", "destination": "/api/p?slug=:slug" }]
 }
