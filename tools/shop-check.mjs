@@ -32,6 +32,14 @@ try {
       const x = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src), sk: [...document.querySelectorAll('.sk')].filter((i) => i.getClientRects().length).length }))
       assert.deepEqual({ ...x, log }, { over: 0, broken: [], sk: 0, log: [] }); await done()
     })))
+    await ok(`${w} แถบหัวตรงกับ myfolio ทุกจุด`, async () => {
+      const at = async (u) => { const { p, done } = await open(w); await p.goto(u, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800)
+        const r = await p.evaluate(() => { const h = document.querySelector('.header') ?? document.querySelector('header'), box = (e) => { const r = document.createRange(); r.selectNodeContents(e); const b = e.tagName === 'IMG' || e.tagName === 'I' || !e.textContent ? e.getBoundingClientRect() : r.getBoundingClientRect(); return b.width ? [b.x, b.y + b.height / 2] : null }
+          const seen = (l) => l.map(box).filter(Boolean), btn = h.querySelector('.link-primary') ?? h.querySelector('.btn'), b = btn.getBoundingClientRect(), line = h.querySelector('.divider')?.getBoundingClientRect().top ?? h.getBoundingClientRect().bottom - parseFloat(getComputedStyle(h, '::after').bottom) - 1
+          return [...seen([h.querySelector('img')]), ...seen([...h.querySelectorAll('nav a')].filter((a) => a.textContent)), ...seen([...h.querySelectorAll('.menu-line-top,.menu-line-middle,.menu-line-bottom,.burger i')]), b.width ? [b.right, b.y + b.height / 2] : [0, 0], [line, 0]] }); await done(); return r }
+      const [a, s] = [await at(process.env.MYFOLIO ?? 'https://myfolio.tanplanet.work/'), await at(G + '/cart')]; assert.equal(s.length, a.length, `จำนวนจุดไม่เท่ากัน ${a.length}/${s.length}`)
+      a.forEach((v, i) => v.forEach((n, k) => assert.ok(Math.abs(n - s[i][k]) <= .6, `จุดที่ ${i + 1}: myfolio ${v} · ร้าน ${s[i]}`)))
+    })
     await Promise.all([
       ok(`${w} ทางเดิน: หน้าแรก → เล่ม → ตัวอย่าง → ทักเพจ`, async () => {
         const { p, log, done } = await open(w); await p.goto(G); await p.locator('.book[href="/p/trip-web"]').first().click(); await p.waitForURL('**/p/trip-web')

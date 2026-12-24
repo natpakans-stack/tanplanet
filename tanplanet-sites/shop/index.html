@@ -100,7 +100,7 @@ h3{margin:0 0 24px;padding-top:20px;border-top:2px solid #1f1f1f;font-size:clamp
 
 /* ฉากเลื่อน (stage.js ใส่ .live เมื่อพร้อม · ไม่มี = เห็น .hero แบบนิ่ง) */
 .pin{display:none}.big{margin:clamp(12px,3svh,40px) 20px 0;font-size:clamp(38px,6vw,76px)!important;line-height:1.18;font-weight:600;letter-spacing:-.03em;color:#1f1f1f!important}
-.live body{background:#f6f6f7}.live .hero{display:none}.live #stage{height:calc((var(--len,6.1) + 1)*100svh);background:#f6f6f7;margin-top:-88px}
+.live body{background:#f6f6f7}.live .hero{display:none}.live #stage{height:calc((var(--len,6.1) + 1)*100svh);background:#f6f6f7;margin-top:-96px}
 .live .pin{display:block;position:sticky;top:0;height:100svh;overflow:hidden}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .5s}.pin [data-in]:not(h1){opacity:0}
 .pin>:not(canvas):not(svg){position:absolute;z-index:3;margin:0;will-change:transform,opacity}
@@ -124,7 +124,7 @@ h3{margin:0 0 24px;padding-top:20px;border-top:2px solid #1f1f1f;font-size:clamp
 </head>
 <body>
 <header class="wrap"><a href="/" aria-label="หน้าร้าน tanplanet"><img src="/logo-header.png" width="82" height="40" alt=""></a>
-<nav id="menu" popover aria-label="เมนูหลัก"><a href="https://myfolio.tanplanet.work/">หน้าแรก</a><a href="https://blog.tanplanet.work/">บล็อก</a><a href="https://projects.tanplanet.work/">ผลงาน</a><a href="https://myfolio.tanplanet.work/contact">ติดต่อ</a></nav>
+<nav id="menu" popover aria-label="เมนูหลัก"><a href="https://myfolio.tanplanet.work/">หน้าแรก</a><a href="https://blog.tanplanet.work/">บล็อก</a><a href="https://projects.tanplanet.work/">ผลงาน</a><a href="/" aria-current="true">ร้านค้า</a><a href="https://myfolio.tanplanet.work/contact">ติดต่อ</a></nav>
 <a class="me" href="/order" aria-label="ของที่ซื้อ"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></a><a class="bag" href="/cart" aria-label="ตะกร้า"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M216,64H176a48,48,0,0,0-96,0H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm88,168H40V80H80V96a8,8,0,0,0,16,0V80h64V96a8,8,0,0,0,16,0V80h40Z"/></svg><span hidden></span></a><a class="btn" href="https://myfolio.tanplanet.work/contact">เล่าโจทย์ให้ฟัง</a><button class="burger" type="button" popovertarget="menu" aria-label="เมนู"><i></i><i></i><i></i></button></header>
 <main>
 <section id="stage"><div class="pin">

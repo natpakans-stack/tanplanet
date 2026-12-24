@@ -1,16 +1,17 @@
 /* CI หน้าบ้าน tanplanet: ขาวดำ · Google Sans · container 1120 (myfolio/tokens.css) */
 *{box-sizing:border-box}html{scroll-behavior:auto}
-body{margin:0;background:#fff;color:#1f1f1f;font:400 17px/1.65 "Google Sans","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}main{flex:1 0 auto;min-width:0;min-height:calc(100svh - 88px)}main p{text-wrap:pretty}
+body{margin:0;background:#fff;color:#1f1f1f;font:400 17px/1.65 "Google Sans","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}main{flex:1 0 auto;min-width:0;min-height:calc(100svh - 96px)}main p{text-wrap:pretty}
 a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #1f1f1f;outline-offset:4px}
 .wrap{width:min(1072px,100% - 48px);margin-inline:auto}
 /* หัวเว็บชุดเดียวทุกหน้าในร้าน: บนสุด = แถบเรียบมีเส้นใต้ · เลื่อนลง (shop.js ใส่ .scrolled) = แคปซูลลอย · สูงเท่ากันสองแบบ หน้าไม่กระตุก */
-header{display:flex;align-items:center;gap:41px;position:sticky;top:12px;z-index:10;height:64px;margin-block:12px;border-radius:99px;transition:padding .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
-header::before,header::after{content:"";position:absolute;z-index:-1;transition:opacity .2s}header::before{position:fixed;inset:0 0 auto;height:88px;background:#fff}.live header::before{background:#f6f6f7}header::after{inset:auto 0 -12px;height:1px;background:#e4e4e7}
+/* แถบหัว: พิกัดเดียวกับ myfolio/บล็อก/ผลงาน ทุกจุด สลับเว็บแล้วไม่กระตุก (ตรวจใน tools/shop-check.mjs) */
+header{display:flex;align-items:center;gap:41px;position:sticky;top:12px;z-index:10;height:64px;margin-block:15.5px 16.5px;border-radius:99px;transition:padding .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+header::before,header::after{content:"";position:absolute;z-index:-1;transition:opacity .2s}header::before{position:fixed;inset:0 0 auto;height:96px;background:#fff}.live header::before{background:#f6f6f7}header::after{inset:auto 0 -16.5px;height:1px;background:#e4e4e7}
 .scrolled header{padding:0 12px 0 22px;background:#ffffffe8;backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 1px #0000000f}.scrolled header::before,.scrolled header::after{opacity:0}.scrolled header::before{transition:none}
-header img{display:block}
+header img{display:block}header>a:first-child{margin-right:10px}
 nav{position:static;margin:0;padding:0;border:0;overflow:visible;background:none;display:flex;gap:20px;font-size:16px;font-weight:500;color:#6b6b6b}nav a{padding:10px 0;white-space:nowrap}header .btn{white-space:nowrap}header>a{flex:none}nav a:first-child{margin-right:4px}nav a:hover,nav [aria-current]{color:#1f1f1f}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:99px;background:#1f1f1f;color:#fff;font-weight:600}.btn:hover{background:#3f3f46}
-header .btn{height:40px;padding:0 20px;margin-left:-25px;font-size:15px}
+header .btn{height:36px;padding:0 18px;margin-left:-25px;font-size:14px}
 footer{background:#000;color:#a6a6ad;font-size:15px}.ft{position:relative;display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:40px 32px;padding:56px 0 28px}
 .ft p{margin:0}.ft ul{list-style:none;margin:0;padding:0;font-size:15px;font-weight:400}.ft li,.ft li+li{margin:0}.ft li a{display:inline-block;padding:6px 0}.ft li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.ft__h{padding-bottom:6px;color:#fff;font-weight:600}
 .ft img{display:block}.ft img[src*=logo]{filter:invert(1)}.ft__brand>p{margin-top:16px}.ft .ft__soc{display:flex;gap:8px;margin-top:20px}.ft__sheep{position:absolute;right:0;bottom:100%;width:260px;height:auto;pointer-events:none}.ft__end{grid-column:1/-1;padding-top:24px;border-top:1px solid #2c2c30}
@@ -94,14 +95,15 @@ main.in .done h1{font-size:clamp(28px,3vw,36px)}.done .pd__lead{margin-top:8px;f
 .dl li b{padding:4px 10px;border-radius:8px;background:#fff;font-size:14px;line-height:1.5}.dl li span{flex:1;min-width:120px;overflow-wrap:anywhere;color:#3f3f46;font-size:16px}.dl .btn{width:100%;justify-content:center}
 .doc{max-width:672px;margin-inline:auto;color:#3f3f46;line-height:1.75}.doc h1{color:#1f1f1f}.doc__date{margin:8px 0 32px;color:#6b6b6b;font-size:15px}.doc .prose p{margin:0}.doc .prose h2{margin:40px 0 12px;font-size:22px;line-height:1.35;font-weight:600;letter-spacing:0;color:#1f1f1f}.doc .prose h2:first-child{margin-top:0}.doc .prose ul{margin:0;padding-left:1.2em}.doc .prose ul+p{margin-top:12px}.doc .prose a{color:#1f1f1f}.co--even{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:960px){.more{grid-template-columns:1fr;gap:24px}.more a{gap:28px}}
-@media(max-width:720px){.acts .btn{width:100%;justify-content:center}header{gap:16px}.scrolled header{padding-right:22px}header .btn{display:none}.me+.bag{margin-left:-12px}.burger{display:grid}
- /* เมนูมือถือ = popover ของเบราว์เซอร์ (Esc ปิดเอง) เต็มจอใต้แถบหัว */
- nav:not(:popover-open){display:none}nav:popover-open{position:fixed;inset:88px 0 0;width:auto;height:auto;flex-direction:column;gap:0;padding:8px 24px 24px;overflow:auto;background:#fff}.live nav:popover-open{background:#f6f6f7}nav:popover-open a{margin:0;padding:12px 0;border-bottom:1px solid #e4e4e7;font-size:20px}html:has(nav:popover-open){overflow:hidden}
+@media(max-width:720px){.acts .btn{width:100%;justify-content:center}
  .ft{grid-template-columns:1fr 1fr;gap:32px 20px;padding-top:40px}.ft__sheep{width:190px}.ft__brand{grid-column:1/-1}header{transition:padding .35s,width .35s,background .25s,box-shadow .25s,transform .4s cubic-bezier(.2,.8,.2,1)}.down header:not(:has(:popover-open)){transform:translateY(-100px)}
  .pd,.co,.co--even,.dl{grid-template-columns:1fr}.dl__cover{padding:28px}.dl__cover img:not(.any){max-width:168px}.dl__body{padding:24px 20px;width:100%}.books{--w:calc((100vw - 64px)/2);grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.book{font-size:17px}.price{font-size:15px}.price:has(s){font-size:22px}.price s{font-size:14px}.svc{grid-column:span var(--m,2)}.svc a,.svc.wide a{padding:18px;font-size:15px}.svc b,.svc.wide b{font-size:17px}.svc.row a{height:auto}.svc.row u{margin-top:14px}.sec{margin-top:64px}
  .more{margin-top:48px}.more a{grid-template-columns:1fr;gap:16px}.more a>div{padding-bottom:32px}.more a+a{margin-top:32px}.more b{font-size:20px}.more p{font-size:16px}.more small{font-size:15px}.pay{padding:22px}}
-/* หัวเว็บจอกลาง/จอเล็ก: ที่ไม่พอ = ซ่อนปุ่ม (มี "ติดต่อ" ในเมนูแล้ว) ไม่ให้คำแตกบรรทัด */
-@media(min-width:721px) and (max-width:860px){.scrolled header{padding-right:22px}header .btn{display:none}}
+/* แถบหัวจอเล็กกว่า 992 = เมนูย่อ จุดตัดเดียวกับ myfolio */
+@media(max-width:991px){header{gap:16px}header>a:first-child{margin-right:0}.scrolled header{padding-right:22px}header .btn{display:none}.me+.bag{margin-left:-12px}.burger{display:grid}
+ /* เมนูมือถือ = popover ของเบราว์เซอร์ (Esc ปิดเอง) เต็มจอใต้แถบหัว */
+ nav:not(:popover-open){display:none}nav:popover-open{position:fixed;inset:96px 0 0;width:auto;height:auto;flex-direction:column;gap:0;padding:8px 24px 24px;overflow:auto;background:#fff}.live nav:popover-open{background:#f6f6f7}nav:popover-open a{margin:0;padding:12px 0;border-bottom:1px solid #e4e4e7;font-size:20px}html:has(nav:popover-open){overflow:hidden}}
+@media(max-width:767px){header.wrap{width:calc(100% - 32px)}}
 @media(max-width:389px){.scrolled header.wrap{width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book img,.toast,header,header::before,header::after,.burger i{transition:none}.btn[aria-busy=true]::before{animation-duration:2.4s}}
 /* ทำปกคลิป (/make) */
