@@ -52,6 +52,12 @@ try {
         assert.equal(await p.locator('.top').isVisible(), false); assert.equal(await p.locator('.chat').isVisible(), false)
         await p.evaluate(() => document.querySelector('#shelf').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(500); assert.ok(await p.locator('.top').isVisible(), 'ปุ่มกลับขึ้นบนไม่ขึ้น'); await p.locator('.top').click(); await p.waitForFunction(() => scrollY === 0, null, { timeout: 6000 }); await done()
       }),
+      ok(`${w} ไอคอน Messenger: ลอยทุกหน้า ไม่ทับแถบสถิติ ไม่บังปุ่มซื้อ`, async () => {
+        const { p, done } = await open(w), clash = () => p.evaluate(() => { const c = document.querySelector('.chat')?.getBoundingClientRect(); return !!c?.width && [...document.querySelectorAll('.ask, .pd .acts .btn, .pay .btn')].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top }) })
+        for (const u of ['/p/usable-web', '/cart', '/order', '/terms']) { await p.goto(G + u); assert.ok(await p.locator('.chat').isVisible(), u); assert.match(await p.locator('.chat').getAttribute('href'), /m\.me/) }
+        await p.goto(G + '/p/usable-web'); await p.evaluate(() => { const s = document.querySelector('[data-stat]'); s?.click() }); await p.waitForTimeout(700); assert.ok(await p.locator('.chat').isVisible(), 'หายตอนมีแถบสถิติ'); assert.equal(await clash(), false, 'ทับแถบสถิติ'); await p.locator('.ask .btn').first().click()
+        for (let y = 0; y < 900; y += 40) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); await p.waitForTimeout(40); assert.equal(await clash(), false, `บังปุ่มที่ ${y}`) } await done()
+      }),
       ok(`${w} คลิป: เล่นเอง หยุดได้`, async () => {
         const { p, done } = await open(w); await p.goto(G + '/p/trip-web'); await p.locator('[data-clip]').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('[data-clip]').currentTime > .3, null, { timeout: 15000 }); await p.locator('.clip').click(); assert.ok(await p.evaluate(() => document.querySelector('[data-clip]').paused)); await done()
       }),

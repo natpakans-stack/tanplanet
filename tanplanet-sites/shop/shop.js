@@ -152,11 +152,12 @@
   const far = () => { up.hidden = scrollY < innerHeight * 1.5 || playing() }
   addEventListener('scroll', far, { passive: true }); far()
 
-  // ปุ่มทักเพจลอยมุมขวา: หน้าแรกขึ้นเมื่อเลื่อนถึงชั้นหนังสือ · ถึง footer แล้วหลบ (ใน footer มีลิงก์เดียวกัน)
-  const from = $('#shelf'), end = $('footer'), cta = $('.pd .acts') // มือถือ: รอให้เลื่อนพ้นปุ่มหลักก่อน ไม่ให้ลอยทับ
-  if (end && !$('.rdp') && (from || /^\/(p\/|cart|order)/.test(location.pathname))) {
-    const chat = el('a', { className: 'chat', href: PAGE, target: '_blank', rel: 'noopener' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('span', {}, 'ทักเพจ', el('small', {}, 'แกะเรื่องเล่า')))
-    const see = () => { chat.hidden = playing() || (cta && innerWidth <= 720 && cta.getBoundingClientRect().bottom > 0) || (from && from.getBoundingClientRect().top > innerHeight / 2) || end.getBoundingClientRect().top < innerHeight }
+  // ไอคอน Messenger ลอยมุมล่างขวาทุกหน้า (ยกเว้นตัวอ่าน) · หลบเฉพาะฉากสาธิตหน้าแรก และตอนจะบังปุ่มซื้อ/ปุ่มจ่าย
+  if ($('footer') && !$('.rdp')) {
+    const chat = el('a', { className: 'chat', href: PAGE, target: '_blank', rel: 'noopener', ariaLabel: 'ทักเพจทาง Messenger', title: 'ทักเพจทาง Messenger' })
+    chat.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.43 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm6 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63L8.93 9.9a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .73 0l3.15-2.4c.42-.32.97.18.69.61Z"/></svg>'
+    const under = (b) => { const r = b.getBoundingClientRect(); return r.height && r.right > innerWidth - 80 && r.bottom > innerHeight - 80 && r.top < innerHeight - 8 }
+    const see = () => { chat.hidden = playing() || [...document.querySelectorAll('.pd .acts .btn, .pay .btn')].some(under) }
     document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
   document.body.append(up)
