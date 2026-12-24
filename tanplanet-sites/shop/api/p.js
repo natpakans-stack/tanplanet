@@ -59,8 +59,8 @@ ${sale ? `<p class="pd__price">${baht(p.price)}${p.fullPrice ? `<s>${baht(p.full
 ${p.sampleUrl ? `<p class="note"><a class="link" href="${esc(p.sampleUrl)}" target="_blank" rel="noopener">${SAMPLE[p.kind] ?? 'ดูตัวอย่าง'}</a></p>` : ''}
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
 ${p.bodyHtml ? `<div class="prose">${p.bodyHtml}</div>` : ''}</div></div>
-${work ? `<section class="sec"><h2>งานจริงที่เกี่ยวกับเรื่องนี้</h2>${work}</section>` : ''}
-${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}${TAIL}`
+${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}
+${work ? `<section class="sec">${work.replace(/h4>/g, 'h2>')}</section>` : ''}${TAIL}`
 }
 
 export default async function handler(req, res) {
@@ -69,5 +69,5 @@ export default async function handler(req, res) {
   const r = /^[a-z0-9-]{1,80}$/.test(slug) ? await fetch(`${CMS}/api/shop/products/${slug}`, { signal: AbortSignal.timeout(10_000) }).catch(() => ({ status: 502 })) : { status: 404 }
   if (r.status === 200) { const p = await r.json(); return send(200, render(p, await related(p.topic)), 'public, max-age=0, s-maxage=60, stale-while-revalidate=600') }
   const missing = r.status === 404
-  send(missing ? 404 : 503, `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</title><link rel="stylesheet" href="/shop.css"></head><body>${HEADER}<main class="wrap in"><h1>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</h1><p class="pd__lead">${missing ? 'ลิงก์อาจเปลี่ยนไป หรือสินค้านี้ไม่มีแล้ว' : 'ลองโหลดหน้านี้ใหม่อีกครั้งในอีกสักครู่'}</p><p class="acts"><a class="btn" href="/#shelf">ดูสินค้าทั้งหมด</a></p>${TAIL}`, 'no-store')
+  send(missing ? 404 : 503, `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</title><link rel="stylesheet" href="/shop.css"></head><body>${HEADER}<main class="wrap in"><h1>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</h1><p class="pd__lead">${missing ? 'ลิงก์อาจเปลี่ยนไป หรือสินค้านี้ไม่มีแล้ว' : 'ลองโหลดหน้านี้ใหม่อีกครั้งในอีกสักครู่'}</p><p class="acts">${missing ? '' : '<a class="btn" href="">ลองอีกครั้ง</a>'}<a class="btn${missing ? '' : ' btn--line'}" href="/#shelf">ดูสินค้าทั้งหมด</a></p>${missing ? '<div data-picks></div>' : ''}${TAIL}`, 'no-store')
 }
