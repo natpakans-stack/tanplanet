@@ -37,7 +37,7 @@
   const scr = tex(gl.LINEAR), fms = gl.createFramebuffer(), fout = gl.createFramebuffer(), rc = gl.createRenderbuffer(), rd = gl.createRenderbuffer()
 
   // ---- ขนาดจอ + ตำแหน่งรังสี (อ่านจาก svg โลโก้จริง) ----
-  let W, vw, vh, narrow, sun
+  let W, vw, vh, narrow, sun, gap
   const svg = stage.querySelector('.logo')
   const size = () => {
     vw = cv.clientWidth; vh = cv.clientHeight; W = H * vw / vh; narrow = vw < 760
@@ -47,6 +47,8 @@
     gl.bindTexture(gl.TEXTURE_2D, scr); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cv.width, cv.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
     gl.bindFramebuffer(gl.FRAMEBUFFER, fout); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scr, 0)
     const b = svg.getBoundingClientRect(), c = cv.getBoundingClientRect(), u = b.width / 245, px = H / vh
+    const h1 = stage.querySelector('h1'), a = h1.offsetTop, z = a + h1.offsetHeight
+    gap = [H / 2 - a * px, (a - 94) * px, H / 2 - z * px, (vh - z) * px] // จอแคบ: ที่ว่างเหนือหัวเรื่อง (ใต้เมนู) [ขอบ, สูง] + ใต้หัวเรื่อง [ขอบ, สูง]
     sun = { x: (b.left - c.left + 122.5 * u - vw / 2) * px, y: (vh / 2 - (b.top - c.top + 78 * u)) * px, u: u * px }
   }
 
@@ -58,11 +60,20 @@
   const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x) }
   const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], back = Q(...Y, Math.PI)
   // แต่ละท่า: { p ตำแหน่ง, q หมุน, s ขนาด, b งอ, f 1 = ซ้อนเป็นชั้นทั้งใบ (กันกระดาษเสียบทะลุกันจนรอยตัดพริบ) + บิดได้ }
-  const scatter = (i, t) => { // วงรีสองชั้นรอบจอ เว้นกลาง · ใบเกินไปรออยู่นอกจอ
-    const near = i < (narrow ? 13 : 20), a = i * 2.39996, r = near ? .62 + rnd(i, 1) * .5 : 1.9 + rnd(i, 1), px = Math.cos(a) * r * Math.max(W * .47, 2.4); let py = Math.sin(a) * r * H * .43
+  // จอแคบ: การ์ดล้อมหัวเรื่องกลางจอ [x สัดส่วนความกว้าง, y ห่างจากหัวเรื่อง (+ เหนือ, − ใต้), เอียง]
+  const SPOT = [[-.35, .38, .3], [-.12, .7, -.16], [.13, .37, .12], [.36, .68, -.34], [-.36, -.66, -.3], [-.11, -.36, .14], [.13, -.7, -.12], [.35, -.38, .32]]
+  const scatter = (i, t) => { // จอกว้าง: วงรีสองชั้นรอบจอ เว้นกลาง · จอแคบ: ตาม SPOT · ใบเกินไปรออยู่นอกจอ
+    if (narrow && SPOT[i]) {
+      const [x, y, a] = SPOT[i], s = Math.min(1, gap[1] * .24, gap[3] * .24, W * .155)
+      return { p: [x * Math.min(W, s * 8), y > 0 ? gap[0] + y * gap[1] : gap[2] + y * gap[3] + Math.sin(t * .5 + i) * .06, i * .12 - .6], q: mul(Q(...Z, a + Math.sin(t * .3 + i) * .05), mul(Q(...X, (rnd(i, 4) - .5) * .6), Q(...Y, (rnd(i, 5) - .5) * .7 + Math.sin(t * .4 + i * 2) * .12))), s, b: .5 + rnd(i, 6) * .3, f: 1 }
+    }
+    const near = !narrow && i < 20, a = i * 2.39996, r = near ? .62 + rnd(i, 1) * .5 : (narrow ? 2.6 : 1.9) + rnd(i, 1); let px = Math.cos(a) * r * Math.max(W * .47, 2.4), py = Math.sin(a) * r * H * .43
     // หลบแถวหัวเรื่อง ไม่ให้ตัวหนังสือจม
-    if (narrow) { if (py > 1.7 && py < 5.2) py = 5.6 + rnd(i, 4) * .8; else if (py > -2.9 && py < .5) py += py > -1.2 ? 1.9 : -1.9 } else if (py > .9 && py < 4.6 && Math.abs(px) > W * .12) py = py > 3 ? 5.3 + rnd(i, 4) * .8 : -.2 - rnd(i, 4) * 1.6
-    return { p: [px, py + Math.sin(t * .5 + i) * .12, -2 + rnd(i, 2) * 3], q: mul(Q(...Z, (rnd(i, 3) - .5) * 2.4 + Math.sin(t * .3 + i) * .08), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .15))), s: narrow ? .72 : .92, b: .5 + rnd(i, 6) * .4, f: 1 }
+    if (!narrow && py > .9 && py < 4.6 && Math.abs(px) > W * .12) py = py > 3 ? 5.3 + rnd(i, 4) * .8 : -.2 - rnd(i, 4) * 1.6
+    // ใบที่ลอยในช่องระหว่างสองคำ: อยู่กลางช่อง + ย่อตามความกว้างช่อง (จอแนวตั้งช่องแคบกว่าการ์ด)
+    const mid = !narrow && near && py > .9 && Math.abs(px) <= W * .12
+    if (mid) px = px * .2 - W * .06
+    return { p: [px, py + Math.sin(t * .5 + i) * .12, -2 + rnd(i, 2) * 3], q: mul(Q(...Z, (rnd(i, 3) - .5) * 2.4 + Math.sin(t * .3 + i) * .08), mul(Q(...X, (rnd(i, 4) - .5) * 1.1), Q(...Y, (rnd(i, 5) - .5) * 1.1 + Math.sin(t * .4 + i * 2) * .15))), s: narrow ? .72 : mid ? Math.min(.92, W * .092) : .92, b: .5 + rnd(i, 6) * .4, f: 1 }
   }
   const tilt = Q(...X, .3)
   const ring = (i, spin) => { const a = i / N * TAU + spin, k = narrow ? .62 : 1, r = 2.15 * k; const p = app(tilt, [Math.sin(a) * r, 0, Math.cos(a) * r]); p[1] += narrow ? .9 : .7; return { p, q: mul(tilt, Q(...Y, a - Math.PI / 2)), s: 1.42 * k, b: .55, f: 0 } }

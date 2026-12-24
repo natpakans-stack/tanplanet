@@ -170,3 +170,9 @@
     busy(b, false, label)
   } }
 })()
+
+// หัวเว็บ: เลื่อนพ้นบนสุดแล้วเปลี่ยนเป็นแคปซูล · เปิดเมนูอยู่ = แถบเต็มให้ต่อกับแผ่นเมนู
+const menu = document.getElementById('menu')
+const pill = () => document.documentElement.classList.toggle('scrolled', scrollY > 8 && !menu.matches(':popover-open'))
+menu.addEventListener('toggle', pill)
+addEventListener('scroll', pill, { passive: true }); pill()
