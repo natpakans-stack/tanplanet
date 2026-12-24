@@ -138,14 +138,15 @@
   // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
   const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
   up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
-  const far = () => { up.hidden = scrollY < innerHeight * 1.5 }
+  const play = $('.st')?.closest('section'), busy = () => { const r = play?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2 } // ฉากสาธิตหน้าแรกเต็มจอ ปุ่มลอยหลบ
+  const far = () => { up.hidden = scrollY < innerHeight * 1.5 || busy() }
   addEventListener('scroll', far, { passive: true }); far()
 
   // ปุ่มทักเพจลอยมุมขวา: หน้าแรกขึ้นเมื่อเลื่อนถึงชั้นหนังสือ · ถึง footer แล้วหลบ (ใน footer มีลิงก์เดียวกัน)
   const from = $('#shelf'), end = $('footer'), cta = $('.pd .acts') // มือถือ: รอให้เลื่อนพ้นปุ่มหลักก่อน ไม่ให้ลอยทับ
   if (end && !$('.rdp') && (from || /^\/(p\/|cart|order)/.test(location.pathname))) {
     const chat = el('a', { className: 'chat', href: 'https://m.me/61593379727249', target: '_blank', rel: 'noopener' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('span', {}, 'ทักเพจ', el('small', {}, 'แกะเรื่องเล่า')))
-    const see = () => { chat.hidden = (cta && innerWidth <= 720 && cta.getBoundingClientRect().bottom > 0) || (from && from.getBoundingClientRect().top > innerHeight / 2) || end.getBoundingClientRect().top < innerHeight }
+    const see = () => { chat.hidden = busy() || (cta && innerWidth <= 720 && cta.getBoundingClientRect().bottom > 0) || (from && from.getBoundingClientRect().top > innerHeight / 2) || end.getBoundingClientRect().top < innerHeight }
     document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
   document.body.append(up)
