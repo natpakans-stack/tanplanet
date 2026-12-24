@@ -51,6 +51,25 @@ footer{display:flex;gap:24px;padding-block:28px;color:#6b6b6b;font-size:15px}foo
 @media(max-width:720px){.hero{min-height:0}.sun{--w:136vw;margin-top:40px}article p::before{content:"หรือให้ผมทำ";display:block;color:#6b6b6b;font-size:15px}header{gap:16px}nav{gap:14px;font-size:15px}header .btn{display:none}nav{margin-left:auto}
  #shelf{padding:72px 0 64px}.cols{grid-template-columns:1fr}.cols>div{display:none}article{display:block}article p{margin-top:16px}article ul{margin-top:12px}.end .wrap{padding-block:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sun *{animation:none!important;transition:none!important}}
+
+/* ฉากเลื่อน (stage.js ใส่ .live เมื่อพร้อม · ไม่มี = เห็น .hero แบบนิ่ง) */
+.pin{display:none}.big{margin:clamp(12px,3svh,40px) 20px 0;font-size:clamp(38px,6vw,76px)!important;line-height:1.18;font-weight:600;letter-spacing:-.03em;color:#1f1f1f!important}
+.live body{background:#f6f6f7}.live .hero{display:none}.live #stage{height:calc((var(--len) + 1)*100svh);background:#f6f6f7;margin-top:-88px}
+.live .pin{display:block;position:sticky;top:0;height:100svh;overflow:hidden}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.pin>:not(canvas):not(svg){position:absolute;z-index:3;margin:0;will-change:transform,opacity}
+.pin h1{inset:clamp(110px,16vh,170px) max(20px,3vw) auto;display:flex;justify-content:space-between;gap:20px;font-size:clamp(46px,7.4vw,124px);line-height:1.15;font-weight:600;letter-spacing:-.04em}
+.pin .cap,.pin .rise{left:20px;right:20px;text-align:center;font-size:clamp(34px,5.4vw,84px);font-weight:600;line-height:1.25;letter-spacing:-.03em}
+.pin .cap{bottom:9vh}.pin .rise{top:clamp(100px,14vh,150px)}
+.pin .side{left:50%;right:0;top:50%;translate:0 -50%;padding-left:clamp(32px,9vw,170px)}
+.pin .side h2{margin:0 0 32px;font-size:clamp(44px,6.6vw,112px);line-height:1.15;letter-spacing:-.035em}
+.pin .side p{margin:0;font-size:clamp(17px,1.5vw,22px);font-weight:500;line-height:1.55}.pin .side .in{margin:14px 0 40px 28%}
+.pin .logo{--w:min(1280px,136vw,112svh);position:absolute;z-index:1;left:50%;bottom:4vh;width:var(--w);translate:-50% 0;overflow:visible;opacity:0}
+.logo path{fill:none;stroke:#1f1f1f;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.live header{position:sticky;top:12px;z-index:10;height:64px;margin-block:12px;padding:0 12px 0 22px;border-radius:99px;background:#ffffffc7;backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 1px #0000000f}
+@media(max-width:760px){.pin h1{display:block;top:110px}.pin h1 span{display:block}.pin h1 span+span{text-align:right;margin-top:44vh}
+ .pin .side{left:0;top:auto;bottom:5vh;translate:none;padding:0 20px}.pin .side h2{margin-bottom:16px;font-size:42px}.pin .side h2 br{display:none}.pin .side .in{margin:6px 0 20px 0}.pin .side .in br{display:none}
+ .pin .logo{bottom:20svh}.pin .cap{bottom:15vh}.live header{padding-right:22px}}
 </style>
 </head>
 <body>
@@ -58,13 +77,23 @@ footer{display:flex;gap:24px;padding-block:28px;color:#6b6b6b;font-size:15px}foo
 <nav aria-label="เมนูหลัก"><a href="https://blog.tanplanet.work/">บล็อก</a><a href="https://projects.tanplanet.work/">ผลงาน</a><a href="/" aria-current="page">ร้านค้า</a></nav>
 <a class="btn" href="https://myfolio.tanplanet.work/contact">เล่าโจทย์ให้ฟัง</a></header>
 <main>
-<section class="hero"><div><h1>ทำเองก็ได้<br>ให้ผมทำให้ก็ได้</h1><p>e-book เล่มบาง ๆ จากงานที่ผมทำจริง จะทยอยออก 7 เล่ม</p></div>
-<div class="sun"><a href="#web" style="--a:-72deg;--c:#ddd6fe;--d:0.27s"><span>หน้าเว็บที่ลูกค้าทัก</span></a><a href="#ai" style="--a:-48deg;--c:#b8f3dc;--d:0.18s"><span>ให้ AI<br>สรุปงาน<br>เข้า Telegram</span></a><a href="#clip" style="--a:-24deg;--c:#ffd9a8;--d:0.09s"><span>ปกคลิป<br>ที่คนกดดู</span></a><a href="#clip" style="--a:0deg;--c:#a9eefa;--d:0.00s"><span>3 วิแรก<br>ให้คนหยุดดู</span></a><a href="#clip" style="--a:24deg;--c:#ffc9d6;--d:0.09s"><span>ทำคลิป<br>ไม่ออกหน้า</span></a><a href="#ai" style="--a:48deg;--c:#f2dfae;--d:0.18s"><span>ระบบ<br>ลงโพสต์เอง</span></a><a href="#web" style="--a:72deg;--c:#c9defc;--d:0.27s"><span>ก่อนจ้าง<br>ทำเว็บ</span></a><svg viewBox="0 0 245 120" aria-hidden="true"><path class="disc" d="M79 78A43.500 43.500 0 0 1 166 78L190 100H55Z"/><path pathLength="1" d="M45 77H70Q79 77 80 69A43 43 0 0 1 165 69Q166 77 175 77H200"/><path pathLength="1" d="M122.500 57L88 91C73 106 70 116 52 116H15A11.500 11.500 0 0 1 15 93H58C82 93 92 115 122.500 115S163 93 187 93H230A11.500 11.500 0 0 1 230 116H193C175 116 172 106 157 91Z"/></svg></div></section>
+<section id="stage"><div class="pin">
+<svg class="logo" viewBox="0 0 245 120" aria-hidden="true"><path pathLength="1" d="M45 77H70Q79 77 80 69A43 43 0 0 1 165 69Q166 77 175 77H200"/><path pathLength="1" d="M122.500 57L88 91C73 106 70 116 52 116H15A11.500 11.500 0 0 1 15 93H58C82 93 92 115 122.500 115S163 93 187 93H230A11.500 11.500 0 0 1 230 116H193C175 116 172 106 157 91Z"/></svg><canvas aria-hidden="true"></canvas>
+<h1 data-in="-1" data-out=".75"><span>ทำเองก็ได้</span> <span>ให้ผมทำให้ก็ได้</span></h1>
+<p class="cap" data-in="1.15" data-out="1.95">หยิบงานจริง 40 กว่าชิ้น</p>
+<p class="cap" data-in="1.8" data-out="2.75">มาเรียงเป็นหนังสือ</p>
+<div class="side" data-in="3.4" data-out="4.6"><h2>เริ่มจาก<br>เรื่องที่<br>ติดอยู่</h2><p>เล่มบาง ๆ เล่มละเรื่อง<br>อ่านจบแล้วลงมือได้เลย</p><p class="in">จะทยอยออกทีละเล่ม<br>จนครบ 7 เล่มแรก</p><a class="btn" href="#shelf">ดูทั้ง 7 เล่ม</a></div>
+<p class="rise" data-in="5.2">7 เล่มแรก กำลังจะขึ้น</p>
+</div>
+<div class="hero"><div><p class="big">ทำเองก็ได้<br>ให้ผมทำให้ก็ได้</p><p>e-book เล่มบาง ๆ จากงานที่ผมทำจริง จะทยอยออก 7 เล่ม</p></div>
+<div class="sun"><a href="#web" style="--a:-72deg;--c:#ddd6fe;--d:0.27s"><span>หน้าเว็บที่ลูกค้าทัก</span></a><a href="#ai" style="--a:-48deg;--c:#b8f3dc;--d:0.18s"><span>ให้ AI<br>สรุปงาน<br>เข้า Telegram</span></a><a href="#clip" style="--a:-24deg;--c:#ffd9a8;--d:0.09s"><span>ปกคลิป<br>ที่คนกดดู</span></a><a href="#clip" style="--a:0deg;--c:#a9eefa;--d:0.00s"><span>3 วิแรก<br>ให้คนหยุดดู</span></a><a href="#clip" style="--a:24deg;--c:#ffc9d6;--d:0.09s"><span>ทำคลิป<br>ไม่ออกหน้า</span></a><a href="#ai" style="--a:48deg;--c:#f2dfae;--d:0.18s"><span>ระบบ<br>ลงโพสต์เอง</span></a><a href="#web" style="--a:72deg;--c:#c9defc;--d:0.27s"><span>ก่อนจ้าง<br>ทำเว็บ</span></a><svg viewBox="0 0 245 120" aria-hidden="true"><path class="disc" d="M79 78A43.500 43.500 0 0 1 166 78L190 100H55Z"/><path pathLength="1" d="M45 77H70Q79 77 80 69A43 43 0 0 1 165 69Q166 77 175 77H200"/><path pathLength="1" d="M122.500 57L88 91C73 106 70 116 52 116H15A11.500 11.500 0 0 1 15 93H58C82 93 92 115 122.500 115S163 93 187 93H230A11.500 11.500 0 0 1 230 116H193C175 116 172 106 157 91Z"/></svg></div></div>
+</section>
 <section id="shelf" class="wrap"><h2>เลือกเรื่องที่ติดอยู่ แล้วเลือกว่าจะทำเองหรือให้ผมทำ</h2>
 <div class="cols"><div>เรื่อง</div><div>อ่านแล้วทำเอง (เร็ว ๆ นี้)</div><div>ให้ผมทำให้ (รับงานแล้ว)</div><article id="clip"><h3>คลิป</h3><ul><li>3 วิแรกให้คนหยุดดู</li><li>ปกคลิปที่คนกดดู</li><li>ทำคลิปไม่ออกหน้า</li></ul><p>รับทำคลิปสั้นและคลิปยาว ตั้งแต่บทจนพร้อมลง</p></article><article id="ai"><h3>ระบบ AI</h3><ul><li>ให้ AI สรุปงานเข้า Telegram</li><li>ระบบลงโพสต์เอง</li></ul><p>วางระบบให้งานที่ทำซ้ำทุกวันเดินเอง</p></article><article id="web"><h3>เว็บและแอป</h3><ul><li>หน้าเว็บที่ลูกค้าทัก</li><li>ก่อนจ้างทำเว็บ</li></ul><p>ออกแบบและสร้าง ตั้งแต่หน้าจอแรกจนใช้งานได้จริง</p></article></div></section>
 <section class="end"><div class="wrap"><h2>หนังสือยังไม่ออก แต่งานเริ่มคุยได้เลย</h2><a class="btn" href="https://myfolio.tanplanet.work/contact">เล่าโจทย์ให้ฟัง</a></div></section>
 </main>
 <footer class="wrap"><a href="https://tanplanet.work/">tanplanet.work</a><a href="https://myfolio.tanplanet.work/privacy">นโยบายความเป็นส่วนตัว</a></footer>
+<script src="/stage.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
