@@ -13,7 +13,7 @@ await ok('sell: แต่ละแบบของหัวข้อ', () => {
   assert.match(sell('<h2>ก</h2><p><img src="/story/trip-web-1.webp" alt="x"></p>', 'trip-web'), /<video [^>]*trip-web-1\.mp4/); assert.doesNotThrow(() => sell(undefined ?? '', 'x'))
 })
 await ok('soon: ไม่มีทางตัน + ชื่อที่มีอักขระพิเศษไม่หลุดออกจากแท็ก', () => {
-  assert.match(soon({ slug: 'a', title: '"><script>', sampleUrl: null }), /m\.me/); assert.doesNotMatch(soon({ slug: 'a', title: '"><script>' }), /<script>/); assert.match(soon({ slug: 'a', title: 'ก', sampleUrl: '/read/a' }), /href="\/read\/a"/)
+  assert.match(soon({ slug: 'a', title: 'ก', sampleUrl: null }), /data-wait="a"/); assert.doesNotMatch(soon({ slug: '"><script>', title: 'ก' }), /<script>/); assert.match(soon({ slug: 'a', title: 'ก', sampleUrl: '/read/a' }), /href="\/read\/a"/)
 })
 
 const b = await chromium.launch({ channel: 'chrome' }), BOOKS = ['youtube-channel', 'clip-covers', 'faceless-clips', 'ai-routine', 'money-coach', 'usable-web', 'trip-web', 'all']
@@ -41,10 +41,10 @@ try {
       a.forEach((v, i) => v.forEach((n, k) => assert.ok(Math.abs(n - s[i][k]) <= .6, `จุดที่ ${i + 1}: myfolio ${v} · ร้าน ${s[i]}`)))
     })
     await Promise.all([
-      ok(`${w} ทางเดิน: หน้าแรก → เล่ม → ตัวอย่าง → ทักเพจ`, async () => {
+      ok(`${w} ทางเดิน: หน้าแรก → เล่ม → ตัวอย่าง → ฝากอีเมล`, async () => {
         const { p, log, done } = await open(w); await p.goto(G); await p.locator('.book[href="/p/trip-web"]').first().click(); await p.waitForURL('**/p/trip-web')
         assert.equal(await p.locator('.pd .acts .btn[disabled]').count(), 0, 'มีปุ่มกดไม่ได้'); await p.locator('.pd .acts a', { hasText: 'อ่านตัวอย่างฟรี' }).click(); await p.waitForURL('**/read/trip-web')
-        const a = p.locator('.acts a', { hasText: 'บอกฉันเมื่อเปิดขาย' }).first(); await a.waitFor({ state: 'attached' }); assert.match(await a.getAttribute('href'), /^https:\/\/m\.me\/\d+\?ref=trip-web/); assert.equal(await p.locator('[data-buy]').count(), 0); assert.deepEqual(log, []); await done()
+        await p.locator('.acts [data-wait="trip-web"]').first().waitFor({ state: 'attached' }); assert.equal(await p.locator('[data-buy]').count(), 0); assert.deepEqual(log, []); await done()
       }),
       ok(`${w} ฉากหน้าแรก: สไตล์หน้าหนังสือไม่รั่ว ปุ่มลอยหลบ`, async () => {
         const { p, done } = await open(w); await p.goto(G, { waitUntil: 'load' }); assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.st li'), '::before').content), 'none')
@@ -59,14 +59,30 @@ try {
         for (const y of [1400, 2200, 3000]) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); await p.waitForTimeout(80); assert.ok(await p.locator('.chat').isVisible(), `ไอคอนหายที่ ${y}`) }
         for (let y = 0; y < 900; y += 40) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); await p.waitForTimeout(40); assert.equal(await clash(), false, `บังปุ่มที่ ${y}`) } await done()
       }),
-      ok(`${w} แชตในหน้า: ถามได้คำตอบ พิมพ์แล้วไป Messenger พร้อมชื่อเล่ม ปิดได้`, async () => {
-        const { p, log, done } = await open(w); await p.addInitScript(() => { window.open = (u) => { window.sent = u } }); await p.goto(G + '/p/usable-web'); await p.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' })); await p.locator('.chat').click(); const c = p.locator('.cw'); await c.waitFor()
-        await c.locator('.cw__q button', { hasText: 'ได้ไฟล์ทางไหน' }).click(); await c.locator('.cw__dots').waitFor(); await c.locator('.us', { hasText: 'อีเมล' }).waitFor({ timeout: 3000 }); assert.equal(await c.locator('.cw__dots').count(), 0); await c.locator('input').fill('ราคา <b>&?'); await c.locator('form .btn').click()
-        const u = new URL(await p.evaluate(() => window.sent)); assert.equal(u.host, 'm.me'); assert.equal(u.searchParams.get('ref'), 'usable-web'); assert.match(u.searchParams.get('text'), /^\[.+\] ราคา <b>&\?$/); assert.equal(await c.locator('.me').last().innerText(), 'ราคา <b>&?')
-        assert.ok(await c.evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1 && e.querySelector('form').getBoundingClientRect().bottom <= innerHeight + 1 }), 'หลุดจอ'); await p.keyboard.press('Escape'); assert.equal(await c.isVisible(), false); assert.deepEqual(log, []); await done()
+      ok(`${w} ฝากอีเมลรอเปิดขาย: ตรวจช่อง → ร้านล่มบอกได้ → สำเร็จ → ปุ่มจำได้ · ลิงก์เลิกรับต้องกดเอง`, async () => { // ดัก /wait ไว้ ไม่ส่งอีเมลจริง
+        const { p, done } = await open(w), sent = []; let down = true
+        await p.route('**/api/shop/wait**', (r) => { sent.push([r.request().url().split('/api/shop')[1], r.request().postDataJSON()]); return r.fulfill(down ? { status: 502, json: { error: 'ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง' } } : { json: { ok: true } }) })
+        await p.goto(G + '/p/trip-web'); const b = p.locator('.pd [data-wait]'), d = p.locator('.side-cart'), go = d.locator('.sc__foot button').first(); await b.click(); await go.click(); await d.locator('[aria-invalid]').waitFor(); assert.equal(sent.length, 0)
+        await d.locator('input').fill('nobody@example.com'); await go.click(); await d.locator('.err', { hasText: 'ไม่สำเร็จ' }).waitFor(); assert.ok(await go.isEnabled()); down = false; await go.click(); await d.locator('.sc__ok').waitFor()
+        assert.deepEqual(sent.at(-1), ['/wait', { email: 'nobody@example.com', slug: 'trip-web' }]); await d.locator('.sc__x').click(); await p.reload(); await p.locator('.pd .btn--ok').waitFor()
+        await p.goto(G + '/p/trip-web?stop=x.y'); await d.waitFor(); assert.equal(sent.length, 2, 'เปิดลิงก์เฉย ๆ ต้องไม่เลิก'); assert.doesNotMatch(p.url(), /stop/); await go.click(); await d.locator('.sc__ok').waitFor(); assert.equal(sent.at(-1)[0], '/wait/x.y/stop'); assert.equal(await p.locator('.pd .btn--ok').count(), 0); await done()
+      }),
+      ok(`${w} คัดลอกลิงก์เห็นผลชัด · โลโก้ LINE ไม่หายตอนชี้ · ทุกภาพมีคลิป · แบนเนอร์ MCP`, async () => {
+        const { p, done } = await open(w); await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await p.goto(G + '/p/trip-web'); const c = p.locator('.share__copy'), bg = (l) => l.evaluate((e) => getComputedStyle(e).backgroundColor); await c.scrollIntoViewIfNeeded(); await c.click(); await p.locator('.share__copy.is-ok').waitFor(); await p.waitForTimeout(300); assert.equal(await bg(c), 'rgb(23, 121, 63)'); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /\/p\/trip-web$/)
+        const l = p.locator('.share a').first(); await l.hover(); await p.waitForTimeout(350); assert.equal(await l.locator('text').evaluate((e) => getComputedStyle(e).fill), await bg(l)); assert.equal(await p.locator('.sell .st__pic img').count(), 0); assert.equal(await p.locator('.mcp').count(), 1); await done()
+      }),
+      ok(`${w} แชตในหน้า: คำถามพร้อมคำตอบ · พิมพ์ถึงร้าน พลาดแล้วส่งใหม่ได้ · ฝากอีเมล · คำตอบขึ้นเอง · กลับมาคุยต่อได้`, async () => { // จำลองหลังบ้าน ไม่ส่ง Telegram จริง
+        const { p, done } = await open(w), msgs = []; let down = true, mail = null; const add = (mine, text) => msgs.push({ id: msgs.length + 1, mine, text })
+        await p.route('**/api/shop/chat**', (r) => { const b = r.request().postDataJSON(), u = r.request().url(); if (down) return r.fulfill({ status: 500, json: {} }); if (u.endsWith('/email')) { mail = b.email; return r.fulfill({ json: { ok: true } }) } if (b) { assert.equal(b.slug, 'usable-web'); add(true, b.text) } return r.fulfill({ json: { token: 'a.b', hasEmail: !!mail, messages: msgs } }) })
+        await p.goto(G + '/p/usable-web'); await p.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' })); await p.waitForTimeout(400); await p.locator('.chat').click(); const c = p.locator('.cw'); await c.waitFor(); await p.waitForTimeout(300); const hd = await c.locator('.cw__h').boundingBox(), cb = await c.boundingBox(); assert.ok(Math.abs(hd.y - cb.y) < 2, `หัวหน้าต่างแชตหลุดกรอบ ${hd.y} ${cb.y}`)
+        await c.locator('.cw__q button', { hasText: 'ได้ไฟล์ทางไหน' }).click(); await c.locator('.cw__dots').waitFor(); await c.locator('.us', { hasText: 'อีเมล' }).waitFor({ timeout: 3000 }); assert.equal(await c.locator('.cw__dots').count(), 0)
+        await c.locator('[name=m]').fill('ราคา <b>&?'); await c.locator('form .btn', { hasText: 'ส่ง' }).click(); await c.locator('.is-bad button').waitFor(); down = false; await c.locator('.is-bad button').click(); await c.locator('.me:not(.is-wait)', { hasText: 'ราคา <b>&?' }).waitFor(); assert.equal(await c.locator('.me', { hasText: 'ราคา' }).count(), 1); assert.equal(msgs.length, 1)
+        await c.locator('[name=email]').fill('nobody@example.com'); await c.locator('.cw__mail .btn').click(); await c.locator('.cw__note').waitFor(); assert.equal(mail, 'nobody@example.com'); add(false, 'ตอบจากร้าน'); await c.locator('.us', { hasText: 'ตอบจากร้าน' }).waitFor({ timeout: 8000 })
+        assert.ok(await c.evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1 && e.querySelector(':scope > form').getBoundingClientRect().bottom <= innerHeight + 1 }), 'หลุดจอ'); await p.keyboard.press('Escape'); assert.equal(await c.isVisible(), false)
+        add(false, 'ตอบเพิ่ม'); await p.reload(); await p.locator('.chat.is-new').waitFor(); await p.locator('.chat').click(); await c.locator('.us', { hasText: 'ตอบเพิ่ม' }).waitFor(); await p.locator('.chat:not(.is-new)').waitFor(); assert.equal(await p.locator('a[href*="m.me"]:not(footer a)').count(), 0); await done()
       }),
       ok(`${w} คลิป: เล่นเอง หยุดได้`, async () => {
-        const { p, done } = await open(w); await p.goto(G + '/p/trip-web'); await p.locator('[data-clip]').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('[data-clip]').currentTime > .3, null, { timeout: 15000 }); await p.locator('.clip').click(); assert.ok(await p.evaluate(() => document.querySelector('[data-clip]').paused)); await done()
+        const { p, done } = await open(w); await p.goto(G + '/p/trip-web'); await p.locator('[data-clip]').first().scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('[data-clip]').currentTime > .3, null, { timeout: 15000 }); await p.locator('.clip').first().click(); assert.ok(await p.evaluate(() => document.querySelector('[data-clip]').paused)); await done()
       }),
       ok(`${w} skeleton: ขึ้นตอนรอ หายเมื่อข้อมูลมา ช่องไม่กระโดด`, async () => {
         const { p, done } = await open(w, { cart: ['trip-web'], sale: 'trip-web', slow: 1 }); await p.goto(G + '/cart', { waitUntil: 'domcontentloaded' }); const top = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); await p.locator('#cart .sk-row').first().waitFor({ timeout: 1400 }); const y = await top('#cart .sk-row'); await p.locator('#cart .lines li').first().waitFor(); assert.ok(Math.abs((await top('#cart .lines li')) - y) < 8, 'รายการในตะกร้ากระโดด'); assert.equal(await p.locator('#cart .sk-row').count(), 0)

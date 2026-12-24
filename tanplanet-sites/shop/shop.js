@@ -9,7 +9,6 @@
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); if (tag === 'img') wait(n); n.append(...kids.filter((k) => k != null && k !== '' && k !== false)); return n }
   const skel = (n, cls = 'sk-row') => Array.from({ length: n }, () => el('div', { className: cls, ariaHidden: 'true' }, el('i', { className: 'sk' }), el('div', {}, el('i', { className: 'sk' }), el('i', { className: 'sk' }))))
   const loading = (text = 'กำลังโหลด') => el('p', { className: 'sr', role: 'status' }, text)
-  const PAGE = 'https://m.me/61593379727249' // แชตของเพจ แกะเรื่องเล่า
   const baht = (n) => (n ? '฿' + n.toLocaleString('en-US') : 'ฟรี')
   const fit = (p) => (p.kind === 'ebook' ? '' : 'fit') // ไม่ใช่หนังสือ = รูปสัดส่วนไหนก็ได้ เห็นทั้งรูป
   const KEY = 'tp-cart'
@@ -54,7 +53,7 @@
     const bad = [...form.elements].filter((i) => i.name && !i.validity.valid)
     for (const i of form.querySelectorAll('[aria-invalid]')) clear(i)
     for (const i of bad) {
-      const m = el('span', { className: 'err', id: `e-${i.name}` }, i.type === 'checkbox' ? 'ติ๊กยอมรับเงื่อนไขก่อนไปต่อ' : i.value ? 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@example.com' : 'กรอกอีเมลที่ใช้รับไฟล์')
+      const m = el('span', { className: 'err', id: `e-${i.name}` }, i.type === 'checkbox' ? 'ติ๊กยอมรับเงื่อนไขก่อนไปต่อ' : i.value ? 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@example.com' : 'กรอกอีเมลก่อน')
       i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', m.id); i.closest('label').after(m)
       i.addEventListener('input', () => clear(i), { once: true })
     }
@@ -114,6 +113,37 @@
     else { inCart(b); openCart() }
   })
 
+  // ฝากอีเมลรอเปิดขาย: แผงเดียวกับตะกร้า → ส่งอีเมลยืนยัน → ปุ่มในหน้าเปลี่ยนเป็นติ๊กถูก (จำในเครื่องว่าฝากเล่มไหนไว้)
+  const TICK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'
+  const waits = (set) => { try { if (set) localStorage.setItem('tp-wait', JSON.stringify(set)); return JSON.parse(localStorage.getItem('tp-wait')) || {} } catch { return {} } }
+  const waited = (b) => { const on = !!waits()[b.dataset.wait]; b.classList.toggle('btn--ok', on); on ? b.innerHTML = `${TICK}<span>จะส่งอีเมลบอกคุณ</span>` : b.textContent = 'บอกฉันเมื่อเปิดขาย' }
+  const waitBtns = () => document.querySelectorAll('[data-wait]').forEach(waited)
+  waitBtns(); addEventListener('pageshow', waitBtns)
+  const panel = (title, body, ...foot) => { const x = shut('sc__x', ''); x.setAttribute('aria-label', 'ปิด'); side.replaceChildren(el('div', { className: 'sc__head' }, el('h2', { id: 'sc-h', tabIndex: -1 }, title), x), el('div', { className: 'sc__body' }, ...body), el('div', { className: 'sc__foot' }, ...foot)); if (!side.open) side.showModal(); $('#sc-h').focus() }
+  const done = (title, text) => [el('div', { className: 'sc__ok', innerHTML: TICK }), el('p', { className: 'sc__big' }, title), el('p', { className: 'muted' }, text)]
+  const waitDone = (slug) => { const again = el('button', { type: 'button', className: 'btn btn--line', onclick: () => { const w = waits(); delete w[slug]; waits(w); waitBtns(); waitFor(slug) } }, 'ใช้อีเมลอื่น')
+    panel('บอกฉันเมื่อเปิดขาย', done('รับเรื่องไว้แล้ว', `ส่งอีเมลยืนยันไปที่ ${waits()[slug]} แล้ว ไม่เจอให้ดูในโฟลเดอร์สแปม`), el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูเล่มอื่น'), again) }
+  const waitFor = (slug) => {
+    if (waits()[slug]) return waitDone(slug)
+    const mailBox = el('input', { type: 'email', name: 'email', required: true, maxLength: 200, autocomplete: 'email', inputMode: 'email', placeholder: 'name@example.com' }), er = el('p', { className: 'err' }), go = el('button', { type: 'submit', className: 'btn' }, 'ฝากอีเมลไว้'); er.setAttribute('role', 'alert'); go.setAttribute('form', 'wf')
+    const f = el('form', { className: 'f', id: 'wf', noValidate: true, onsubmit: async (e) => { e.preventDefault(); er.textContent = ''; if (!valid(f)) return
+      const email = mailBox.value.trim(); busy(go, true, 'กำลังส่ง…')
+      try { await call('/wait', { email, slug }); waits({ ...waits(), [slug]: email }); waitBtns(); waitDone(slug) } catch (x) { er.textContent = x.message; busy(go, false, 'ฝากอีเมลไว้') } } }, el('label', {}, 'อีเมล', mailBox), er)
+    const book = el('div', { className: 'lk' })
+    panel('บอกฉันเมื่อเปิดขาย', [book, el('p', {}, 'เปิดขายเมื่อไหร่ เราส่งอีเมลบอกครั้งเดียว เลิกรับได้ทุกเมื่อ'), f, el('p', { className: 'muted sc__fine' }, 'ใช้อีเมลเพื่อเรื่องนี้เท่านั้น ', el('a', { href: '/terms' }, 'อ่านวิธีเก็บข้อมูล'))], go, shut('btn btn--line', 'ไว้ทีหลัง'))
+    mailBox.focus()
+    call('/products').then(({ items }) => { const p = items.find((i) => i.slug === slug); if (p) book.append(el('img', { src: p.cover, className: fit(p), alt: '', width: 120, height: 160 }), el('div', {}, el('b', {}, p.title), el('p', { className: 'muted' }, p.desc), el('strong', {}, baht(p.price)))) }).catch(() => {})
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-wait]'); if (b) waitFor(b.dataset.wait) })
+  // ลิงก์ "เลิกรับ" ในอีเมล: ต้องกดยืนยันเอง เพราะแอปเมลเปิดลิงก์ล่วงหน้า
+  const stop = new URLSearchParams(location.search).get('stop')
+  if (stop) {
+    const slug = location.pathname.split('/').pop(), er = el('p', { className: 'err' }); er.setAttribute('role', 'alert'); history.replaceState(null, '', location.pathname)
+    const go = el('button', { type: 'button', className: 'btn', onclick: async () => { busy(go, true, 'กำลังเลิก…')
+      try { await call(`/wait/${encodeURIComponent(stop)}/stop`, {}); const w = waits(); delete w[slug]; waits(w); waitBtns(); panel('เลิกรับอีเมล', done('เลิกแล้ว', 'ลบอีเมลของคุณออกจากรายชื่อเรียบร้อย'), shut('btn', 'ปิด')) } catch (x) { er.textContent = x.message; busy(go, false, 'เลิกรับอีเมล') } } }, 'เลิกรับอีเมล')
+    panel('เลิกรับอีเมล', [el('p', {}, 'เล่มนี้เปิดขายเมื่อไหร่ เราจะไม่ส่งอีเมลบอก และลบอีเมลของคุณทิ้ง'), er], go, shut('btn btn--line', 'รับต่อ'))
+  }
+
   // ทดลองอ่านแล้วกลับมาหน้าสินค้า = ถามครั้งเดียวว่าถูกใจไหม (read.js ฝากชื่อเล่มไว้ตอนเลื่อนเลยหน้าแรก) · ปุ่มย้อนกลับของเบราว์เซอร์ก็ใช้ได้
   const liked = async () => {
     const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1]
@@ -143,7 +173,7 @@
 
   // ตัวอย่างอ่านของเล่มที่ยังไม่เปิดขาย: ปุ่มซื้อท้ายเล่ม → ทักเพจ (ไม่พาไปตะกร้าว่าง)
   const buys = $('.rdp') ? [...document.querySelectorAll('[data-buy]')] : []
-  if (buys.length) call('/products').then(({ items }) => { for (const b of buys) { const p = items.find((x) => x.slug === b.dataset.buy); if (p && p.status !== 'SALE') b.replaceWith(el('a', { className: b.className, href: `${PAGE}?ref=${p.slug}&text=${encodeURIComponent(`สนใจ "${p.title}" เปิดขายแล้วบอกด้วยนะ`)}`, target: '_blank', rel: 'noopener' }, 'บอกฉันเมื่อเปิดขาย')) } }).catch(() => {})
+  if (buys.length) call('/products').then(({ items }) => { for (const b of buys) { const p = items.find((x) => x.slug === b.dataset.buy); if (p && p.status !== 'SALE') { const w = el('button', { type: 'button', className: b.className }, 'บอกฉันเมื่อเปิดขาย'); w.dataset.wait = p.slug; b.replaceWith(w); waited(w) } } }).catch(() => {})
 
   // กลับขึ้นบนสุด: ขึ้นเมื่อเลื่อนลงเกิน 1 จอครึ่ง · มีปุ่มทักเพจอยู่ด้วยจะซ้อนเหนือกัน
   const up = el('button', { className: 'top', type: 'button', ariaLabel: 'กลับขึ้นบนสุด', title: 'กลับขึ้นบนสุด', hidden: true, onclick: () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
@@ -152,35 +182,49 @@
   const far = () => { up.hidden = scrollY < innerHeight * 1.5 || playing() }
   addEventListener('scroll', far, { passive: true }); far()
 
-  // ไอคอน Messenger ลอยมุมล่างขวาทุกหน้า (ยกเว้นตัวอ่าน) · หลบเฉพาะฉากสาธิตหน้าแรก และตอนจะบังปุ่มซื้อ/ปุ่มจ่าย
+  // ปุ่มแชตลอยมุมล่างขวาทุกหน้า (ยกเว้นตัวอ่าน) · หลบเฉพาะฉากสาธิตหน้าแรก และตอนจะบังปุ่มซื้อ/ปุ่มจ่าย
   if ($('footer') && !$('.rdp')) {
     const chat = el('button', { type: 'button', className: 'chat', ariaLabel: 'เปิดแชต', title: 'ถามร้าน' })
-    chat.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.43 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm6 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63L8.93 9.9a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .73 0l3.15-2.4c.42-.32.97.18.69.61Z"/></svg>'
+    chat.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a7.500 7.500 0 0 1-7.500 7.500H5l1.700-2.600A7.500 7.500 0 1 1 20 11.500Z"/><path d="M9 11.500h.01M12.500 11.500h.01M16 11.500h.01"/></svg>'
     const under = (b) => { const r = b.getBoundingClientRect(); return r.height && r.right > innerWidth - 80 && r.bottom > innerHeight - 80 && r.top < innerHeight - 8 }
     const see = () => { chat.hidden = playing() || [...document.querySelectorAll('.pd .acts .btn, .pay .btn')].some(under) }
-    // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · Facebook เลิกให้ฝัง Messenger แล้ว: ตอบเรื่องที่ถามบ่อยตรงนี้ พิมพ์เองส่งต่อเข้า Messenger ของเพจ
+    // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · คำถามที่ถามบ่อยตอบทันที · พิมพ์เองส่งถึงร้านจริง (Telegram → หลังบ้าน › แชต) คำตอบขึ้นตรงนี้
     const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1], name = slug && $('h1')?.textContent.trim(), log = el('div', { className: 'cw__log' }); log.setAttribute('role', 'log')
-    const line = (who, ...kids) => { const n = el('p', { className: who }, ...kids); log.append(n); n.scrollIntoView({ block: 'nearest' }) }
+    const line = (who, ...kids) => { const n = el('p', { className: who }, ...kids); log.append(n); n.scrollIntoView({ block: 'nearest' }); return n }
     // จุดกำลังพิมพ์ก่อนตอบ: ถามรัว ๆ ก็ตอบเรียงตามที่ถาม
     let queue = Promise.resolve()
     const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); log.append(n); n.scrollIntoView({ block: 'nearest' }); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
     const FAQ = [
-      ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ ทักเพจทิ้งไว้ เปิดเมื่อไหร่ผมทักกลับ'],
+      ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ กด "บอกฉันเมื่อเปิดขาย" ในหน้าหนังสือ แล้วฝากอีเมลไว้ เปิดเมื่อไหร่ส่งไปบอก'],
       ['ซื้อแล้วได้อะไร', 'ได้หนังสือ PDF กับไฟล์ให้ AI ของคุณทำตาม ในหน้าหนังสือแต่ละเล่มมีรายการบอกครับ'],
       ['ได้ไฟล์ทางไหน', 'จ่ายแล้วลิงก์ดาวน์โหลดเข้าอีเมล เปิดซ้ำได้ที่หน้า "ของที่ซื้อ"'],
       ['ให้ทำให้ได้ไหม', 'ได้ครับ เล่ามาว่าอยากได้อะไร พิมพ์ด้านล่างได้เลย'],
     ]
     const asks = el('div', { className: 'cw__q' }, ...FAQ.map(([q, a]) => el('button', { type: 'button', onclick: (e) => { line('me', q); reply(a); e.currentTarget.remove() } }, q)))
-    const box = el('input', { name: 'm', autocomplete: 'off', maxLength: 300, placeholder: 'พิมพ์ข้อความ', ariaLabel: 'ข้อความถึงร้าน' })
-    const form = el('form', { onsubmit: (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus()
-      const href = `${PAGE}?ref=${slug || 'shop'}&text=${encodeURIComponent(name ? `[${name}] ${t}` : t)}`
-      line('me', t); reply('กดส่งใน Messenger ที่เปิดขึ้นมาอีกครั้ง ผมจะตอบในนั้น ', el('a', { href, target: '_blank', rel: 'noopener' }, 'เปิด Messenger')); box.value = ''; open(href, '_blank', 'noopener') } }, box, el('button', { className: 'btn' }, 'ส่งต่อ'))
+    // คุยกับร้าน: กุญแจแชตเก็บในเครื่องนี้ กลับมาใหม่คุยต่อได้ · ถามหาคำตอบทุก 5 วิเฉพาะตอนเปิดหน้าต่างอยู่ เกิน 5 นาทีเหลือทุก 30 วิ
+    const CK = 'tp-chat', key = (v) => { try { if (v) localStorage.setItem(CK, v); else if (v === null) localStorage.removeItem(CK); return localStorage.getItem(CK) } catch { return v } }
+    const seen = (v) => { try { if (v) localStorage.setItem('tp-chat-seen', v); return +localStorage.getItem('tp-chat-seen') || 0 } catch { return 0 } }
+    let token = key(), got = 0, since = 0, timer, asked = false
+    const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (!d.hasEmail && !asked && d.messages.length) { asked = true; mailAsk() } }
+    const poll = async () => { clearTimeout(timer); if (!token) return
+      try { show(await call('/chat/' + token)) } catch (x) { if (x.status === 404) { token = key(null) ?? ''; got = 0; return } }
+      if (win.matches(':popover-open') && !document.hidden) timer = setTimeout(poll, Date.now() - since < 3e5 ? 5000 : 30000) }
+    const mailAsk = () => { const i = el('input', { type: 'email', name: 'email', required: true, maxLength: 200, autocomplete: 'email', placeholder: 'name@example.com', ariaLabel: 'อีเมลรับคำตอบ' }), b = el('button', { className: 'btn btn--line' }, 'ฝาก'), er = el('span', { className: 'err' }); er.setAttribute('role', 'alert')
+      const f = el('form', { className: 'cw__mail', noValidate: true, onsubmit: async (e) => { e.preventDefault(); er.textContent = i.validity.valid ? '' : 'ตรวจอีเมลอีกครั้ง'; if (er.textContent) return i.focus(); busy(b, true, '…'); try { await call(`/chat/${token}/email`, { email: i.value.trim() }); f.replaceWith(el('p', { className: 'cw__note' }, `ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่ ${i.value.trim()}`)) } catch (x) { er.textContent = x.message; busy(b, false, 'ฝาก') } } }, el('p', {}, 'ส่งถึงร้านแล้ว ฝากอีเมลไว้ เผื่อปิดหน้านี้ไปก่อนได้คำตอบ'), el('div', {}, i, b), er)
+      log.append(f); f.scrollIntoView({ block: 'nearest' }) }
+    const box = el('input', { name: 'm', autocomplete: 'off', maxLength: 1000, placeholder: 'พิมพ์ถึงร้าน', ariaLabel: 'ข้อความถึงร้าน' }), sendB = el('button', { className: 'btn' }, 'ส่ง')
+    const form = el('form', { onsubmit: async (e) => { e.preventDefault(); const text = box.value.trim(); if (!text || sendB.disabled) return box.focus()
+      box.value = ''; const n = line('me is-wait', text); busy(sendB, true, 'ส่ง'); since = Date.now()
+      try { const d = await call('/chat', { text, slug, token }); n.remove(); show(d); poll() } catch (x) { n.classList.add('is-bad'); n.append(el('button', { type: 'button', onclick: () => { n.remove(); box.value = text; form.requestSubmit() } }, `${x.message} กดส่งใหม่`)) }
+      busy(sendB, false, 'ส่ง'); box.focus() } }, box, sendB)
     const shut = el('button', { type: 'button', className: 'cw__x', ariaLabel: 'ปิดแชต', onclick: () => win.hidePopover() })
-    const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ตอบใน Messenger'), shut), log, asks, form)
+    const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ทิ้งข้อความไว้ได้ตลอด'), shut), log, asks, form)
     line('us', name ? `สนใจ "${name}" อยู่ไหมครับ ถามได้เลย` : 'สวัสดีครับ อยากรู้เรื่องไหน ถามได้เลย')
     document.body.append(win); chat.popoverTargetElement = win
     chat.addEventListener('click', () => call('/products').then(({ items }) => { if (items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug))) [...asks.children].find((b) => b.textContent === FAQ[0][0])?.remove() }).catch(() => {}), { once: true }) // เปิดขายแล้ว = ไม่ต้องมีคำถามนี้
-    win.addEventListener('toggle', (e) => { if (e.newState === 'open' && matchMedia('(min-width:721px)').matches) box.focus() })
+    win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && win.matches(':popover-open')) poll() })
+    if (token) call('/chat/' + token).then(show).catch((x) => { if (x.status === 404) token = key(null) ?? '' }) // กลับมาอีกครั้ง: มีคำตอบค้าง = จุดแดงที่ปุ่ม
     document.body.append(chat); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
   }
   document.body.append(up)
@@ -364,7 +408,9 @@ document.querySelectorAll('[data-share]').forEach((box) => {
     ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=', '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/>']]
   box.innerHTML = to.map(([n, u, d]) => `<a href="${u}${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="แชร์ไป ${n}" title="${n}">${svg(d)}</a>`).join('') + `<button type="button" class="share__copy">${line('M9 15l6-6M10.5 6.5l1.8-1.8a4.95 4.95 0 0 1 7 7l-1.8 1.8M13.5 17.500l-1.800 1.800a4.950 4.950 0 0 1-7-7l1.800-1.800')}<span aria-live="polite">คัดลอกลิงก์</span></button>` + (navigator.share ? `<button type="button" aria-label="แชร์ไปแอปอื่น" title="แอปอื่น">${line('M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6')}</button>` : '')
   const [copy, more] = box.querySelectorAll('button'), t = copy.querySelector('span')
-  copy.onclick = async () => { try { await navigator.clipboard.writeText(url); t.textContent = 'คัดลอกแล้ว' } catch { t.textContent = 'คัดลอกไม่ได้' } setTimeout(() => { t.textContent = 'คัดลอกลิงก์' }, 2000) }
+  const link = copy.querySelector('svg').outerHTML, tick = line('M5 12.500l4.500 4.500L19 7.500'); let back
+  const say = (cls, icon, text) => { copy.classList.remove('is-ok', 'is-bad'); if (cls) copy.classList.add(cls); copy.querySelector('svg').outerHTML = icon; t.textContent = text }
+  copy.onclick = async () => { clearTimeout(back); try { await navigator.clipboard.writeText(url); say('is-ok', tick, 'คัดลอกแล้ว') } catch { say('is-bad', link, 'คัดลอกไม่ได้') } back = setTimeout(() => say('', link, 'คัดลอกลิงก์'), 2400) }
   if (more) more.onclick = () => navigator.share({ title, url }).catch(() => {})
 })
 
