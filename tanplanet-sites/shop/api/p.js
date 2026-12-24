@@ -1,0 +1,73 @@
+// /p/<slug> — หน้าสินค้า สร้างที่เซิร์ฟเวอร์จากหลังบ้าน (Google และ preview ลิงก์เห็นชื่อ รูป ราคา) · CDN จำ 60 วินาที
+import { readFile } from 'node:fs/promises'
+import { HEADER, TAIL } from './_shell.js'
+
+const CMS = process.env.CMS_URL || 'https://tanplanet-cms.vercel.app', SITE = 'https://shop.tanplanet.work'
+const TOPIC = { clip: 'คลิป', ai: 'ระบบ AI', web: 'เว็บและแอป', other: 'เรื่องอื่น' }
+// ชนิดสินค้าที่ไม่ใช่หนังสือ: รูปสัดส่วนไหนก็ได้ (class fit = เห็นทั้งรูป)
+const fit = (p) => (p.kind === 'ebook' ? '' : ' class="fit"')
+const SAMPLE = { ebook: 'ทดลองอ่าน', tool: 'ดูเดโม' }
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+const baht = (n) => (n ? `฿${n.toLocaleString('en-US')}` : 'ฟรี')
+const abs = (u) => (u.startsWith('/') ? SITE + u : u)
+const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.status === 'SALE' ? `<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span>` : '<span class="price soon">เร็ว ๆ นี้</span>'}</a></li>`
+
+// ผลงาน/บทความของเรื่องนั้น — แหล่งเดียวคือ index.html (แก้ที่นั่นที่เดียว หน้าสินค้าเปลี่ยนตาม)
+let home
+async function related(topic) {
+  home ??= await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  return home.match(new RegExp(`<article id="${topic}">.*?(<div class="more">.*?</div>)</article>`, 's'))?.[1] ?? ''
+}
+
+// รูปเดียว = ภาพนิ่ง · หลายรูป = เลื่อน/ปัดดู + รูปย่อ (shop.js) ไม่มี JS ก็ยังเลื่อนได้
+function media(p) {
+  const any = p.kind === 'ebook' ? '' : ' any', shots = p.images ?? [p.cover]
+  if (shots.length < 2) return `<img class="pd__cover${any}" src="${esc(p.cover)}" alt="${esc(p.title)}" width="750" height="1000" fetchpriority="high">`
+  return `<div class="pd__media${any}"><div class="shots" tabindex="0" role="region" aria-label="รูปสินค้า ${shots.length} รูป เลื่อนดูได้">${shots.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.title)} รูปที่ ${i + 1}" width="750" height="1000" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
+<div class="thumbs">${shots.map((u, i) => `<button type="button" aria-label="ดูรูปที่ ${i + 1}"${i ? '' : ' aria-current="true"'}><img src="${esc(u)}" alt="" width="75" height="100" loading="lazy"></button>`).join('')}</div></div>`
+}
+
+export function render(p, work) {
+  const sale = p.status === 'SALE', url = `${SITE}/p/${p.slug}`, desc = p.desc || `${p.title} สินค้าดิจิทัลจาก tanplanet`
+  const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: desc, ...(p.cover ? { image: (p.images ?? [p.cover]).map(abs) } : {}), url, brand: { '@type': 'Brand', name: 'tanplanet' }, ...(sale ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'THB', availability: 'https://schema.org/InStock', url } } : {}) }
+  const specs = p.specs.map((s) => [esc(s.k), s.v])
+  const facts = sale ? [['ชนิดไฟล์', p.types.join(', ')], ...specs, ['จำนวนไฟล์', p.fileCount > 1 ? p.fileCount : ''], ['การรับสินค้า', 'ลิงก์ทางอีเมล']].filter(([, v]) => v) : specs
+  return `<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.title)} · tanplanet Shop</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(p.title)}"><meta property="og:type" content="product"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(desc)}">${p.cover ? `<meta property="og:image" content="${esc(abs(p.cover))}">` : ''}
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/shop.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+${HEADER}
+<main class="wrap in">
+<p class="crumb"><a href="/#shelf">ร้านค้า</a> / <a href="/#${p.topic === 'other' ? 'shelf' : p.topic}">${TOPIC[p.topic]}</a></p>
+<div class="pd">${media(p)}
+<div><h1>${esc(p.title)}</h1>${p.descHtml ? `<div class="pd__lead prose">${p.descHtml}</div>` : ''}
+${sale ? `<p class="pd__price">${baht(p.price)}${p.fullPrice ? `<s>${baht(p.fullPrice)}</s><small>ประหยัด ${baht(p.fullPrice - p.price)}</small>` : ''}</p>
+<div class="acts"><button type="button" class="btn" data-buy="${esc(p.slug)}">${p.price ? 'ซื้อเลย' : 'รับฟรีทางอีเมล'}</button><button type="button" class="btn btn--line" data-add="${esc(p.slug)}">ใส่ตะกร้า</button></div>
+<p class="note">ชำระแล้วรับลิงก์ดาวน์โหลดทางอีเมล ไม่ต้องสมัครสมาชิก · <a class="link" href="/terms">เงื่อนไขการซื้อ</a></p>` : `<p class="pd__price">เร็ว ๆ นี้</p><p class="note">สินค้านี้ยังไม่เปิดขาย ถ้ารีบใช้ ให้ผมทำให้ได้</p><div class="acts"><a class="btn" href="https://myfolio.tanplanet.work/contact">เล่าโจทย์ให้ฟัง</a></div>`}
+${p.sampleUrl ? `<p class="note"><a class="link" href="${esc(p.sampleUrl)}" target="_blank" rel="noopener">${SAMPLE[p.kind] ?? 'ดูตัวอย่าง'}</a></p>` : ''}
+${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+${p.bodyHtml ? `<div class="prose">${p.bodyHtml}</div>` : ''}</div></div>
+${work ? `<section class="sec"><h2>งานจริงที่เกี่ยวกับเรื่องนี้</h2>${work}</section>` : ''}
+${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}${TAIL}`
+}
+
+export default async function handler(req, res) {
+  const slug = new URL(req.url, SITE).searchParams.get('slug') ?? ''
+  const send = (status, html, cache) => { res.statusCode = status; res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', cache); res.end(html) }
+  const r = /^[a-z0-9-]{1,80}$/.test(slug) ? await fetch(`${CMS}/api/shop/products/${slug}`, { signal: AbortSignal.timeout(10_000) }).catch(() => ({ status: 502 })) : { status: 404 }
+  if (r.status === 200) { const p = await r.json(); return send(200, render(p, await related(p.topic)), 'public, max-age=0, s-maxage=60, stale-while-revalidate=600') }
+  const missing = r.status === 404
+  send(missing ? 404 : 503, `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</title><link rel="stylesheet" href="/shop.css"></head><body>${HEADER}<main class="wrap in"><h1>${missing ? 'ไม่พบสินค้านี้' : 'ร้านขัดข้องชั่วคราว'}</h1><p class="pd__lead">${missing ? 'ลิงก์อาจเปลี่ยนไป หรือสินค้านี้ไม่มีแล้ว' : 'ลองโหลดหน้านี้ใหม่อีกครั้งในอีกสักครู่'}</p><p class="acts"><a class="btn" href="/#shelf">ดูสินค้าทั้งหมด</a></p>${TAIL}`, 'no-store')
+}
