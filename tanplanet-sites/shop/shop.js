@@ -126,14 +126,16 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
   const done = (title, text) => [el('div', { className: 'sc__ok', innerHTML: TICK }), el('p', { className: 'sc__big' }, title), el('p', { className: 'muted' }, text)]
   const waitDone = (slug, mailed) => { const again = el('button', { type: 'button', className: 'btn btn--line', onclick: () => { const w = waits(); delete w[slug]; waits(w); waitBtns(); waitFor(slug) } }, 'ใช้อีเมลอื่น')
     panel('บอกฉันเมื่อเปิดขาย', done('รับเรื่องไว้แล้ว', mailed ? `ส่งอีเมลยืนยันไปที่ ${waits()[slug]} แล้ว ไม่เจอให้ดูในโฟลเดอร์สแปม` : `เปิดขายเมื่อไหร่ จะส่งอีเมลไปบอกที่ ${waits()[slug]}`), el('a', { className: 'btn', href: '/#shelf', onclick: () => side.close() }, 'ดูเล่มอื่น'), again) }
+  // ติ๊กเอง ไม่ติ๊กไว้ให้ก่อน
+  const news = () => el('label', { className: 'chk' }, el('input', { type: 'checkbox', name: 'promo' }), el('span', {}, 'รับข่าวเล่มใหม่และส่วนลดทางอีเมลด้วย เลิกรับได้ทุกเมื่อ'))
   const waitFor = (slug) => {
     if (waits()[slug]) return waitDone(slug)
     const mailBox = el('input', { type: 'email', name: 'email', required: true, maxLength: 200, autocomplete: 'email', inputMode: 'email', placeholder: 'name@example.com' }), er = el('p', { className: 'err' }), go = el('button', { type: 'submit', className: 'btn' }, 'ฝากอีเมลไว้'); er.setAttribute('role', 'alert'); go.setAttribute('form', 'wf')
     const f = el('form', { className: 'f', id: 'wf', noValidate: true, onsubmit: async (e) => { e.preventDefault(); er.textContent = ''; if (!valid(f)) return
       const email = mailBox.value.trim(); busy(go, true, 'กำลังส่ง…')
-      try { const { mailed } = await call('/wait', { email, slug }); waits({ ...waits(), [slug]: email }); waitBtns(); waitDone(slug, mailed) } catch (x) { er.textContent = x.message; busy(go, false, 'ฝากอีเมลไว้') } } }, el('label', {}, 'อีเมล', mailBox), er)
+      try { const { mailed } = await call('/wait', { email, slug, promo: f.promo.checked }); waits({ ...waits(), [slug]: email }); waitBtns(); waitDone(slug, mailed) } catch (x) { er.textContent = x.message; busy(go, false, 'ฝากอีเมลไว้') } } }, el('label', {}, 'อีเมล', mailBox), er, news())
     const book = el('div', { className: 'lk' })
-    panel('บอกฉันเมื่อเปิดขาย', [book, el('p', {}, 'เปิดขายเมื่อไหร่ เราส่งอีเมลบอกครั้งเดียว เลิกรับได้ทุกเมื่อ'), f, el('p', { className: 'muted sc__fine' }, 'ใช้อีเมลเพื่อเรื่องนี้เท่านั้น ', el('a', { href: '/terms' }, 'อ่านวิธีเก็บข้อมูล'))], go, shut('btn btn--line', 'ไว้ทีหลัง'))
+    panel('บอกฉันเมื่อเปิดขาย', [book, el('p', {}, 'เปิดขายเมื่อไหร่ เราส่งอีเมลบอกครั้งเดียว เลิกรับได้ทุกเมื่อ'), f, el('p', { className: 'muted sc__fine' }, 'ใช้อีเมลเท่าที่คุณเลือกไว้ ', el('a', { href: '/terms' }, 'อ่านวิธีเก็บข้อมูล'))], go, shut('btn btn--line', 'ไว้ทีหลัง'))
     mailBox.focus()
     call('/products').then(({ items }) => { const p = items.find((i) => i.slug === slug); if (p) book.append(el('img', { src: p.cover, className: fit(p), alt: '', width: 120, height: 160 }), el('div', {}, el('b', {}, p.title), el('p', { className: 'muted' }, p.desc), el('strong', {}, baht(p.price)))) }).catch(() => {})
   }
@@ -145,6 +147,14 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const go = el('button', { type: 'button', className: 'btn', onclick: async () => { busy(go, true, 'กำลังเลิก…')
       try { await call(`/wait/${encodeURIComponent(stop)}/stop`, {}); const w = waits(); delete w[slug]; waits(w); waitBtns(); panel('เลิกรับอีเมล', done('เลิกแล้ว', 'ลบอีเมลของคุณออกจากรายชื่อเรียบร้อย'), shut('btn', 'ปิด')) } catch (x) { er.textContent = x.message; busy(go, false, 'เลิกรับอีเมล') } } }, 'เลิกรับอีเมล')
     panel('เลิกรับอีเมล', [el('p', {}, 'เล่มนี้เปิดขายเมื่อไหร่ เราจะไม่ส่งอีเมลบอก และลบอีเมลของคุณทิ้ง'), er], go, shut('btn btn--line', 'รับต่อ'))
+  }
+
+  const unsub = new URLSearchParams(location.search).get('unsub')
+  if (unsub) {
+    const er = el('p', { className: 'err' }); er.setAttribute('role', 'alert'); history.replaceState(null, '', location.pathname)
+    const go = el('button', { type: 'button', className: 'btn', onclick: async () => { busy(go, true, 'กำลังเลิก…')
+      try { await call(`/news/${encodeURIComponent(unsub)}/stop`, {}); panel('เลิกรับข่าว', done('เลิกแล้ว', 'ลบอีเมลของคุณออกจากรายชื่อเรียบร้อย ลิงก์ของที่ซื้อยังใช้ได้ตามปกติ'), shut('btn', 'ปิด')) } catch (x) { er.textContent = x.message; busy(go, false, 'เลิกรับข่าว') } } }, 'เลิกรับข่าว')
+    panel('เลิกรับข่าว', [el('p', {}, 'เราจะไม่ส่งข่าวและส่วนลดอีก และลบอีเมลของคุณออกจากรายชื่อ'), er], go, shut('btn btn--line', 'รับต่อ'))
   }
 
   // ทดลองอ่านแล้วกลับมาหน้าสินค้า = ถามครั้งเดียวว่าถูกใจไหม (read.js ฝากชื่อเล่มไว้ตอนเลื่อนเลยหน้าแรก) · ปุ่มย้อนกลับของเบราว์เซอร์ก็ใช้ได้
@@ -314,13 +324,13 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const terms = el('a', { className: 'link', href: '/terms', target: '_blank' }, 'เงื่อนไขการซื้อ')
     const form = el('form', { className: 'pay f', noValidate: true }, el('p', { className: 'sum' }, el('span', {}, 'รวม'), el('span', {}, baht(total))),
       el('label', {}, 'อีเมลที่รับไฟล์', el('input', { type: 'email', name: 'email', required: true, autocomplete: 'email', maxLength: 200 })),
-      el('label', { className: 'chk' }, el('input', { type: 'checkbox', name: 'terms', required: true }), el('span', {}, 'อ่านและยอมรับ', terms)), go, err,
-      el('p', { className: 'note' }, total ? 'ชำระผ่าน Stripe ใส่โค้ดส่วนลดได้ในหน้าถัดไป' : 'ส่งลิงก์ดาวน์โหลดไปที่อีเมลนี้ ไม่ส่งข่าวการตลาด'))
+      el('label', { className: 'chk' }, el('input', { type: 'checkbox', name: 'terms', required: true }), el('span', {}, 'อ่านและยอมรับ', terms)), news(), go, err,
+      el('p', { className: 'note' }, total ? 'ชำระผ่าน Stripe ใส่โค้ดส่วนลดได้ในหน้าถัดไป' : 'ส่งลิงก์ดาวน์โหลดไปที่อีเมลนี้'))
     form.onsubmit = async (e) => {
       e.preventDefault(); err.textContent = ''; if (go.disabled || !valid(form)) return
       busy(go, true, total ? 'กำลังพาไปหน้าชำระเงิน' : 'กำลังส่งลิงก์')
       try {
-        const email = form.email.value.trim(), r = await call('/checkout', { slugs: items.map((p) => p.slug), email, terms: data.terms })
+        const email = form.email.value.trim(), r = await call('/checkout', { slugs: items.map((p) => p.slug), email, terms: data.terms, promo: form.promo.checked })
         if (r.url) { location.href = r.url; return } // ตะกร้าล้างตอนกลับมาหน้าคำสั่งซื้อ — กดย้อนกลับแล้วของยังอยู่
         write([]); $('main h1').textContent = 'ส่งลิงก์ให้แล้ว'; cart.replaceChildren(el('p', { className: 'pd__lead' }, `เปิดอีเมล ${email} แล้วกดดาวน์โหลดได้เลย ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม`), el('p', { className: 'acts' }, el('a', { className: 'btn', href: '/#shelf' }, 'กลับไปหน้าร้าน'), el('a', { className: 'btn btn--line', href: '/order' }, 'ขอลิงก์อีกครั้ง')), picks()); cart.focus()
       } catch (x) { err.textContent = x.message; busy(go, false, label) }

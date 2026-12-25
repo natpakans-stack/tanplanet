@@ -72,8 +72,8 @@ try {
         const { p, done } = await open(w), sent = []; let down = true
         await p.route('**/api/shop/wait**', (r) => { sent.push([r.request().url().split('/api/shop')[1], r.request().postDataJSON()]); return r.fulfill(down ? { status: 502, json: { error: 'ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง' } } : { json: { ok: true } }) })
         await p.goto(G + '/p/trip-web'); const b = p.locator('.pd [data-wait]'), d = p.locator('.side-cart'), go = d.locator('.sc__foot button').first(); await b.click(); await go.click(); await d.locator('[aria-invalid]').waitFor(); assert.equal(sent.length, 0)
-        await d.locator('input').fill('nobody@example.com'); await go.click(); await d.locator('.err', { hasText: 'ไม่สำเร็จ' }).waitFor(); assert.ok(await go.isEnabled()); down = false; await go.click(); await d.locator('.sc__ok').waitFor()
-        assert.deepEqual(sent.at(-1), ['/wait', { email: 'nobody@example.com', slug: 'trip-web' }]); await d.locator('.sc__x').click(); await p.reload(); await p.locator('.pd .btn--ok').waitFor()
+        await d.locator('[name=email]').fill('nobody@example.com'); await go.click(); await d.locator('.err', { hasText: 'ไม่สำเร็จ' }).waitFor(); assert.ok(await go.isEnabled()); down = false; await go.click(); await d.locator('.sc__ok').waitFor()
+        assert.deepEqual(sent.at(-1), ['/wait', { email: 'nobody@example.com', slug: 'trip-web', promo: false }]); await d.locator('.sc__x').click(); await p.reload(); await p.locator('.pd .btn--ok').waitFor()
         await p.goto(G + '/p/trip-web?stop=x.y'); await d.waitFor(); assert.equal(sent.length, 2, 'เปิดลิงก์เฉย ๆ ต้องไม่เลิก'); assert.doesNotMatch(p.url(), /stop/); await go.click(); await d.locator('.sc__ok').waitFor(); assert.equal(sent.at(-1)[0], '/wait/x.y/stop'); assert.equal(await p.locator('.pd .btn--ok').count(), 0); await done()
       }),
       ok(`${w} คัดลอกลิงก์เห็นผลชัด · โลโก้ LINE ไม่หายตอนชี้ · ทุกภาพมีคลิป · แบนเนอร์ MCP`, async () => {
@@ -100,11 +100,12 @@ try {
       ok(`${w} เปิดขายแล้ว: ใส่ตะกร้า → กรอกอีเมลผิด → แก้ → ส่งไปจ่ายเงิน`, async () => {
         const { p, done } = await open(w, { cart: ['trip-web'], sale: 'trip-web' }); let sent; await p.route('**/api/shop/checkout', (r) => { sent = r.request().postDataJSON(); return r.fulfill({ json: { url: G + '/terms' } }) })
         await p.goto(G + '/cart'); const f = p.locator('form.pay'); await f.waitFor(); await f.locator('[name=email]').fill('ผิด'); await f.locator('button.btn').click(); assert.ok(await p.locator('span.err').count(), 'ไม่เตือนอีเมลผิด'); assert.equal(sent, undefined)
-        await f.locator('[name=email]').fill('nobody@example.com'); for (const c of await f.locator('input[type=checkbox]').all()) await c.check({ force: true }); await f.locator('button.btn').click(); await p.waitForURL('**/terms'); assert.deepEqual(sent.slugs, ['trip-web']); assert.equal(sent.email, 'nobody@example.com'); await done()
+        await f.locator('[name=email]').fill('nobody@example.com'); assert.equal(await f.locator('[name=promo]').isChecked(), false); await f.locator('[name=terms]').check({ force: true }); await f.locator('button.btn').click(); await p.waitForURL('**/terms'); assert.deepEqual(sent.slugs, ['trip-web']); assert.equal(sent.email, 'nobody@example.com'); assert.equal(sent.promo, false); await done()
       }),
     ])
   }
   await ok('แชต: เปิดขายแล้ว ไม่ตอบว่ายังไม่เปิด', async () => { const { p, done } = await open(1280, { sale: 'usable-web' }); await p.goto(G + '/terms'); await p.locator('.chat').click(); await p.waitForTimeout(600); assert.equal(await p.locator('.cw__q button', { hasText: 'เปิดขายเมื่อไหร่' }).count(), 0); assert.equal(await p.locator('.cw__q button').count(), 3); await done() })
+  await ok('เลิกรับข่าว: ต้องกดเอง แล้วบอกว่าเลิกแล้ว', async () => { const { p, done } = await open(390); let n = 0; await p.route('**/api/shop/news/**', (r) => { n++; return r.fulfill({ json: { ok: true } }) }); await p.goto(G + '/?unsub=a.b'); const go = p.locator('dialog button', { hasText: 'เลิกรับข่าว' }); await go.waitFor(); assert.equal(n, 0); await go.click(); await p.locator('dialog', { hasText: 'เลิกแล้ว' }).waitFor(); assert.equal(n, 1); await done() })
   await ok('ร้านล่ม: หน้าแรกยังใช้ได้ skeleton ไม่ค้าง', async () => { const { p, done } = await open(1280); await p.route('**/api/shop/products', (r) => r.abort()); await p.goto(G, { waitUntil: 'load' }); await p.waitForTimeout(500); assert.equal(await p.locator('.set--sk').count(), 0); assert.ok((await p.locator('#shelf .book').count()) >= 7); await done() })
 } finally { await b.close() }
 console.log(bad.length ? `\nไม่ผ่าน ${bad.length} ข้อ ห้าม push` : '\nผ่านทุกข้อ'); process.exitCode = bad.length ? 1 : 0
