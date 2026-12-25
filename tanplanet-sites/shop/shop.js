@@ -194,10 +194,15 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const see = () => { chat.hidden = playing() || [...document.querySelectorAll('.pd .acts .btn, .pay .btn')].some(under) }
     // หน้าต่างแชตในหน้า (popover ของเบราว์เซอร์: Esc/กดนอกกรอบ = ปิด) · คำถามที่ถามบ่อยตอบทันที · พิมพ์เองส่งถึงร้านจริง (Telegram → หลังบ้าน › แชต) คำตอบขึ้นตรงนี้
     const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1], name = slug && $('h1')?.textContent.trim(), log = el('div', { className: 'cw__log' }); log.setAttribute('role', 'log')
-    const line = (who, ...kids) => { const n = el('p', { className: who }, ...kids); log.append(n); n.scrollIntoView({ block: 'nearest' }); return n }
+    // เลื่อนเฉพาะในหน้าต่างแชต หน้าร้านข้างหลังไม่ขยับ · อ่านข้อความเก่าอยู่ = ไม่ดึงลงมา ยกเว้นเพิ่งส่งเอง
+    let stay = true
+    const down = () => { log.scrollTop = log.scrollHeight }, put = (n, mine) => { log.append(n); if (stay || mine) down(); return n }
+    log.addEventListener('scroll', () => { stay = log.scrollHeight - log.scrollTop - log.clientHeight < 60 }, { passive: true })
+    new ResizeObserver(() => { if (stay) down() }).observe(log)
+    const line = (who, ...kids) => put(el('p', { className: who }, ...kids), who.startsWith('me'))
     // จุดกำลังพิมพ์ก่อนตอบ: ถามรัว ๆ ก็ตอบเรียงตามที่ถาม
     let queue = Promise.resolve()
-    const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); log.append(n); n.scrollIntoView({ block: 'nearest' }); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
+    const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); put(n); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
     const FAQ = [
       ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ กด "บอกฉันเมื่อเปิดขาย" ในหน้าหนังสือ แล้วฝากอีเมลไว้ เปิดเมื่อไหร่ส่งไปบอก'],
       ['ซื้อแล้วได้อะไร', 'ได้หนังสือ PDF กับไฟล์ให้ AI ของคุณทำตาม ในหน้าหนังสือแต่ละเล่มมีรายการบอกครับ'],
@@ -217,8 +222,8 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
       if (win.matches(':popover-open') && !document.hidden) timer = setTimeout(poll, Date.now() - since < 3e5 ? 5000 : 30000) }
     const mailAsk = () => { const i = el('input', { type: 'email', name: 'email', required: true, maxLength: 200, autocomplete: 'email', placeholder: 'name@example.com', ariaLabel: 'อีเมลรับคำตอบ' }), b = el('button', { className: 'btn btn--line' }, 'ฝาก'), er = el('span', { className: 'err' }); er.setAttribute('role', 'alert')
       const f = el('form', { className: 'cw__mail', noValidate: true, onsubmit: async (e) => { e.preventDefault(); er.textContent = i.validity.valid ? '' : 'ตรวจอีเมลอีกครั้ง'; if (er.textContent) return i.focus(); busy(b, true, '…'); try { await call(`/chat/${token}/email`, { email: i.value.trim() }); f.replaceWith(el('p', { className: 'cw__note' }, `ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่ ${i.value.trim()}`)) } catch (x) { er.textContent = x.message; busy(b, false, 'ฝาก') } } }, el('p', {}, 'ส่งถึงร้านแล้ว ฝากอีเมลไว้ เผื่อปิดหน้านี้ไปก่อนได้คำตอบ'), el('div', {}, i, b), er)
-      log.append(f); f.scrollIntoView({ block: 'nearest' }) }
-    const box = el('input', { name: 'm', autocomplete: 'off', maxLength: 1000, placeholder: 'พิมพ์ถึงร้าน', ariaLabel: 'ข้อความถึงร้าน' }), sendB = el('button', { className: 'btn' }, 'ส่ง')
+      put(f) }
+    const box = el('textarea', { name: 'm', rows: 1, onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); form.requestSubmit() } }, autocomplete: 'off', maxLength: 1000, placeholder: 'พิมพ์ถึงร้าน', ariaLabel: 'ข้อความถึงร้าน' }), sendB = el('button', { className: 'btn', onmousedown: (e) => e.preventDefault() }, 'ส่ง') // กดส่งแล้วแป้นพิมพ์มือถือไม่หุบ
     const form = el('form', { onsubmit: async (e) => { e.preventDefault(); const text = box.value.trim(); if (!text || sendB.disabled) return box.focus()
       box.value = ''; const n = line('me is-wait', text); busy(sendB, true, 'ส่ง'); since = Date.now()
       try { const d = await call('/chat', { text, slug, token }); n.remove(); show(d); poll() } catch (x) { n.classList.add('is-bad'); n.append(el('button', { type: 'button', onclick: () => { n.remove(); box.value = text; form.requestSubmit() } }, `${x.message} กดส่งใหม่`)) }
@@ -227,6 +232,9 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ทิ้งข้อความไว้ได้ตลอด'), shut), log, asks, form)
     line('us', name ? `สนใจ "${name}" อยู่ไหมครับ ถามได้เลย` : 'สวัสดีครับ อยากรู้เรื่องไหน ถามได้เลย')
     document.body.append(win); chat.popoverTargetElement = win
+    // แป้นพิมพ์มือถือเด้ง: หน้าต่างหดมาอยู่เหนือแป้นพิมพ์ ไม่ถูกบังหรือดันหลุดจอ
+    const vv = window.visualViewport, fitKb = () => { win.style.setProperty('--kb', `${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px`); win.style.setProperty('--vh', `${vv.height}px`) }
+    if (vv) { fitKb(); vv.addEventListener('resize', fitKb); vv.addEventListener('scroll', fitKb) }
     chat.addEventListener('click', () => call('/products').then(({ items }) => { if (items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug))) [...asks.children].find((b) => b.textContent === FAQ[0][0])?.remove() }).catch(() => {}), { once: true }) // เปิดขายแล้ว = ไม่ต้องมีคำถามนี้
     win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
     document.addEventListener('visibilitychange', () => { if (!document.hidden && win.matches(':popover-open')) poll() })
