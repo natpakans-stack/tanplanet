@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.HOME + '/node_mo
 const root = path.resolve(import.meta.dirname, '../tanplanet-sites/shop'), G = process.argv[2] ?? 'http://localhost:4601'
 const bad = [], ok = async (name, f) => { try { await f(); console.log('ผ่าน', name) } catch (e) { bad.push(name); console.log('พัง ', name, '\n     ', e.message.split('\n').slice(0, 6).join('\n      ')) } }
 
-for (const f of [...readdirSync(root).filter((x) => x.endsWith('.js')), 'api/p.js', 'api/_shell.js', 'api/_story.js']) await ok(`ไวยากรณ์ ${f}`, () => execFileSync('node', ['--check', path.join(root, f)], { stdio: 'pipe' }))
+for (const f of [...readdirSync(root).filter((x) => x.endsWith('.js')), 'api/p.js', 'api/_shell.js', 'api/_story.js', 'api/sitemap.js']) await ok(`ไวยากรณ์ ${f}`, () => execFileSync('node', ['--check', path.join(root, f)], { stdio: 'pipe' }))
 const { film, sell, soon } = await import(path.join(root, 'api/_story.js'))
 await ok('sell: แต่ละแบบของหัวข้อ', () => {
   const h = sell('<h2>หนึ่ง สอง</h2><p><img src="/story/a-1.webp" alt="x"></p><p>ก</p><h2>ขั้น</h2><ol><li>ก</li></ol><h2>สารบัญ</h2><h3>บท 1</h3><ul><li>ก</li></ul><h3>บท 2</h3><h2>อื่น</h2><p>ข</p>', 'trip-web')
@@ -16,6 +16,12 @@ await ok('sell: แต่ละแบบของหัวข้อ', () => {
 })
 await ok('soon: ไม่มีทางตัน + ชื่อที่มีอักขระพิเศษไม่หลุดออกจากแท็ก', () => {
   assert.match(soon({ slug: 'a', title: 'ก', sampleUrl: null }), /data-wait="a"/); assert.doesNotMatch(soon({ slug: '"><script>', title: 'ก' }), /<script>/); assert.match(soon({ slug: 'a', title: 'ก', sampleUrl: '/read/a' }), /href="\/read\/a"/)
+})
+
+await ok('Google: robots ชี้ sitemap และทุกหน้าใน sitemap เปิดได้', async () => {
+  assert.match(await (await fetch(G + '/robots.txt')).text(), /^Sitemap: https:\/\/shop\.tanplanet\.work\/sitemap\.xml$/m)
+  const r = await fetch(G + '/sitemap.xml'); assert.equal(r.status, 200); const u = [...(await r.text()).matchAll(/<loc>https:\/\/shop\.tanplanet\.work([^<]*)<\/loc>/g)].map((m) => m[1]); assert.ok(u.length >= 10, 'มีแค่ ' + u.length); assert.equal(new Set(u).size, u.length)
+  for (const x of await Promise.all(u.map(async (x) => { const h = await fetch(G + x); return [x, h.status, /name="robots"[^>]*noindex/.test(await h.text())] }))) assert.deepEqual(x.slice(1), [200, false], x[0])
 })
 
 const b = await chromium.launch({ channel: 'chrome' }), BOOKS = ['youtube-channel', 'clip-covers', 'faceless-clips', 'ai-routine', 'money-coach', 'usable-web', 'trip-web', 'all']

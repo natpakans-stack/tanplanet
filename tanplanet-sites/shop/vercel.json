@@ -11,5 +11,8 @@
     { "source": "/p/web-that-gets-messages", "destination": "/p/usable-web", "permanent": true },
     { "source": "/p/before-hiring-a-web-designer", "destination": "/p/usable-web", "permanent": true }
   ],
-  "rewrites": [{ "source": "/p/:slug", "destination": "/api/p?slug=:slug" }]
+  "rewrites": [
+    { "source": "/p/:slug", "destination": "/api/p?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ]
 }
