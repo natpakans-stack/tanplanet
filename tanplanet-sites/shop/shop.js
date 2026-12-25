@@ -203,26 +203,29 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     // จุดกำลังพิมพ์ก่อนตอบ: ถามรัว ๆ ก็ตอบเรียงตามที่ถาม
     let queue = Promise.resolve()
     const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); put(n); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
-    const FAQ = [
-      ['เปิดขายเมื่อไหร่', 'ยังไม่กำหนดวันครับ กด "บอกฉันเมื่อเปิดขาย" ในหน้าหนังสือ แล้วฝากอีเมลไว้ เปิดเมื่อไหร่ส่งไปบอก'],
-      ['ซื้อแล้วได้อะไร', 'ได้หนังสือ PDF กับไฟล์ให้ AI ของคุณทำตาม ในหน้าหนังสือแต่ละเล่มมีรายการบอกครับ'],
-      ['ได้ไฟล์ทางไหน', 'จ่ายแล้วลิงก์ดาวน์โหลดเข้าอีเมล เปิดซ้ำได้ที่หน้า "ของที่ซื้อ"'],
-      ['ให้ทำให้ได้ไหม', 'ได้ครับ เล่ามาว่าอยากได้อะไร พิมพ์ด้านล่างได้เลย'],
-    ]
-    const asks = el('div', { className: 'cw__q' }, ...FAQ.map(([q, a]) => el('button', { type: 'button', onclick: (e) => { line('me', q); reply(a); e.currentTarget.remove() } }, q)))
+    // คำทักทาย ข้อความระหว่างรอ และคำถามให้กด ตั้งจากหลังบ้าน › แชต · โหลดครั้งเดียวตอนใช้ครั้งแรก โหลดไม่ได้ = ทักสั้น ๆ พิมพ์ถึงร้านได้ตามปกติ
+    const asks = el('div', { className: 'cw__q' }), away = el('span')
+    let setup
+    const ready = () => (setup ??= call('/chat-setup').catch(() => ({ hello: 'สวัสดีครับ ถามได้เลย', quick: [] })).then((s) => {
+      log.prepend(el('p', { className: 'us' }, name && s.helloBook ? s.helloBook.replaceAll('{สินค้า}', name) : s.hello)); away.textContent = s.away ?? ''
+      const btn = ({ q, a }) => el('button', { type: 'button', onclick: (e) => { line('me', q); reply(a); e.currentTarget.remove() } }, q), soon = s.quick.filter((x) => x.soon)
+      const fill = (list) => { asks.replaceChildren(...list.map(btn)); if (stay) down() }
+      // เปิดขายแล้ว = ไม่ถามเรื่องวันเปิดขาย
+      if (soon.length) call('/products').then(({ items }) => items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug)), () => false).then((on) => fill(on ? s.quick.filter((x) => !x.soon) : s.quick)); else fill(s.quick)
+      return s }))
     // คุยกับร้าน: กุญแจแชตเก็บในเครื่องนี้ กลับมาใหม่คุยต่อได้ · ถามหาคำตอบทุก 5 วิเฉพาะตอนเปิดหน้าต่างอยู่ เกิน 5 นาทีเหลือทุก 30 วิ
     const CK = 'tp-chat', key = (v) => { try { if (v) localStorage.setItem(CK, v); else if (v === null) localStorage.removeItem(CK); return localStorage.getItem(CK) } catch { return v } }
     const seen = (v) => { try { if (v) localStorage.setItem('tp-chat-seen', v); return +localStorage.getItem('tp-chat-seen') || 0 } catch { return 0 } }
     const mailed = location.hash.match(/^#chat=([\w.-]+)$/)?.[1] // มาจากปุ่ม "ตอบร้าน" ในอีเมล: เก็บกุญแจแล้วลบออกจากแถบที่อยู่
     if (mailed) { key(mailed); history.replaceState(null, '', location.pathname + location.search) }
     let token = mailed ?? key(), got = 0, since = 0, timer, asked = false
-    const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (d.messages.length && !asked) { asked = true; if (d.verified) put(el('p', { className: 'cw__note' }, 'ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่อีเมลที่ใช้ซื้อ')); else if (!(d.known ?? d.hasEmail) && !skipped()) mailAsk() } }
+    const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (d.messages.length && !asked) { asked = true; ready().then((s) => { if (s.got && d.messages.every((m) => m.mine)) line('us', s.got); if (d.verified) put(el('p', { className: 'cw__note' }, 'ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่อีเมลที่ใช้ซื้อ')); else if (!(d.known ?? d.hasEmail) && !skipped()) mailAsk() }) } }
     const poll = async () => { clearTimeout(timer); if (!token) return
       try { show(await call('/chat/' + token)) } catch (x) { if (x.status === 404) { token = key(null) ?? ''; got = 0; return } }
       if (win.matches(':popover-open') && !document.hidden) timer = setTimeout(poll, Date.now() - since < 3e5 ? 5000 : 30000) }
     // ถามชื่อกับอีเมลหลังส่งข้อความแรกแล้วเท่านั้น ข้ามได้ · ทักตอนเปิดลิงก์ของที่ซื้อ = ร้านรู้อีเมลอยู่แล้ว ไม่ถาม
     const mailAsk = () => { const n = el('input', { name: 'name', maxLength: 60, autocomplete: 'name', placeholder: 'ให้เรียกว่าอะไร', ariaLabel: 'ชื่อ' }), i = el('input', { type: 'email', name: 'email', maxLength: 200, autocomplete: 'email', placeholder: 'อีเมลรับคำตอบ', ariaLabel: 'อีเมลรับคำตอบ' }), b = el('button', { className: 'btn btn--line' }, 'ฝากไว้'), er = el('span', { className: 'err' }); er.setAttribute('role', 'alert')
-      const f = el('form', { className: 'cw__mail', noValidate: true, onsubmit: async (e) => { e.preventDefault(); const name = n.value.trim(), email = i.value.trim(); er.textContent = !name && !email ? 'ใส่ชื่อหรืออีเมลก่อน' : i.validity.valid ? '' : 'ตรวจอีเมลอีกครั้ง'; if (er.textContent) return (name ? i : n).focus(); busy(b, true, '…'); try { await call(`/chat/${token}/email`, { name, email }); f.replaceWith(el('p', { className: 'cw__note' }, email ? `ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่ ${email}` : `ขอบคุณครับ คุณ${name} กลับมาหน้านี้เมื่อไหร่ก็เห็นคำตอบ`)); if (stay) down() } catch (x) { er.textContent = x.message; busy(b, false, 'ฝากไว้') } } }, el('p', {}, 'ส่งถึงร้านแล้ว ให้เรียกว่าอะไร ตอบกลับทางไหนดี'), n, i, el('div', {}, b, el('button', { type: 'button', className: 'cw__skip', onclick: () => { try { sessionStorage.setItem('tp-chat-skip', 1) } catch { /* จำไม่ได้ก็แค่ถามใหม่รอบหน้า */ } f.remove() } }, 'ข้าม')), er)
+      const f = el('form', { className: 'cw__mail', noValidate: true, onsubmit: async (e) => { e.preventDefault(); const name = n.value.trim(), email = i.value.trim(); er.textContent = !name && !email ? 'ใส่ชื่อหรืออีเมลก่อน' : i.validity.valid ? '' : 'ตรวจอีเมลอีกครั้ง'; if (er.textContent) return (name ? i : n).focus(); busy(b, true, '…'); try { await call(`/chat/${token}/email`, { name, email }); f.replaceWith(el('p', { className: 'cw__note' }, email ? `ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่ ${email}` : `ขอบคุณครับ คุณ${name} กลับมาหน้านี้เมื่อไหร่ก็เห็นคำตอบ`)); if (stay) down() } catch (x) { er.textContent = x.message; busy(b, false, 'ฝากไว้') } } }, el('p', {}, 'ให้เรียกว่าอะไร ตอบกลับทางไหนดี'), n, i, el('div', {}, b, el('button', { type: 'button', className: 'cw__skip', onclick: () => { try { sessionStorage.setItem('tp-chat-skip', 1) } catch { /* จำไม่ได้ก็แค่ถามใหม่รอบหน้า */ } f.remove() } }, 'ข้าม')), er)
       put(f) }
     const skipped = () => { try { return !!sessionStorage.getItem('tp-chat-skip') } catch { return false } }
     // ช่องลับดักบอท: คนมองไม่เห็นและ Tab ไม่ถึง
@@ -235,14 +238,12 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
       try { const d = await call('/chat', { text, slug, token, website: trap.value, ms: Date.now() - opened, ...mine() }); n.remove(); show(d); poll() } catch (x) { n.classList.add('is-bad'); n.append(x.status === 403 ? el('small', {}, ` ${x.message}`) : el('button', { type: 'button', onclick: () => { n.remove(); box.value = text; form.requestSubmit() } }, `${x.message} กดส่งใหม่`)) }
       busy(sendB, false, 'ส่ง'); box.focus() } }, trap, box, sendB)
     const shut = el('button', { type: 'button', className: 'cw__x', ariaLabel: 'ปิดแชต', onclick: () => win.hidePopover() })
-    const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), 'ทิ้งข้อความไว้ได้ตลอด'), shut), log, asks, form)
-    line('us', name ? `สนใจ "${name}" อยู่ไหมครับ ถามได้เลย` : 'สวัสดีครับ อยากรู้เรื่องไหน ถามได้เลย')
+    const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), away), shut), log, asks, form)
     document.body.append(win); chat.popoverTargetElement = win
     // แป้นพิมพ์มือถือเด้ง: หน้าต่างหดมาอยู่เหนือแป้นพิมพ์ ไม่ถูกบังหรือดันหลุดจอ
     const vv = window.visualViewport, fitKb = () => { win.style.setProperty('--kb', `${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px`); win.style.setProperty('--vh', `${vv.height}px`) }
     if (vv) { fitKb(); vv.addEventListener('resize', fitKb); vv.addEventListener('scroll', fitKb) }
-    chat.addEventListener('click', () => call('/products').then(({ items }) => { if (items.some((p) => p.status === 'SALE' && (!slug || p.slug === slug))) [...asks.children].find((b) => b.textContent === FAQ[0][0])?.remove() }).catch(() => {}), { once: true }) // เปิดขายแล้ว = ไม่ต้องมีคำถามนี้
-    win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; opened ||= Date.now(); chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
+    win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; opened ||= Date.now(); ready(); chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
     document.addEventListener('visibilitychange', () => { if (!document.hidden && win.matches(':popover-open')) poll() })
     if (token && !mailed) call('/chat/' + token).then(show).catch((x) => { if (x.status === 404) token = key(null) ?? '' }) // กลับมาอีกครั้ง: มีคำตอบค้าง = จุดแดงที่ปุ่ม
     document.body.append(chat); if (mailed) win.showPopover(); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
