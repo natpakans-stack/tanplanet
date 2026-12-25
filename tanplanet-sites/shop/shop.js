@@ -215,6 +215,10 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const reply = (...kids) => { queue = queue.then(() => new Promise((ok) => { const n = el('p', { className: 'us cw__dots', ariaLabel: 'กำลังพิมพ์' }, el('i'), el('i'), el('i')); put(n); setTimeout(() => { n.remove(); line('us', ...kids); ok() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700) })) }
     // คำทักทาย ข้อความระหว่างรอ และคำถามให้กด ตั้งจากหลังบ้าน › แชต · โหลดครั้งเดียวตอนใช้ครั้งแรก โหลดไม่ได้ = ทักสั้น ๆ พิมพ์ถึงร้านได้ตามปกติ
     const asks = el('div', { className: 'cw__q' }), away = el('span')
+    asks.addEventListener('wheel', (e) => { if (!e.deltaX && asks.scrollWidth > asks.clientWidth) { e.preventDefault(); asks.scrollLeft += e.deltaY } }, { passive: false }) // เมาส์ล้อธรรมดาก็เลื่อนแถวคำถามได้
+    // เลือกพิมพ์เองแล้ว = ซ่อนคำถามให้กด: แตะช่องพิมพ์ในมือถือ หรือเริ่มพิมพ์ในคอม · กดส่งแล้วไม่กลับมาอีก (โผล่กลับมา = ดันปุ่ม "กดส่งใหม่" หนีนิ้ว)
+    let sent = false
+    const tidy = () => { asks.hidden = sent || asked || !!box.value.trim() || (document.activeElement === box && matchMedia('(pointer:coarse)').matches) }
     let setup
     const ready = () => (setup ??= call('/chat-setup').catch(() => ({ hello: 'สวัสดีครับ ถามได้เลย', quick: [] })).then((s) => {
       log.prepend(el('p', { className: 'us' }, name && s.helloBook ? s.helloBook.replaceAll('{สินค้า}', name) : s.hello)); away.textContent = s.away ?? ''
@@ -229,7 +233,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const mailed = location.hash.match(/^#chat=([\w.-]+)$/)?.[1] // มาจากปุ่ม "ตอบร้าน" ในอีเมล: เก็บกุญแจแล้วลบออกจากแถบที่อยู่
     if (mailed) { key(mailed); history.replaceState(null, '', location.pathname + location.search) }
     let token = mailed ?? key(), got = 0, since = 0, timer, asked = false
-    const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (d.messages.length && !asked) { asked = true; ready().then((s) => { if (s.got && d.messages.every((m) => m.mine)) line('us', s.got); if (d.verified) put(el('p', { className: 'cw__note' }, 'ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่อีเมลที่ใช้ซื้อ')); else if (!(d.known ?? d.hasEmail) && !skipped()) mailAsk() }) } }
+    const show = (d) => { token = d.token; key(token); for (const m of d.messages) if (m.id > got) { got = m.id; line(m.mine ? 'me' : 'us', m.text); if (!m.mine) { since = Date.now(); if (win.matches(':popover-open')) seen(m.id); else if (m.id > seen()) chat.classList.add('is-new') } } if (d.messages.length && !asked) { asked = true; tidy(); ready().then((s) => { if (s.got && d.messages.every((m) => m.mine)) line('us', s.got); if (d.verified) put(el('p', { className: 'cw__note' }, 'ถ้าคุณปิดหน้านี้ไปก่อน จะส่งคำตอบไปที่อีเมลที่ใช้ซื้อ')); else if (!(d.known ?? d.hasEmail) && !skipped()) mailAsk() }) } }
     const poll = async () => { clearTimeout(timer); if (!token) return
       try { show(await call('/chat/' + token)) } catch (x) { if (x.status === 404) { token = key(null) ?? ''; got = 0; return } }
       if (win.matches(':popover-open') && !document.hidden) timer = setTimeout(poll, Date.now() - since < 3e5 ? 5000 : 30000) }
@@ -244,16 +248,27 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     let opened = 0
     const box = el('textarea', { name: 'm', rows: 1, onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); form.requestSubmit() } }, autocomplete: 'off', maxLength: 1000, placeholder: 'พิมพ์ถึงร้าน', ariaLabel: 'ข้อความถึงร้าน' }), sendB = el('button', { className: 'btn', onmousedown: (e) => e.preventDefault() }, 'ส่ง') // กดส่งแล้วแป้นพิมพ์มือถือไม่หุบ
     const form = el('form', { onsubmit: async (e) => { e.preventDefault(); const text = box.value.trim(); if (!text || sendB.disabled) return box.focus()
-      box.value = ''; const n = line('me is-wait', text); busy(sendB, true, 'ส่ง'); since = Date.now()
+      box.value = ''; sent = true; tidy(); const n = line('me is-wait', text); busy(sendB, true, 'ส่ง'); since = Date.now()
       try { const d = await call('/chat', { text, slug, token, website: trap.value, ms: Date.now() - opened, ...mine() }); n.remove(); show(d); poll() } catch (x) { n.classList.add('is-bad'); n.append(x.status === 403 ? el('small', {}, ` ${x.message}`) : el('button', { type: 'button', onclick: () => { n.remove(); box.value = text; form.requestSubmit() } }, `${x.message} กดส่งใหม่`)) }
       busy(sendB, false, 'ส่ง'); box.focus() } }, trap, box, sendB)
+    for (const t of ['focus', 'blur', 'input']) box.addEventListener(t, tidy)
     const shut = el('button', { type: 'button', className: 'cw__x', ariaLabel: 'ปิดแชต', onclick: () => win.hidePopover() })
     const win = el('section', { className: 'cw', popover: 'auto', id: 'cw', ariaLabel: 'แชตกับร้าน' }, el('header', { className: 'cw__h' }, el('img', { src: '/mail/baa.webp', alt: '', width: 40, height: 40 }), el('p', {}, el('b', {}, 'แกะเรื่องเล่า'), away), shut), log, asks, form)
     document.body.append(win); chat.popoverTargetElement = win
     // แป้นพิมพ์มือถือเด้ง: หน้าต่างหดมาอยู่เหนือแป้นพิมพ์ ไม่ถูกบังหรือดันหลุดจอ
-    const vv = window.visualViewport, fitKb = () => { win.style.setProperty('--kb', `${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px`); win.style.setProperty('--vh', `${vv.height}px`) }
+    const vv = window.visualViewport, fitKb = () => { // นับเฉพาะตอนพิมพ์อยู่ในแชต: ดึงหน้าลงจนเด้ง (iOS) ค่าก็ขยับเหมือนมีแป้นพิมพ์ หน้าต่างเคยลอยขึ้นกลางจอ
+      const typing = win.contains(document.activeElement) && document.activeElement.matches('input, textarea')
+      win.style.setProperty('--kb', typing ? `${Math.max(0, innerHeight - vv.height - Math.max(0, vv.offsetTop))}px` : '0px'); win.style.setProperty('--vh', typing ? `${vv.height}px` : '100dvh') }
     if (vv) { fitKb(); vv.addEventListener('resize', fitKb); vv.addEventListener('scroll', fitKb) }
-    win.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; opened ||= Date.now(); ready(); chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
+    // มือถือ: เปิดแชตอยู่ หน้าร้านข้างหลังต้องนิ่ง · iOS ไม่สน overflow:hidden ตอนแป้นพิมพ์เปิด จึงกันที่นิ้วด้วย ปล่อยเฉพาะส่วนที่ยังเลื่อนไปทางนั้นได้จริง
+    const phone = matchMedia('(max-width:720px)'); let y0 = 0, x0 = 0, pageY = 0
+    document.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX }, { passive: true })
+    document.addEventListener('touchmove', (e) => { if (!phone.matches || e.touches.length > 1 || !e.cancelable || !win.matches(':popover-open')) return
+      const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0, t = e.target.closest?.('.cw__log, .cw__q, .cw textarea')
+      const can = t && (t === asks ? Math.abs(dx) > Math.abs(dy) : dy > 0 ? t.scrollTop > 0 : t.scrollTop + t.clientHeight < t.scrollHeight - 1)
+      if (!can) e.preventDefault() }, { passive: false })
+    win.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') pageY = scrollY })
+    win.addEventListener('toggle', (e) => { if (e.newState !== 'open') { if (phone.matches && Math.abs(scrollY - pageY) > 1) scrollTo({ top: pageY, behavior: 'instant' }); return } opened ||= Date.now(); ready(); chat.classList.remove('is-new'); if (got) seen(got); since = Date.now(); poll(); if (matchMedia('(min-width:721px)').matches) box.focus() })
     document.addEventListener('visibilitychange', () => { if (!document.hidden && win.matches(':popover-open')) poll() })
     if (token && !mailed) call('/chat/' + token).then(show).catch((x) => { if (x.status === 404) token = key(null) ?? '' }) // กลับมาอีกครั้ง: มีคำตอบค้าง = จุดแดงที่ปุ่ม
     document.body.append(chat); if (mailed) win.showPopover(); see(); addEventListener('scroll', see, { passive: true }); addEventListener('resize', see)
