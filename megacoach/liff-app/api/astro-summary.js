@@ -17,6 +17,12 @@ export default async function handler(req, res) {
   if (!KEY) return res.status(503).json({ error: "no-key" });   // LIFF จะ fallback เอง
 
   const d = req.body || {};
+  // จำกัดขนาด input ก่อนส่ง LLM (กันยิงข้อความยาว ๆ เผาเงิน)
+  const clip = (v, n = 200) => String(v ?? "").slice(0, n);
+  const list = v => (Array.isArray(v) ? v : []).slice(0, 10).map(x => clip(x));
+  d.verdict = clip(d.verdict, 40); d.advice = clip(d.advice, 300); d.moonRasi = clip(d.moonRasi, 40);
+  d.score = Number.isFinite(+d.score) ? +d.score : null;
+  d.reasons = list(d.reasons); d.forecast = list(d.forecast); d.yogas = list(d.yogas);
   const lines = [
     `คะแนนดวงลงทุนวันนี้: ${d.score ?? "—"}/100 (${d.verdict || "—"})`,
     d.advice ? `คำแนะนำระบบ: ${d.advice}` : "",
@@ -45,6 +51,6 @@ export default async function handler(req, res) {
       .join("\n").trim();
     return res.status(200).json({ summary: summary || null });
   } catch (e) {
-    return res.status(500).json({ error: String(e) });
+    return res.status(500).json({ error: "server error" });   // ไม่ leak รายละเอียด error
   }
 }
