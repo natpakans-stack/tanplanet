@@ -12,7 +12,7 @@ const baht = (n) => (n ? `฿${n.toLocaleString('en-US')}` : 'ฟรี')
 const abs = (u) => (u.startsWith('/') ? SITE + u : u)
 // ภาพตอนแชร์ลิงก์: 7 เล่มแรกมีแนวนอน 1200×630 (tools/shop-og.mjs) · สินค้าที่เพิ่มทีหลังใช้รูปปก
 const share = (u) => { const m = u.match(/\/covers\/([a-z0-9-]+)\.webp$/); return m ? `${SITE}/og/${m[1]}.jpg` : abs(u) }
-const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.desc ? `<span class="gain">${esc(p.desc)}</span>` : ''}${p.status === 'SALE' ? `<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span>` : '<span class="price soon">เร็ว ๆ นี้</span>'}</a></li>`
+const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.desc ? `<span class="gain">${esc(p.desc)}</span>` : ''}<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span></a></li>`
 
 // ผลงาน/บทความของเรื่องนั้น — แหล่งเดียวคือ index.html (แก้ที่นั่นที่เดียว หน้าสินค้าเปลี่ยนตาม)
 let home

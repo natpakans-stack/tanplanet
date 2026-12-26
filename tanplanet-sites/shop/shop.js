@@ -284,7 +284,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
   }
 
   const card = (p) => {
-    const price = p.status === 'SALE' ? el('span', { className: 'price' }, baht(p.price), p.fullPrice ? ' ' : '', p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null) : el('span', { className: 'price soon' }, 'เร็ว ๆ นี้')
+    const price = el('span', { className: 'price' }, baht(p.price), p.fullPrice ? ' ' : '', p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null) // การ์ดโชว์ราคาเสมอ "เร็ว ๆ นี้" อยู่ในหน้าสินค้า
     return el('li', {}, el('a', { className: 'book', href: `/p/${p.slug}` }, el('img', { src: p.cover, className: fit(p), alt: '', width: 375, height: 500, loading: 'lazy' }), p.title, p.desc && el('span', { className: 'gain' }, p.desc), price))
   }
   // หน้าว่าง (ตะกร้าว่าง · ไม่พบหน้า): สินค้า 4 ชิ้นให้ไปต่อ ของที่ซื้อได้ขึ้นก่อน · กล่องเทาจองที่ไว้ หน้าไม่กระโดดตอนโหลดเสร็จ
