@@ -347,7 +347,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
       try {
         const email = form.email.value.trim(), r = await call('/checkout', { slugs: items.map((p) => p.slug), email, terms: data.terms, promo: form.promo.checked })
         if (r.url) { location.href = r.url; return } // ตะกร้าล้างตอนกลับมาหน้าคำสั่งซื้อ — กดย้อนกลับแล้วของยังอยู่
-        write([]); $('main h1').textContent = 'ส่งลิงก์ให้แล้ว'; cart.replaceChildren(el('p', { className: 'pd__lead' }, `เปิดอีเมล ${email} แล้วกดดาวน์โหลดได้เลย ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม`), el('p', { className: 'acts' }, el('a', { className: 'btn', href: '/#shelf' }, 'กลับไปหน้าร้าน'), el('a', { className: 'btn btn--line', href: '/order' }, 'ขอลิงก์อีกครั้ง')), picks()); cart.focus()
+        write([]); $('main h1').textContent = 'ส่งลิงก์ให้แล้ว'; cart.replaceChildren(el('p', { className: 'pd__lead' }, `เปิดอีเมล ${email} แล้วกดดาวน์โหลดได้เลย ถ้าไม่เห็นในกล่องหลัก ให้ดูแท็บโปรโมชันหรือจดหมายขยะ ผู้ส่งชื่อ “แกะเรื่องเล่า”`), el('p', { className: 'acts' }, el('a', { className: 'btn', href: '/#shelf' }, 'กลับไปหน้าร้าน'), el('a', { className: 'btn btn--line', href: '/order' }, 'ขอลิงก์อีกครั้ง')), picks()); cart.focus()
       } catch (x) { err.textContent = x.message; busy(go, false, label) }
     }
     // กลับจากหน้า Stripe ด้วยปุ่มย้อน (bfcache) → ปุ่มต้องกดได้อีก
