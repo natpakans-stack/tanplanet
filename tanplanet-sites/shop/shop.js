@@ -182,6 +182,25 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     panel('เลิกรับข่าว', [el('p', {}, 'เราจะไม่ส่งข่าวและส่วนลดอีก และลบอีเมลของคุณออกจากรายชื่อ'), er], go, shut('btn btn--line', 'รับต่อ'))
   }
 
+  // ลิงก์ยืนยันรับข่าวจากอีเมล → เข้ารายชื่อเลย (เปิดหน้าเว็บเอง = เจ้าของอีเมล · แอปเมลที่เปิดลิงก์ล่วงหน้าไม่รัน JS)
+  const join = new URLSearchParams(location.search).get('join')
+  if (join) {
+    history.replaceState(null, '', location.pathname)
+    call(`/news/join/${encodeURIComponent(join)}`, {}).then(() => panel('รับข่าวแล้ว', done('ยืนยันแล้ว', 'มีเล่มใหม่หรือส่วนลด เราจะส่งอีเมลบอก เลิกรับได้จากลิงก์ท้ายทุกฉบับ'), shut('btn', 'ปิด')))
+      .catch((x) => panel('ยืนยันไม่สำเร็จ', [el('p', {}, x.message)], shut('btn', 'ปิด')))
+  }
+
+  // ช่องรับข่าวท้ายทุกหน้า (footer มีหลายไฟล์ ใส่จากที่นี่ที่เดียว) · ส่งเมลยืนยันก่อน ยังไม่เข้ารายชื่อจนกว่าจะกด
+  const ftEnd = $('.ft__end')
+  if (ftEnd) {
+    const box = el('input', { type: 'email', name: 'email', id: 'ft-news', required: true, maxLength: 200, autocomplete: 'email', inputMode: 'email', placeholder: 'name@example.com' })
+    const say = el('p', { className: 'ft__news-say', role: 'status' }), go = el('button', { type: 'submit', className: 'btn' }, 'รับข่าว')
+    const f = el('form', { className: 'ft__news', onsubmit: async (e) => { e.preventDefault(); busy(go, true, 'กำลังส่ง…'); say.textContent = ''
+      try { await call('/news', { email: box.value }); f.replaceChildren(el('p', { className: 'ft__h' }, 'เช็กอีเมลของคุณ'), el('p', {}, `ส่งลิงก์ยืนยันไปที่ ${box.value} แล้ว กดยืนยันเพื่อเริ่มรับข่าว`)) } catch (x) { say.textContent = x.message; busy(go, false, 'รับข่าว') } } },
+      el('label', { className: 'ft__h', htmlFor: 'ft-news' }, 'รับข่าวเล่มใหม่และส่วนลดทางอีเมล'), el('div', { className: 'ft__news-row' }, box, go), say)
+    ftEnd.before(f)
+  }
+
   // ทดลองอ่านแล้วกลับมาหน้าสินค้า = ถามครั้งเดียวว่าถูกใจไหม (read.js ฝากชื่อเล่มไว้ตอนเลื่อนเลยหน้าแรก) · ปุ่มย้อนกลับของเบราว์เซอร์ก็ใช้ได้
   const liked = async () => {
     const slug = location.pathname.match(/^\/p\/([a-z0-9-]+)$/)?.[1]
