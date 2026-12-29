@@ -1,6 +1,7 @@
 // ร้านค้า: ชั้นสินค้าหน้าแรก · ตะกร้า (localStorage) · จ่ายเงิน · หน้าคำสั่งซื้อ — ข้อมูลและราคาจริงอยู่ที่หลังบ้านเสมอ
 // ไอคอนทั้งร้านมาจาก Lucide (lucide.dev · ISC) ห้ามวาดเอง · เพิ่มตัวใหม่ = ก๊อปเส้นจาก lucide-static
-const LU = { pause: '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>', play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', check: '<path d="M20 6 9 17l-5-5"/>', up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', chat: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>', link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>', share: '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>' }
+const LU = { left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', frown: '<circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>', trash: '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', pause: '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>', play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', check: '<path d="M20 6 9 17l-5-5"/>', up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', chat: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>', link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>', share: '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>' }
+const PAIR = { 'youtube-channel': 'clip-covers' } // ซื้อเล่มซ้าย → ชวนหยิบเล่มขวาฟรี (ไม่ผูกระบบ)
 const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n]}</svg>`
 ;(() => {
   const local = ['localhost', '127.0.0.1'].includes(location.hostname)
@@ -10,6 +11,16 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
   const wait = (i) => { if (i.complete && i.naturalWidth) return; i.classList.add('sk'); for (const t of ['load', 'error']) i.addEventListener(t, () => i.classList.remove('sk'), { once: true }) }
   document.querySelectorAll('main img:not(.pk__cover img)').forEach(wait) // ปกในฉากเปิดถูกก๊อปต่อโดย home.js ไม่ใส่
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); if (tag === 'img') wait(n); n.append(...kids.filter((k) => k != null && k !== '' && k !== false)); return n }
+  // เอาออกจากตะกร้า = ถามอีกทีใน modal ที่มีปกเล่มนั้น (dialog ของจริง ไม่ใช่ confirm() ของเบราว์เซอร์)
+  const sure = (btn, p, go) => {
+    const d = el('dialog', { className: 'sure' }), bye = () => { d.close() }
+    const keep = el('button', { type: 'button', className: 'sure__keep', onclick: bye }, 'เก็บไว้ก่อน')
+    d.append(el('img', { src: p.cover, alt: '', width: 240, height: 320 }), el('h2', {}, 'จะไม่เอาเล่มนี้แล้วจริง ๆ เหรอ'), el('p', {}, `“${p.title}” ยังรออยู่ตรงนี้นะ`), el('div', {}, el('button', { type: 'button', className: 'sure__go', onclick: () => { d.close(); go() } }, 'เอาออก'), keep))
+    d.setAttribute('aria-label', `ยืนยันเอา ${p.title} ออก`)
+    d.addEventListener('click', (e) => { if (e.target === d) bye() })
+    d.addEventListener('close', () => { d.remove(); if (btn.isConnected) btn.focus() })
+    document.body.append(d); d.showModal(); keep.focus()
+  }
   const skel = (n, cls = 'sk-row') => Array.from({ length: n }, () => el('div', { className: cls, ariaHidden: 'true' }, el('i', { className: 'sk' }), el('div', {}, el('i', { className: 'sk' }), el('i', { className: 'sk' }))))
   const loading = (text = 'กำลังโหลด') => el('p', { className: 'sr', role: 'status' }, text)
   const baht = (n) => (n ? '฿' + n.toLocaleString('en-US') : 'ฟรี')
@@ -41,9 +52,14 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
   const sort = (all) => {
     const want = read(), sale = all.filter((p) => p.status === 'SALE' && want.includes(p.slug)), dup = new Set(sale.flatMap((p) => p.parts || [])), mine = sale.filter((p) => !dup.has(p.slug)), gone = want.length - sale.length
     write(mine.map((p) => p.slug))
-    const set = all.find((s) => s.kind === 'bundle' && s.status === 'SALE' && !want.includes(s.slug) && mine.some((p) => s.parts.includes(p.slug)))
+    const set = all.find((s) => s.kind === 'bundle' && s.status !== 'DRAFT' && !want.includes(s.slug) && mine.some((p) => s.parts.includes(p.slug))) // แพ็กยังไม่เปิดขาย (SOON) ก็โชว์ ให้กดไปดูได้
     return { mine, note: [gone > 0 && `เอาสินค้าที่ปิดขายแล้วออก ${gone} รายการ`, sale.length > mine.length && 'เอาเล่มที่อยู่ในชุดแล้วออกให้ ไม่ต้องจ่ายซ้ำ'].filter(Boolean).join(' '),
-      offer: (redraw) => set ? el('div', { className: 'swap' }, el('p', {}, el('b', {}, `${set.title} ${baht(set.price)}`), el('span', {}, `ได้ครบ ${set.parts.length} เล่ม รวมเล่มที่เลือกไว้`)), el('button', { type: 'button', className: 'btn btn--line', onclick: () => { write([...read(), set.slug]); redraw() } }, 'เปลี่ยนเป็นชุดนี้')) : '' }
+      offer: (redraw) => el('div', { className: 'offers' }, gift(redraw), deal(redraw)) }
+    // เล่มฟรีที่ไปด้วยกัน (ซื้อปั้นช่อง → เล่มปกฟรี) ไม่ผูกระบบ แค่ชวนใส่ตะกร้า
+    function gift(redraw) { const g = Object.entries(PAIR).map(([a, b]) => mine.some((p) => p.slug === a) && !want.includes(b) && all.find((p) => p.slug === b && p.status === 'SALE' && !p.price)).find(Boolean); if (!g) return ''
+      const box = el('div', { className: 'swap swap--gift' }, el('img', { src: g.cover, alt: '', width: 48, height: 64 }), el('p', {}, el('b', {}, g.title), el('span', {}, 'แถมคู่กับเล่มปั้นช่อง สอนทำปกที่เล่มนั้นไม่สอนซ้ำ')), el('em', {}, g.fullPrice ? el('s', {}, baht(g.fullPrice)) : '', ' ฟรี'), el('button', { type: 'button', className: 'gift__add', onclick: () => { write([...read(), g.slug]); redraw() } }, '+ เพิ่ม'))
+      return box }
+    function deal(redraw) { return set ? el('div', { className: 'swap' }, (() => { const now = mine.reduce((t, p) => t + p.price, 0), worth = all.filter((p) => set.parts.includes(p.slug)).reduce((t, p) => t + p.price, 0), more = set.parts.filter((x) => !mine.some((p) => p.slug === x)).length, d = now - set.price; return el('p', {}, el('b', {}, d > 0 ? `จ่ายน้อยลง ${baht(d)} แต่ได้เพิ่มอีก ${more} เล่ม` : `เพิ่มอีกแค่ ${baht(-d)} ได้อีก ${more} เล่ม`), el('span', {}, `${set.title} ${baht(set.price)} · ทั้ง ${set.parts.length} เล่ม ซื้อแยก ${baht(worth)}${set.status === 'SALE' ? '' : ' · เปิดขายเร็ว ๆ นี้'}`)) })(), set.status === 'SALE' ? el('button', { type: 'button', className: 'btn btn--line', onclick: () => { write([...read(), set.slug]); redraw() } }, 'เปลี่ยนเป็นแพ็กนี้') : el('a', { className: 'btn btn--line', href: `/p/${set.slug}` }, 'ดูว่าได้อะไรบ้าง')) : '' }
   }
 
   // ข้อความเด้งบอกผล (ช่องเดียวทั้งหน้า โปรแกรมอ่านจออ่านให้) · act = ลิงก์หรือปุ่มทำต่อ
@@ -92,7 +108,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     if (!mine.length) empty()
     else {
       body.replaceChildren(el('ul', { className: 'lines' }, ...mine.map((p) => {
-        const rm = el('button', { type: 'button', onclick: async () => { write(read().filter((s) => s !== p.slug)); await paint(); $('#sc-h').focus() } }, 'เอาออก'); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
+        const rm = el('button', { type: 'button', onclick: (e) => sure(e.currentTarget, p, async () => { write(read().filter((s) => s !== p.slug)); await paint(); $('#sc-h').focus() }) }, 'เอาออก'); rm.className = 'rm'; rm.insertAdjacentHTML('afterbegin', lu('trash', 16)); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
         return el('li', {}, el('img', { src: p.cover, className: fit(p), alt: '', width: 72, height: 96 }), el('div', {}, el('a', { href: `/p/${p.slug}` }, p.title), rm), el('strong', {}, baht(p.price), p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null))
       })), offer(async () => { await paint(); $('#sc-h').focus() }))
       const total = mine.reduce((s, p) => s + p.price, 0)
@@ -137,7 +153,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const book = el('div', { className: 'lk' })
     panel('บอกฉันเมื่อเปิดขาย', [book, el('p', {}, 'เปิดขายเมื่อไหร่ เราส่งอีเมลบอกครั้งเดียว เลิกรับได้ทุกเมื่อ'), f, el('p', { className: 'muted sc__fine' }, 'ใช้อีเมลเท่าที่คุณเลือกไว้ ', el('a', { href: '/terms' }, 'อ่านวิธีเก็บข้อมูล'))], go, shut('btn btn--line', 'ไว้ทีหลัง'))
     mailBox.focus()
-    call('/products').then(({ items }) => { const p = items.find((i) => i.slug === slug); if (p) book.append(el('img', { src: p.cover, className: fit(p), alt: '', width: 120, height: 160 }), el('div', {}, el('b', {}, p.title), el('p', { className: 'muted' }, p.desc), el('strong', {}, baht(p.price)))) }).catch(() => {})
+    call('/products').then(({ items }) => { const p = items.find((i) => i.slug === slug); if (p) book.append(el('img', { src: p.cover, className: fit(p), alt: '', width: 120, height: 160 }), el('div', {}, el('b', {}, p.title), el('p', { className: 'muted' }, p.desc), el('strong', {}, p.fullPrice ? el('s', {}, baht(p.fullPrice)) : '', baht(p.price)))) }).catch(() => {})
   }
   document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-wait]'); if (b) waitFor(b.dataset.wait) })
   // ลิงก์ "เลิกรับ" ในอีเมล: ต้องกดยืนยันเอง เพราะแอปเมลเปิดลิงก์ล่วงหน้า
@@ -147,6 +163,15 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const go = el('button', { type: 'button', className: 'btn', onclick: async () => { busy(go, true, 'กำลังเลิก…')
       try { await call(`/wait/${encodeURIComponent(stop)}/stop`, {}); const w = waits(); delete w[slug]; waits(w); waitBtns(); panel('เลิกรับอีเมล', done('เลิกแล้ว', 'ลบอีเมลของคุณออกจากรายชื่อเรียบร้อย'), shut('btn', 'ปิด')) } catch (x) { er.textContent = x.message; busy(go, false, 'เลิกรับอีเมล') } } }, 'เลิกรับอีเมล')
     panel('เลิกรับอีเมล', [el('p', {}, 'เล่มนี้เปิดขายเมื่อไหร่ เราจะไม่ส่งอีเมลบอก และลบอีเมลของคุณทิ้ง'), er], go, shut('btn btn--line', 'รับต่อ'))
+  }
+
+  // ท้ายอีเมลค้างจ่าย "ยกเลิกรับอีเมล" — กดยืนยันเองเหมือนเลิกรับข่าว
+  const mute = new URLSearchParams(location.search).get('mute')
+  if (mute) {
+    const er = el('p', { className: 'err' }); er.setAttribute('role', 'alert'); history.replaceState(null, '', location.pathname)
+    const go = el('button', { type: 'button', className: 'btn', onclick: async () => { busy(go, true, 'กำลังยกเลิก…')
+      try { await call(`/mute/${encodeURIComponent(mute)}`, {}); panel('ยกเลิกรับอีเมล', done('ยกเลิกแล้ว', 'เราจะไม่ส่งอีเมลเตือนคำสั่งซื้อที่ยังชำระไม่เสร็จอีก ลิงก์ของที่ซื้อยังใช้ได้ตามปกติ'), shut('btn', 'ปิด')) } catch (x) { er.textContent = x.message; busy(go, false, 'ยกเลิกรับ') } } }, 'ยกเลิกรับ')
+    panel('ยกเลิกรับอีเมล', [el('p', {}, 'ไม่ต้องการให้เราส่งอีเมลเตือนเมื่อสั่งซื้อแล้วยังชำระไม่เสร็จ'), er], go, shut('btn btn--line', 'รับต่อ'))
   }
 
   const unsub = new URLSearchParams(location.search).get('unsub')
@@ -183,6 +208,37 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const mark = () => { b.innerHTML = lu(v.paused ? 'play' : 'pause'); b.setAttribute('aria-label', v.paused ? 'เล่นคลิป' : 'หยุดคลิป') }
     v.onplay = v.onpause = mark; mark(); b.onclick = () => { off = !v.paused; off ? v.pause() : v.play() }
     new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!off) v.play().catch(() => {}) }, { threshold: .25 }).observe(v)
+  }
+
+  // แถวการ์ด .stuck: ปุ่มเลื่อนซ้าย/ขวา (เมาส์เลื่อนแนวนอนยาก) · เปิดหน้ามาเลื่อนให้เห็นการ์ด "เล่มนี้"
+  for (const ul of document.querySelectorAll('.stuck ul')) {
+    // scroll-padding เป็น % ของตัวแถวเอง ไม่ใช่ของกล่อง → ตั้งให้เท่า padding จริง ไม่งั้น snap ดึงการ์ดแรกชิดขอบจอ
+    const fit = () => { ul.style.scrollPaddingInline = getComputedStyle(ul).paddingLeft }; fit(); addEventListener('resize', fit)
+    const nav = el('div', { className: 'stuck__nav' }), step = (d) => ul.scrollBy({ left: d * (ul.firstElementChild.offsetWidth + 16), behavior: 'smooth' })
+    const [l, r] = ['left', 'right'].map((n, i) => { const b = el('button', { type: 'button', ariaLabel: i ? 'การ์ดถัดไป' : 'การ์ดก่อนหน้า', onclick: () => step(i ? 1 : -1) }); b.innerHTML = lu(n, 22); return b })
+    const mark = () => { l.disabled = ul.scrollLeft < 4; r.disabled = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 4 }
+    // จุดบอกหน้า: 1 จุดต่อ 1 การ์ด · จุดยาวสีเหลือง = การ์ดที่ชิดซ้ายอยู่ตอนนี้
+    const cards = [...ul.children], dots = el('div', { className: 'stuck__dots' })
+    const ds = cards.map((c, i) => el('button', { type: 'button', ariaLabel: `การ์ดที่ ${i + 1}`, onclick: () => ul.scrollBy({ left: c.getBoundingClientRect().left - ul.getBoundingClientRect().left - parseFloat(getComputedStyle(ul).paddingLeft), behavior: 'smooth' }) }))
+    dots.append(...ds); ul.after(dots)
+    const now = () => { const at = Math.round(ul.scrollLeft / (cards[0].offsetWidth + 16)), end = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 4; ds.forEach((d, i) => d.setAttribute('aria-current', String(end ? i === ds.length - 1 : i === at))) }
+    const mark2 = () => { mark(); now() }
+    nav.append(l, r); ul.parentElement.append(nav); ul.addEventListener('scroll', mark2, { passive: true }); mark2()
+    const me = ul.querySelector('.is-me'); if (me && me !== ul.firstElementChild) ul.scrollLeft += me.getBoundingClientRect().left - ul.getBoundingClientRect().left - parseFloat(getComputedStyle(ul).paddingLeft); mark2()
+  }
+
+  // กดคลิป/ภาพในเรื่องเล่า → ดูเต็มจอ (ภาพในกรอบเล็ก อ่านตัวหนังสือไม่ออก) · <dialog> ปิดด้วย Esc / กดพื้นหลัง / ปุ่มปิด
+  const big = el('dialog', { className: 'big', ariaLabel: 'ดูภาพใหญ่' }); document.body.append(big)
+  big.onclick = (e) => { if (e.target === big || e.target.closest('.big__x')) big.close() }
+  big.onclose = () => { big.replaceChildren(); document.querySelectorAll('[data-clip]').forEach((v) => v.dataset.hold && (delete v.dataset.hold, v.play().catch(() => {}))) }
+  for (const m of document.querySelectorAll('.st [data-clip], .st img')) {
+    m.style.cursor = 'zoom-in'; m.title = 'กดดูภาพใหญ่'
+    m.addEventListener('click', () => {
+      const x = el('button', { type: 'button', className: 'big__x', ariaLabel: 'ปิด' }); x.innerHTML = lu('x', 22)
+      const c = m.tagName === 'VIDEO' ? Object.assign(document.createElement('video'), { src: m.currentSrc || m.src, poster: m.poster, muted: true, loop: true, playsInline: true, autoplay: true, controls: true }) : Object.assign(document.createElement('img'), { src: m.currentSrc || m.src, alt: m.alt })
+      if (m.tagName === 'VIDEO' && !m.paused) { m.dataset.hold = 1; m.pause(); c.currentTime = 0 }
+      big.replaceChildren(c, x); big.showModal()
+    })
   }
 
   // ตัวอย่างอ่านของเล่มที่ยังไม่เปิดขาย: ปุ่มซื้อท้ายเล่ม → ทักเพจ (ไม่พาไปตะกร้าว่าง)
@@ -285,7 +341,7 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
 
   const card = (p) => {
     const price = el('span', { className: 'price' }, baht(p.price), p.fullPrice ? ' ' : '', p.fullPrice ? el('s', {}, baht(p.fullPrice)) : null) // การ์ดโชว์ราคาเสมอ "เร็ว ๆ นี้" อยู่ในหน้าสินค้า
-    return el('li', {}, el('a', { className: 'book', href: `/p/${p.slug}` }, el('img', { src: p.cover, className: fit(p), alt: '', width: 375, height: 500, loading: 'lazy' }), p.title, p.desc && el('span', { className: 'gain' }, p.desc), price))
+    return el('li', {}, el('a', { className: 'book', href: `/p/${p.slug}`, onmouseenter: peek, onmouseleave: unpeek }, el('span', { className: 'cv' }, p.cover ? el('img', { src: p.cover, className: fit(p), alt: '', width: 375, height: 500, loading: 'lazy' }) : el('span', { className: 'nocover', ariaHidden: 'true' }, el('b', {}, p.title), el('small', {}, 'กำลังเขียน'))), p.title, p.desc && el('span', { className: 'gain' }, p.desc), price))
   }
   // หน้าว่าง (ตะกร้าว่าง · ไม่พบหน้า): สินค้า 4 ชิ้นให้ไปต่อ ของที่ซื้อได้ขึ้นก่อน · กล่องเทาจองที่ไว้ หน้าไม่กระโดดตอนโหลดเสร็จ
   const picks = () => {
@@ -299,22 +355,58 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     return sec
   }
   $('[data-picks]')?.replaceWith(picks())
+  document.querySelectorAll('.books .book').forEach((a) => { a.onmouseenter = peek; a.onmouseleave = unpeek }) // เล่มในชุด + สินค้าอื่น (หน้าสินค้า) hover เปิดเล่มเหมือนหน้าแรก
+
+  // แผนที่ "หนึ่งเรื่อง อยู่เล่มเดียว" (แทน 28 ธ.ค. redesign): ตาราง → การ์ดทุกเล่มในแพ็ก แยก 3 กลุ่ม ปก + ชื่อ + เรื่องที่อยู่เล่มนั้น + ราคา
+  // ponytail: ตารางใน markdown ยังอยู่เป็นตัวสำรองตอนดึงข้อมูลไม่ได้
+  const map = $('.map')
+  if (map) call('/products').then(({ items }) => {
+    const pack = items.find((p) => p.kind === 'bundle'), inn = items.filter((p) => pack?.parts.includes(p.slug))
+    const core = ['youtube-channel', 'faceless-clips', 'clip-covers']
+    const groups = [
+      ['เล่มหลัก', 'พื้นฐาน ระบบผลิต และปก ใช้กับทุกแบบคลิป', inn.filter((p) => core.includes(p.slug)).sort((a, b) => core.indexOf(a.slug) - core.indexOf(b.slug))],
+      ['เล่มแบบคลิป', 'เล่มละหนึ่งแบบ ถือแค่สูตรของแบบนั้น', inn.filter((p) => p.topic === 'clip' && !core.includes(p.slug))],
+      ['แถมบันทึกการทดลอง', 'เรื่องนอกสายคลิป ขายตามสภาพ', inn.filter((p) => p.topic !== 'clip')],
+    ]
+    // เล่มที่มีหัวข้อเล่าในหน้านี้ ("ปั้นช่อง: …") → กดแล้วเลื่อนไปหัวข้อนั้น · ที่เหลือไปหน้าสินค้า
+    const secs = [...document.querySelectorAll('.sell h2')].filter((h) => h.textContent.includes(':'))
+    const to = (p) => { const h = secs.find((x) => p.title.startsWith(x.textContent.split(':')[0].trim())); if (!h) return `/p/${p.slug}`; h.id ||= `s-${p.slug}`; return `#${h.id}` }
+    const jump = (e) => { const h = e.currentTarget.hash && document.querySelector(e.currentTarget.hash); if (!h) return; e.preventDefault(); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', e.currentTarget.hash) }
+    const card = (p) => el('li', {}, el('a', { href: to(p), onclick: jump },
+      el('img', { src: p.cover, alt: '', width: 375, height: 500, loading: 'lazy' }),
+      el('span', {}, el('b', {}, p.title), el('small', {}, p.desc)),
+      el('em', {}, baht(p.price), p.status === 'SOON' ? el('i', {}, 'ทยอยออก') : null)))
+    map.querySelector('table')?.replaceWith(el('div', { className: 'mg' }, ...groups.filter((g) => g[2].length).map(([h, d, list]) =>
+      el('section', {}, el('h3', {}, h, el('span', {}, `${list.length} เล่ม · ${d}`)), el('ul', {}, ...list.map(card))))))
+  }).catch(() => {})
 
   // หน้าแรก: รายชื่อเล่มในแต่ละเรื่อง → การ์ดสินค้าจากหลังบ้าน (ดึงไม่ได้ = การ์ดที่ฝังใน index.html อยู่ครบ)
   if ($('#shelf')) call('/products').then(({ items: all }) => {
     const items = all.filter((p) => p.kind !== 'bundle')
     // ชุดรวม: แถบใต้ชั้นหนังสือ
-    $('#set').replaceChildren(...all.filter((p) => p.kind === 'bundle').map((s) => {
+    const pack = (s) => {
       const inn = all.filter((p) => s.parts.includes(p.slug)), out = inn.filter((p) => p.status === 'SALE').length, sale = s.status === 'SALE'
-      const mid = (inn.length - 1) / 2, act = el('div', {}, sale ? el('p', { className: 'pd__price' }, baht(s.price), s.fullPrice ? el('s', {}, baht(s.fullPrice)) : null) : '', el('p', { className: 'acts' }, sale ? el('button', { type: 'button', className: 'btn' }, 'ซื้อทั้งชุด') : '', el('a', { className: sale ? 'btn btn--line' : 'btn', href: `/p/${s.slug}` }, sale ? 'ดูรายละเอียด' : 'ดูว่าได้อะไรบ้าง')))
+      const mid = (inn.filter((p) => p.status !== 'SOON').length - 1) / 2, act = el('div', {}, el('p', { className: 'pd__price' }, baht(s.price), s.fullPrice ? el('s', {}, baht(s.fullPrice)) : null), el('p', { className: 'acts' }, sale ? el('button', { type: 'button', className: 'btn' }, 'ซื้อทั้งชุด') : '', el('a', { className: sale ? 'btn btn--line' : 'btn', href: `/p/${s.slug}` }, sale ? 'ดูรายละเอียด' : 'ดูว่าได้อะไรบ้าง')))
+      // เล่ม SOON = ยังเขียนอยู่ → ขึ้นเป็นป้าย "ทยอยออก" · ที่เหลืออยู่ในพัด
+      const packs = inn.filter((p) => p.status === 'SOON').map((p) => p.title), ready = inn.filter((p) => p.status !== 'SOON' && p.cover), fan = inn.filter((p) => p.cover), fm = (fan.length - 1) / 2 // พัดใส่ครบทุกเล่ม รวมที่ทยอยออก (แทน 29 ธ.ค.)
       return el('article', { className: 'set' }, el('div', {}, el('h2', {}, s.title), el('p', { className: 'pd__lead' }, s.desc),
-        sale && out < inn.length && el('p', { className: 'note' }, `อ่านได้ทันที ${out} เล่ม อีก ${inn.length - out} เล่มได้เองเมื่อออก ไม่ต้องจ่ายเพิ่ม`)), act,
-        el('div', { className: 'fan' }, ...inn.map((p, i) => { const a = el('a', { href: `/p/${p.slug}` }, el('img', { src: p.cover, alt: '', width: 375, height: 500, loading: 'lazy' }), el('span', {}, p.title)); a.style.cssText = `--i:${i - mid};--y:${(i - mid) ** 2}`; a.setAttribute('aria-label', p.title); return a })))
-    }))
-    for (const b of document.querySelectorAll('#set button')) b.dataset.buy = b.closest('.set').querySelector('.acts a').pathname.slice(3)
+        sale && out < inn.length && el('p', { className: 'note' }, `อ่านได้ทันที ${out} เล่ม อีก ${inn.length - out} เล่มได้เองเมื่อออก ไม่ต้องจ่ายเพิ่ม`),
+        packs.length > 0 && el('div', { className: 'packs' }, el('p', {}, `ได้ทันที ${ready.length} เล่ม + เล่มแบบคลิปอีก ${packs.length} เล่มที่ทยอยออก ได้เองไม่ต้องจ่ายเพิ่ม`))), act,
+        el('div', { className: 'fan', style: (() => { const n = fan.length, ov = (w) => n > 3 ? Math.min(-3.6, ((100 - w) / (n - 1) - w) / 2) : -3.6; return `--rot:${Math.min(6.5, 30 / n).toFixed(2)}deg;--dy:${Math.min(7, 60 / (fm * fm || 1)).toFixed(2)}px;--ov:${ov(21.5).toFixed(2)}%;--ovm:${(n > 3 ? Math.min(-9.4, ((100 - 33) / (n - 1) - 33) / 2) : -9.4).toFixed(2)}%` })() }, ...fan.map((p, i) => { const a = el('a', { href: `/p/${p.slug}` }, el('img', { src: p.cover, alt: '', width: 375, height: 500, loading: 'lazy' }), el('span', {}, p.title)); a.style.cssText = `--i:${i - fm};--y:${(i - fm) ** 2}`; a.setAttribute('aria-label', p.title); return a })))
+    }
+    // แพ็กคลิปบนชั้นคลิป · แพ็กเหมาทุกเล่มท้ายชั้น (แทน 29 ธ.ค. ราคาสองแพ็กต้องต่างกัน)
+    const clip = all.find((p) => p.slug === 'clip-pack'), every = all.find((p) => p.slug === 'studio')
+    const top = clip ?? every ?? all.find((p) => p.kind === 'bundle')
+    if (top) $('#set').replaceChildren(pack(top))
+    if (clip && every && !$('#set-end')) {
+      const c = pack(every), more = every.parts.filter((x) => !clip.parts.includes(x)).length
+      $('div', c).append(el('p', { className: 'up' }, `จ่ายเพิ่มจากแพ็กคลิปแค่ ${baht(every.price - clip.price)} ได้เล่ม AI และเว็บอีก ${more} เล่ม`))
+      $('#shelf .cols').after(el('div', { id: 'set-end' }, c))
+    }
+    for (const b of document.querySelectorAll('#set button, #set-end button')) b.dataset.buy = b.closest('.set').querySelector('.acts a').pathname.slice(3)
     // สินค้าที่ไม่เข้า 3 เรื่องหลัก → เพิ่มแถว "เรื่องอื่น" ท้ายชั้นเมื่อมีของ
     if (items.some((p) => p.topic === 'other')) { const a = $('#web').cloneNode(true); a.id = 'other'; $('h3', a).textContent = 'เรื่องอื่น'; $('.svc span', a).textContent = 'มีเรื่องอื่นที่อยากให้ช่วย เล่ามาได้'; $('.more', a).remove(); $('.cols').append(a) }
-    for (const art of document.querySelectorAll('#shelf article')) {
+    for (const art of document.querySelectorAll('#shelf .cols > article')) {
       const mine = items.filter((p) => p.topic === art.id), svc = $('.svc', art), n = mine.length
       svc.style.cssText = `--s:${4 - n % 4};--m:${2 - n % 2}`
       svc.classList.toggle('wide', n % 4 < 3); svc.classList.toggle('row', n % 2 === 0)
@@ -324,6 +416,9 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
 
   // ตะกร้า + จ่ายเงิน
   const cart = $('#cart')
+  // ลิงก์ "สั่งซื้อต่อ" จากอีเมลค้างจ่าย: /cart?back=a,b → ใส่ของกลับลงตะกร้า แล้วลบออกจาก URL
+  const back0 = new URLSearchParams(location.search).get('back')
+  if (cart && back0) { write([...new Set([...read(), ...back0.split(',').filter((x) => /^[a-z0-9-]{1,80}$/.test(x))])]); history.replaceState(null, '', '/cart?cancelled') }
   if (cart) (async function draw() {
     const h1 = $('main h1'), empty = () => { h1.textContent = 'ตะกร้ายังว่าง'; cart.replaceChildren(el('p', { className: 'pd__lead' }, 'เลือกเรื่องที่ติดอยู่ก่อน จ่ายแล้วไฟล์ส่งเข้าอีเมลทันที'), el('p', { className: 'acts' }, el('a', { className: 'btn', href: '/#shelf' }, 'ดูสินค้าทั้งหมด'), el('a', { className: 'btn btn--line', href: '/order' }, 'เคยซื้อแล้ว ขอลิงก์ใหม่')), picks()) }
     if (!read().length) return empty()
@@ -337,10 +432,10 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     const err = el('p', { className: 'err' }); err.setAttribute('role', 'alert')
     const go = el('button', { className: 'btn' }, total ? `ชำระเงิน ${baht(total)}` : 'รับลิงก์ทางอีเมล'), label = go.textContent
     const terms = el('a', { className: 'link', href: '/terms', target: '_blank' }, 'เงื่อนไขการซื้อ')
-    const form = el('form', { className: 'pay f', noValidate: true }, el('p', { className: 'sum' }, el('span', {}, 'รวม'), el('span', {}, baht(total))),
+    const form = el('form', { className: 'pay f', noValidate: true }, el('p', { className: 'sum' }, el('span', {}, 'รวม'), el('span', {}, baht(total))), (() => { const off = items.reduce((t, p) => t + (p.fullPrice ? p.fullPrice - p.price : 0), 0); return off ? el('p', { className: 'saved' }, `ประหยัดไป ${baht(off)} จากราคาปกติ`) : '' })(),
       el('label', {}, 'อีเมลที่รับไฟล์', el('input', { type: 'email', name: 'email', required: true, autocomplete: 'email', maxLength: 200 })),
       el('label', { className: 'chk' }, el('input', { type: 'checkbox', name: 'terms', required: true }), el('span', {}, 'อ่านและยอมรับ', terms)), news(), go, err,
-      el('p', { className: 'note' }, total ? 'ชำระผ่าน Stripe ใส่โค้ดส่วนลดได้ในหน้าถัดไป' : 'ส่งลิงก์ดาวน์โหลดไปที่อีเมลนี้'))
+      el('p', { className: 'note' }, total ? 'ชำระผ่าน Stripe ใส่โค้ดส่วนลดได้ในหน้าถัดไป' : 'ส่งลิงก์ดาวน์โหลดไปที่อีเมลนี้'), el('p', { className: 'note' }, 'ทุกหน้าของเล่มจะพิมพ์อีเมลนี้ไว้ เป็นฉบับของคุณคนเดียว'))
     form.onsubmit = async (e) => {
       e.preventDefault(); err.textContent = ''; if (go.disabled || !valid(form)) return
       busy(go, true, total ? 'กำลังพาไปหน้าชำระเงิน' : 'กำลังส่งลิงก์')
@@ -354,8 +449,8 @@ const lu = (n, size = 20, w = 2) => `<svg viewBox="0 0 24 24" width="${size}" he
     addEventListener('pageshow', () => busy(go, false, label))
     const back = new URLSearchParams(location.search).has('cancelled') && el('p', { className: 'msg' }, 'ยังไม่ได้ชำระเงิน สินค้ายังอยู่ในตะกร้า กดชำระเงินใหม่ได้เลย')
     cart.replaceChildren(back || '', note || '', el('div', { className: 'co' }, el('div', {}, el('ul', { className: 'lines' }, ...items.map((p) => {
-      const rm = el('button', { type: 'button', onclick: () => { const was = read(); write(was.filter((s) => s !== p.slug)); draw(); cart.focus(); toast(`เอา “${p.title}” ออกแล้ว`, el('button', { type: 'button', onclick: () => { write(was); draw(); box0.classList.add('off') } }, 'เลิกทำ')) } }, 'เอาออก'); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
-      return el('li', {}, el('img', { src: p.cover, className: fit(p), alt: '', width: 72, height: 96 }), el('div', {}, el('a', { href: `/p/${p.slug}` }, p.title), rm), el('strong', {}, baht(p.price)))
+      const rm = el('button', { type: 'button', onclick: (e) => sure(e.currentTarget, p, () => { const was = read(); write(was.filter((s) => s !== p.slug)); draw(); cart.focus(); toast(`เอา “${p.title}” ออกแล้ว`, el('button', { type: 'button', onclick: () => { write(was); draw(); box0.classList.add('off') } }, 'เลิกทำ')) }) }, 'เอาออก'); rm.className = 'rm'; rm.insertAdjacentHTML('afterbegin', lu('trash', 16)); rm.setAttribute('aria-label', `เอา ${p.title} ออก`)
+      return el('li', {}, el('img', { src: p.cover, className: fit(p), alt: '', width: 72, height: 96 }), el('div', {}, el('a', { href: `/p/${p.slug}` }, p.title), rm), el('strong', {}, p.fullPrice ? el('s', {}, baht(p.fullPrice)) : '', baht(p.price)))
     })), offer(() => { draw(); cart.focus() })), form))
   })()
 
@@ -466,3 +561,139 @@ let lastY = scrollY
 const pill = () => { const c = document.documentElement.classList; c.toggle('scrolled', scrollY > 8 && !menu.matches(':popover-open')); if (Math.abs(scrollY - lastY) > 6 || scrollY < 90) { c.toggle('down', scrollY > lastY && scrollY > 90); lastY = scrollY } } // มือถือ: เลื่อนลงซ่อนเมนู เลื่อนขึ้นโผล่กลับ
 menu.addEventListener('toggle', pill)
 addEventListener('scroll', pill, { passive: true }); pill()
+
+// hover ปก = เปิดเล่ม: ปกพลิกออก แล้วพลิกหน้าด้านในเอง (หน้าพรีวิว /read/<slug>-v1… คัดด้วย shop-books/preview.py) · ปุ่ม ‹ › พลิกเองได้
+// เล่มที่ไม่มีหน้าทดลองอ่าน → คลิปตัวอย่าง /covers/hover/<slug>.mp4 แทน · มือถือไม่มี hover เลยไม่โชว์
+// ponytail: ลองโหลด v1–v8 ตอนชี้ครั้งแรก ตัวที่ไม่มีไฟล์ลบทิ้ง · ไม่มีสักหน้า = ใช้คลิป
+// เสียงเปิด/ปิด/พลิกหน้าหนังสือ · สังเคราะห์สด (Web Audio) ไม่มีไฟล์เสียง · เบราว์เซอร์ให้เล่นเสียงได้หลังคนกด/แตะหน้าเว็บครั้งแรก ก่อนหน้านั้นเงียบ
+// ponytail: เสียงกระดาษ = noise ผ่าน highpass+bandpass · อยากได้เสียงจริงค่อยเปลี่ยนเป็นไฟล์ mp3 สั้น ๆ
+let ac; const unlock = () => { ac ??= new AudioContext(); ac.resume() }
+addEventListener('pointerdown', unlock, { once: true }); addEventListener('keydown', unlock, { once: true })
+function paper(kind) {
+  if (!ac || ac.state !== 'running' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // กระดาษ = เสียงฟู่ (ปัดหน้า) + กรอบแกรบเล็ก ๆ สุ่ม · ไม่มีเสียงทุ้ม (เดิมมี oscillator ต่ำ ฟังเหมือนกลอง แทน 29 ธ.ค.)
+  const t = ac.currentTime, len = kind === 'turn' ? .28 : .42, sr = ac.sampleRate, b = ac.createBuffer(1, sr * len, sr), d = b.getChannelData(0)
+  for (let i = 0; i < d.length; i++) { const x = i / d.length, env = Math.sin(Math.PI * Math.min(1, x * 1.25)) ** 2 * (1 - x); d[i] = (Math.random() * 2 - 1) * env * (Math.random() < .03 ? 3 : 1) }
+  if (kind !== 'turn') { const at = Math.floor(d.length * (kind === 'open' ? .72 : .55)); for (let i = 0; i < sr * .03 && at + i < d.length; i++) d[at + i] += (Math.random() * 2 - 1) * .9 * (1 - i / (sr * .03)) } // ปลายหน้ากระทบ
+  const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), bp = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b
+  hp.type = 'highpass'; hp.frequency.value = 700
+  bp.type = 'bandpass'; bp.Q.value = .6; bp.frequency.setValueAtTime(kind === 'close' ? 2200 : 3800, t); bp.frequency.exponentialRampToValueAtTime(kind === 'close' ? 1400 : 2000, t + len)
+  g.gain.value = kind === 'turn' ? .06 : .09; n.connect(hp).connect(bp).connect(g).connect(ac.destination); n.start(t)
+}
+const PAGES = 8, MORE = 16, mk = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
+function peek(e) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const cv = e.currentTarget.querySelector('.cv'), slug = e.currentTarget.pathname.split('/').pop()
+  if (!cv.querySelector(':scope>img')) return
+  if (cv.dataset.pages !== '0') return open(cv, slug)
+  let v = cv.querySelector('video')
+  if (!v) {
+    v = Object.assign(document.createElement('video'), { src: `/covers/hover/${slug}.mp4`, muted: true, loop: true, playsInline: true })
+    v.onerror = () => { v.remove(); cv.dataset.none = 1 }
+    if (cv.dataset.none) return
+    cv.append(v)
+  }
+  v.play().then(() => cv.classList.add('on'), () => {})
+}
+function open(cv, slug) {
+  let pp = cv.querySelector('.pp')
+  if (!pp) {
+    const flip = (d) => (ev) => { ev.preventDefault(); ev.stopPropagation(); clearInterval(cv.t); turn(cv, d) }
+    pp = mk('span', { className: 'pp', ariaHidden: 'true' }, ...Array.from({ length: PAGES }, (_, i) => mk('img', { src: `/read/${slug}-v${i + 1}.webp`, alt: '', onerror: (ev) => { ev.target.remove(); if (!pp.querySelector('img')) { pp.remove(); cv.dataset.pages = '0'; cv.classList.remove('open'); clearInterval(cv.t) } } })),
+      mk('button', { type: 'button', className: 'pg pg--b', tabIndex: -1, onclick: flip(-1) }, '‹'), mk('button', { type: 'button', className: 'pg pg--n', tabIndex: -1, onclick: flip(1) }, '›'))
+    cv.append(pp)
+  }
+  pp.querySelectorAll('img').forEach((x, i, a) => { x.style.zIndex = a.length - i }) // หน้าแรกอยู่บนสุดตั้งแต่เปิด (เดิมหน้าท้ายทับอยู่จนพลิกครั้งแรก)
+  cv.classList.add('open')
+  clearInterval(cv.t); cv.t = setInterval(() => turn(cv, 1), 1400)
+}
+// หน้าที่พลิกแล้วได้ .gone · อ่านจากหน้าแรกไปทีละหน้า ถึงหน้าสุดท้ายแล้วหยุด (เดิมดีดกลับหน้าแรกทีเดียวทุกหน้า ดูแปลก)
+function turn(cv, d) {
+  const ps = [...cv.querySelectorAll('.pp img')], n = ps.filter((x) => x.classList.contains('gone')).length
+  if (d > 0 && n >= ps.length - 1) return clearInterval(cv.t)
+  const k = Math.max(0, n + d)
+  ps.forEach((x, i) => x.classList.toggle('gone', i < k))
+}
+function unpeek(e) {
+  const cv = e.currentTarget.querySelector('.cv'), v = cv.querySelector('video')
+  clearInterval(cv.t); cv.classList.remove('on', 'open'); cv.querySelectorAll('.pp img').forEach((x) => x.classList.remove('gone'))
+  if (v) { v.pause(); v.currentTime = 0 }
+}
+
+// ปกหน้าสินค้า: มีปุ่มแว่นขยาย กดปก = เปิดหน้าตัวอย่างข้างในเล่ม (/read/<slug>-v1…v16) เต็มจอ เลื่อนดูทีละหน้า · ไม่มีหน้าตัวอย่าง = ดูปกใหญ่
+const cover = document.querySelector('.pd__cover, .pd__media .shots')
+if (cover) {
+  const slug = location.pathname.split('/').pop(), wrap = cover.closest('.pd__media') ?? (cover.tagName === 'IMG' ? (() => { const w = mk('div', { className: 'pd__zoom' }); cover.replaceWith(w); w.append(cover); return w })() : cover)
+  // หน้าพรีวิว v1–v16 คัดจากทั้งเล่มด้วย shop-books/preview.py (ได้อะไร ใครควรอ่าน สารบัญ + หน้าภาพ) · เล่มที่ยังไม่มี = ใช้หน้าทดลองอ่าน p2–p9
+  const pages = Array.from({ length: MORE }, (_, i) => `/read/${slug}-v${i + 1}.webp`), old = Array.from({ length: PAGES }, (_, i) => `/read/${slug}-p${i + 2}.webp`)
+  // เปิดแบบหนังสือ: หน้าคู่ซ้าย-ขวา · กดถัดไป = แผ่นขวาพลิกข้ามสันไปซ้าย (3D) · เริ่มจากปกปิดอยู่ฝั่งขวา
+  const dlg = mk('dialog', { className: 'pv', ariaLabel: 'ตัวอย่างข้างในเล่ม' })
+  const L = mk('div', { className: 'pv__pg pv__pg--l' }), R = mk('div', { className: 'pv__pg pv__pg--r' }), bk = mk('div', { className: 'pv__bk' }, L, R)
+  let list = [], sp = 0, busy = false
+  // หน้าสุดท้าย = ปกหลัง: ปกหน้าทึบมืด + ราคา + ปุ่มซื้อ (แทน 29 ธ.ค. "preview ต้องจบด้วยปกหลัง+ราคา ปิดการขาย")
+  const END = 'END', pic = (u) => (u === END ? `linear-gradient(rgba(22,20,26,.9),rgba(22,20,26,.9)),url("${coverSrc()}")` : u ? `url("${u}")` : 'none')
+  const back = () => {
+    const pd = document.querySelector('.pd'), box = mk('div', { className: 'pv__end' }, mk('p', { className: 'pv__eh' }, document.querySelector('.pd h1')?.textContent ?? ''))
+    const price = pd?.querySelector('.pd__price'); if (price) box.append(price.cloneNode(true))
+    const acts = mk('p', { className: 'acts' }); for (const b of pd?.querySelectorAll('.acts > button, .acts > a') ?? []) acts.append(mk('button', { type: 'button', className: b.className, onclick: (e) => { e.stopPropagation(); dlg.close(); b.click() } }, b.textContent))
+    box.append(acts); const up = pd?.querySelector('.upsell'); if (up) box.append(up.cloneNode(true))
+    box.onclick = (e) => e.stopPropagation(); return box
+  }
+  const fill = (pg, u) => { pg.querySelector('.pv__end')?.remove(); if (u === END) pg.append(back()) }
+  const at = (n) => [list[2 * n - 1], list[2 * n]] // หน้าคู่ที่ n: [ซ้าย, ขวา] · n=0 = ปกอยู่ขวา ซ้ายว่าง
+  const max = () => Math.ceil((list.length - 1) / 2)
+  const paint = () => { const [l, r] = at(sp); L.style.backgroundImage = pic(l); R.style.backgroundImage = pic(r); fill(L, l); fill(R, r); L.hidden = !l; R.hidden = !r; bk.classList.toggle('pv__bk--shut', sp === 0); bk.classList.toggle('pv__bk--end', !r); dlg.querySelector('.pv__n').textContent = sp ? `${Math.min(2 * sp, list.length - 1)}–${Math.min(2 * sp + 1, list.length - 1)} / ${list.length - 1}`.replace(/(\d+)–\1 /, '$1 ') : 'ปก'; if (l === END || r === END) dlg.querySelector('.pv__n').textContent = 'ปกหลัง' }
+  const go = (d) => {
+    const to = sp + d
+    if (busy || to < 0 || to > max()) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sp = to; return paint() }
+    busy = true; paper('turn')
+    const [nl, nr] = at(to), [cl, cr] = at(sp)
+    const leaf = mk('div', { className: `pv__leaf ${d > 0 ? 'pv__leaf--f' : 'pv__leaf--b'}` }, mk('i', { className: 'pv__fr' }), mk('i', { className: 'pv__ba' }))
+    leaf.firstChild.style.backgroundImage = pic(d > 0 ? cr : cl); leaf.lastChild.style.backgroundImage = pic(d > 0 ? nl : nr)
+    // ใต้แผ่นที่กำลังพลิก: ฝั่งที่แผ่นออกไปโชว์หน้าใหม่ทันที ฝั่งปลายทางยังเป็นหน้าเดิมจนแผ่นตกลงมาทับ
+    if (d > 0) { R.style.backgroundImage = pic(nr); R.hidden = !nr } else { L.style.backgroundImage = pic(nl); L.hidden = !nl }
+    bk.classList.toggle('pv__bk--shut', to === 0 && d < 0 ? false : sp === 0 && to === 0)
+    bk.append(leaf)
+    leaf.animate([{ transform: `rotateY(${d > 0 ? 0 : -180}deg)` }, { transform: `rotateY(${d > 0 ? -180 : 0}deg)` }], { duration: 700, easing: 'cubic-bezier(.45,.05,.25,1)' }).onfinish = () => { leaf.remove(); sp = to; paint(); busy = false }
+  }
+  dlg.append(bk, mk('p', { className: 'pv__n' }),
+    mk('button', { type: 'button', className: 'pv__b pv__b--p', ariaLabel: 'หน้าก่อน', onclick: () => go(-1) }, '‹'),
+    mk('button', { type: 'button', className: 'pv__b pv__b--n', ariaLabel: 'หน้าถัดไป', onclick: () => go(1) }, '›'),
+    mk('button', { type: 'button', className: 'pv__x', ariaLabel: 'ปิด', onclick: () => dlg.close() }, '×'))
+  L.onclick = () => go(-1); R.onclick = () => go(1)
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+  dlg.addEventListener('close', () => paper('close'))
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) })
+  document.body.append(dlg)
+  const ok = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(u); i.onerror = () => r(null); i.src = u })
+  const coverSrc = () => (cover.querySelector?.('img') ?? cover).currentSrc
+  const open = async () => { let got = (await Promise.all(pages.map(ok))).filter(Boolean); if (!got.length) got = (await Promise.all(old.map(ok))).filter(Boolean); list = [coverSrc(), ...got, END]; sp = 0; paint(); dlg.showModal(); paper('open'); if (list.length > 1) setTimeout(() => go(1), 350) }
+  const btn = mk('button', { type: 'button', className: 'zoom', ariaLabel: 'ดูตัวอย่างข้างในเล่ม' }, 'ดูข้างในเล่ม')
+  wrap.style.position = 'relative'; wrap.append(btn)
+  btn.onclick = open; cover.addEventListener('click', (e) => { if (e.target.tagName === 'IMG') open() })
+}
+
+// ริบบิ้น "บันทึกการทดลอง" บนหัวการ์ด: ตัววิ่งวนไม่สะดุด (ก๊อปข้อความ 2 ชุดต่อกัน เลื่อนไปครึ่งหนึ่งแล้ววนใหม่)
+for (const n of document.querySelectorAll('.lognote')) {
+  if (!n.nextElementSibling?.matches('.st')) continue
+  const p = n.querySelector('p'); if (!p) continue
+  const a = Object.assign(document.createElement('span'), { className: 'rib__i', innerHTML: p.innerHTML })
+  const b = a.cloneNode(true); b.ariaHidden = 'true'
+  const t = Object.assign(document.createElement('span'), { className: 'rib__t' }); t.append(a, b)
+  p.replaceChildren(t); n.classList.add('rib')
+}
+
+// ลิงก์ออกนอกร้าน (งานจริง บล็อก ผลงาน) เปิดแท็บใหม่ คนอ่านจบแล้วยังอยู่ในร้าน
+for (const a of document.querySelectorAll('a[href^="http"]')) if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener' }
+
+// ปกยังโหลดไม่เสร็จ → skeleton วิ่ง (.sk) · โหลดเสร็จเอาออก · ปกที่ขึ้นทีหลัง (ชั้นจากหลังบ้าน) จับด้วย load แบบ capture
+const skimg = (i) => { if (i.complete && i.naturalWidth) return; i.classList.add('sk'); i.addEventListener('load', () => i.classList.remove('sk'), { once: true }); i.addEventListener('error', () => i.classList.remove('sk'), { once: true }) }
+document.querySelectorAll('.book img, .pd__cover, .shots img, .more img').forEach(skimg)
+new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.querySelectorAll?.('.book img, .more img').forEach(skimg)))).observe(document.body, { childList: true, subtree: true })
+
+// เส้นทางอ่าน: เลื่อนแถบให้ขั้นของเล่มนี้อยู่ในจอ (ไม่ขยับหน้า)
+document.querySelectorAll('.path__list').forEach((l) => { const c = l.querySelector('[aria-current]'); if (c) l.scrollLeft = c.offsetLeft - l.offsetLeft - 24 })
+
+// ปุ่มย้อนกลับ: มาจากในร้าน = ย้อนหน้าเดิม (ตำแหน่งเลื่อนเดิม) · มาจากที่อื่น = ไปชั้นหนังสือตาม href
+document.querySelectorAll('[data-back]').forEach((a) => a.addEventListener('click', (e) => { if (document.referrer && new URL(document.referrer).host === location.host && history.length > 1) { e.preventDefault(); history.back() } }))

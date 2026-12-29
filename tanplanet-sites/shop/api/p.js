@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises'
 import { HEADER, TAIL } from './_shell.js'
 import { esc, film, sell, soon } from './_story.js'
+import { path, pick } from './_path.js'
 
 const CMS = process.env.CMS_URL || 'https://tanplanet-cms.vercel.app', SITE = 'https://shop.tanplanet.work'
 const TOPIC = { clip: 'คลิป', ai: 'ระบบ AI', web: 'เว็บและแอป', other: 'เรื่องอื่น' }
@@ -12,7 +13,10 @@ const baht = (n) => (n ? `฿${n.toLocaleString('en-US')}` : 'ฟรี')
 const abs = (u) => (u.startsWith('/') ? SITE + u : u)
 // ภาพตอนแชร์ลิงก์: 7 เล่มแรกมีแนวนอน 1200×630 (tools/shop-og.mjs) · สินค้าที่เพิ่มทีหลังใช้รูปปก
 const share = (u) => { const m = u.match(/\/covers\/([a-z0-9-]+)\.webp$/); return m ? `${SITE}/og/${m[1]}.jpg` : abs(u) }
-const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">${esc(p.title)}${p.desc ? `<span class="gain">${esc(p.desc)}</span>` : ''}<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span></a></li>`
+const book = (p) => `<li><a class="book" href="/p/${esc(p.slug)}"><span class="cv">${p.cover ? `<img${fit(p)} src="${esc(p.cover)}" alt="" width="375" height="500" loading="lazy">` : `<span class="nocover" aria-hidden="true"><b>${esc(p.title)}</b><small>กำลังเขียน</small></span>`}</span>${esc(p.title)}${p.desc ? `<span class="gain">${esc(p.desc)}</span>` : ''}<span class="price">${baht(p.price)}${p.fullPrice ? ` <s>${baht(p.fullPrice)}</s>` : ''}</span></a></li>`
+
+// ราคาหน้าสินค้า — ขีดราคาเต็มทั้งตอนขายและตอนยังไม่เปิด (แทนชี้ 28 ธ.ค.: เล่มลดราคาไม่เห็นเส้นขีด)
+const priceTag = (p) => `<p class="pd__price">${baht(p.price)}${p.fullPrice ? `<s>${baht(p.fullPrice)}</s><small>ประหยัด ${baht(p.fullPrice - p.price)}</small>` : ''}</p>`
 
 // ผลงาน/บทความของเรื่องนั้น — แหล่งเดียวคือ index.html (แก้ที่นั่นที่เดียว หน้าสินค้าเปลี่ยนตาม)
 let home
@@ -58,20 +62,21 @@ export function render(p, work) {
 <body>
 ${HEADER}
 <main class="wrap in">
-<p class="crumb"><a href="/#shelf">ร้านค้า</a> / <a href="/#${p.topic === 'other' ? 'shelf' : p.topic}">${TOPIC[p.topic]}</a></p>
+<p class="crumb"><a class="back" href="/#shelf" data-back><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>ย้อนกลับ</a><a href="/#shelf">ร้านค้า</a> / <a href="/#${p.topic === 'other' ? 'shelf' : p.topic}">${TOPIC[p.topic]}</a></p>
 <div class="pd">${media(p)}
 <div><h1>${esc(p.title)}</h1>${p.descHtml ? `<div class="pd__lead prose">${p.descHtml}</div>` : ''}${proofLine(p.proof) ? `<p class="proof">${proofLine(p.proof)}</p>` : ''}
-${sale ? `<p class="pd__price">${baht(p.price)}${p.fullPrice ? `<s>${baht(p.fullPrice)}</s><small>ประหยัด ${baht(p.fullPrice - p.price)}</small>` : ''}</p>
+${sale ? `${priceTag(p)}
 <div class="acts"><button type="button" class="btn" data-buy="${esc(p.slug)}">${p.price ? 'ซื้อเลย' : 'รับฟรีทางอีเมล'}</button><button type="button" class="btn btn--line" data-add="${esc(p.slug)}">ใส่ตะกร้า</button></div>
-${out < parts.length ? `<p class="note"><b>อ่านได้ทันที ${out} เล่ม อีก ${parts.length - out} เล่มได้เองเมื่อออก ไม่ต้องจ่ายเพิ่ม</b></p>` : ''}${(p.sets ?? []).map((s) => `<a class="upsell" href="/p/${esc(s.slug)}"><span><b>${esc(s.title)} ${baht(s.price)}</b>ได้ครบ ${s.parts.length} เล่ม รวมเล่มนี้</span><i aria-hidden="true">→</i></a>`).join('')}
-<p class="note">${p.price ? 'ชำระแล้วรับลิงก์ดาวน์โหลดทางอีเมล' : 'กรอกอีเมลแล้วรับลิงก์ดาวน์โหลด ได้รุ่นใหม่ทางอีเมลเดิม'} ไม่ต้องสมัครสมาชิก · <a class="link" href="/terms">เงื่อนไขการซื้อ</a></p>` : `${p.price ? `<p class="pd__price">${baht(p.price)}</p>` : ''}<div class="acts">${soon(p)}</div><p class="note">ยังไม่เปิดขาย ฝากอีเมลไว้ เปิดเมื่อไหร่ส่งไปบอก · <a class="link" href="https://myfolio.tanplanet.work/contact">รีบใช้ ให้ผมทำให้</a></p>`}
+${out < parts.length ? `<p class="note"><b>อ่านได้ทันที ${out} เล่ม อีก ${parts.length - out} เล่มได้เองเมื่อออก ไม่ต้องจ่ายเพิ่ม</b></p>` : ''}${(p.sets ?? []).filter((s, _, all) => all.length < 2 || s.slug !== 'studio').map((s) => `<a class="upsell" href="/p/${esc(s.slug)}"><span><b>${esc(s.title)} ${baht(s.price)}</b>ได้ครบ ${s.parts.length} เล่ม รวมเล่มนี้</span><i aria-hidden="true">→</i></a>`).join('')}
+<p class="note">${p.price ? 'ชำระแล้วรับลิงก์ดาวน์โหลดทางอีเมล' : 'กรอกอีเมลแล้วรับลิงก์ดาวน์โหลด ได้รุ่นใหม่ทางอีเมลเดิม'} ไม่ต้องสมัครสมาชิก · <a class="link" href="/terms">เงื่อนไขการซื้อ</a></p>` : `${p.price || p.fullPrice ? priceTag(p) : ''}<div class="acts">${soon(p)}</div><p class="note">ยังไม่เปิดขาย ฝากอีเมลไว้ เปิดเมื่อไหร่ส่งไปบอก · <a class="link" href="https://myfolio.tanplanet.work/contact">รีบใช้ ให้ผมทำให้</a></p>`}
 ${more.length ? `<p class="more2">${more.join('')}</p>` : ''}
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
 <p class="share__h" id="sh">แชร์</p><div class="share" data-share role="group" aria-labelledby="sh"></div>
 </div></div>
-${parts.length ? `<section class="sec"><h2>ในชุดมี ${parts.length} เล่ม</h2><ul class="books books--in">${parts.map(book).join('')}</ul></section>` : ''}
 ${film(p.slug, p.title)}
 ${story}
+${p.slug === 'clip-pack' || p.slug === 'studio' ? path(p.slug) : pick(p.slug) || path(p.slug)}
+${parts.length ? `<section class="sec"><h2>ในชุดมี ${parts.length} เล่ม</h2><ul class="books books--in">${parts.map(book).join('')}</ul></section>` : ''}
 ${reviews(p.reviews)}
 ${work && !story.includes('class="reads"') ? `<section class="sec">${work.replace(/h4>/g, 'h2>')}</section>` : ''}
 ${p.more.length ? `<section class="sec"><h2>สินค้าอื่น</h2><ul class="books">${p.more.map(book).join('')}</ul></section>` : ''}${TAIL}`

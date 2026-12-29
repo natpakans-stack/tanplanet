@@ -8,12 +8,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SHOP = "https://shop.tanplanet.work"
 # slug: (พื้น, ตัวหนังสือ, ชื่อ, ประโยคเดียว, ชื่อ EN, ประโยค EN)
 BOOK = {
-    "youtube-channel": ("#dc2616", "#fff", "ปั้นช่อง YouTube ให้คนดูจนจบ", "หาแนวช่อง แกะคลิปต้นแบบ และอ่านกราฟเป็น", "Build a YouTube channel people watch to the end", "Find your niche, break down great clips and read the graph"),
-    "clip-covers": ("#0a30b4", "#fff", "คลังแบบปกคลิป", "เปิดหาแบบปกที่เข้ากับคลิป แบบละ 1 หน้า", "A library of clip cover styles", "One cover style per page, ready to make your own"),
-    "faceless-clips": ("#1b1218", "#fff", "ไม่ออกหน้าก็มีช่องได้", "ทำช่อง Affiliate พร้อมระบบให้มีคลิปลงต่อเนื่อง", "A channel without showing your face", "Affiliate clips and a system that keeps them coming"),
-    "ai-routine": ("#0a3828", "#fff", "ให้ AI ทำงานซ้ำแทน", "มีสรุปงานเข้า Telegram ทุกเช้า", "Let AI do the repeat work", "Wake up to a morning summary in Telegram"),
-    "money-coach": ("#f9e4c9", "#1f2f63", "รู้ทุกบาท ให้ AI เป็นโค้ชการเงิน", "เห็นเงินเข้าออกทุกทางโดยไม่ต้องจดเอง", "Know every baht with an AI money coach", "See where your money goes without logging it by hand"),
-    "usable-web": ("#1d1026", "#fff", "เว็บที่คนใช้เป็น ไม่ใช่แค่สวย", "วาดทางเดินคนใช้ ตรวจเว็บเป็น และสั่ง AI ได้ตรง", "Websites people can actually use", "Map the journey, check your site and brief AI clearly"),
+    "youtube-channel": ("#dc2616", "#fff", "ปั้นช่อง YouTube ให้คนดูจนจบ", "หาแนว เปิด 3 วิแรก เรียงให้คนดูต่อ และอ่านกราฟหลังบ้าน", "Build a YouTube channel people watch to the end", "Find your niche, nail the first 3 seconds and read your analytics"),
+    "clip-covers": ("#0a30b4", "#fff", "ออกแบบปกคลิปให้คนกด", "ปกคลิปและแบนเนอร์บทความ 132 สูตร 26 หมวด", "Design clip covers people click", "132 cover and banner recipes in 26 groups"),
+    "faceless-clips": ("#1b1218", "#fff", "ไม่ออกหน้าก็มีช่องได้", "หาสินค้า เสียงพากย์ และให้เครื่องทำคลิปเองทั้งคืน", "A channel without showing your face", "Find products, add voice-over and let a machine make clips overnight"),
+    "ai-routine": ("#0a3828", "#fff", "ให้ AI ทำงานซ้ำแทน", "ยกงานซ้ำให้ AI และมีสรุปงานเข้า Telegram ตอนเช้า", "Let AI do the repeat work", "Hand repeat work to AI and get a morning summary in Telegram"),
+    "money-coach": ("#f9e4c9", "#1f2f63", "รู้ทุกบาท ให้ AI เป็นโค้ชการเงิน", "เห็นเงินเข้าออกทุกทาง กระทบยอด และมี AI ช่วยเตือน", "Know every baht with an AI money coach", "See every inflow and outflow, reconcile, and get AI reminders"),
+    "usable-web": ("#1d1026", "#fff", "เว็บที่คนใช้เป็น ไม่ใช่แค่สวย", "วาดทางเดินคนใช้ ตรวจเว็บเป็น และสั่ง AI หรือคนทำได้ตรง", "Websites people can actually use", "Map the journey, check your site and brief AI or developers clearly"),
     "trip-web": ("#0b5f4d", "#fff", "ทำเว็บทริปให้ทั้งบ้านใช้", "แผน แผนที่ ใบจอง และหารเงิน ในลิงก์เดียว", "A trip website the whole family can use", "Plans, maps, bookings and bill splitting in one link"),
 }
 PAGE = {
