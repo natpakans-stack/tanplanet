@@ -1533,7 +1533,9 @@ static String mdnsIp;
 // ponytail: IP สำรองฝังไว้ ถ้า Tailscale เปลี่ยนเลข ยังวนกลับมาถาม DNS เอง — เช็กเลขใหม่: dig +short <host> @1.1.1.1
 static const IPAddress kFunnelIps[] = {IPAddress(103, 84, 155, 153), IPAddress(103, 84, 155, 217)};
 static const uint8_t kFunnelSlots = 1 + sizeof(kFunnelIps) / sizeof(kFunnelIps[0]);
+// ช่องที่ใช้ได้ล่าสุดเก็บใน NVS — บูตใหม่เริ่มที่ตัวนั้นเลย ไม่ต้องเสีย ~1 นาทีไปลองตัวพังก่อน (29 ธ.ค.: .153 ยังค้าง)
 static uint8_t funnelSlot = 0;
+static bool funnelSlotLoaded = false;
 static uint32_t funnelBadIp = 0;  // ตัวที่เพิ่งพัง — เลื่อนช่องแล้วเจอเลขเดิมให้ข้าม
 static uint32_t funnelIp = 0;
 
@@ -1542,6 +1544,12 @@ class FunnelClient : public WiFiClientSecure {
   using WiFiClientSecure::connect;
   int connect(const char* host, uint16_t port, int32_t timeout) override {
     if (!String(host).endsWith(".ts.net")) return WiFiClientSecure::connect(host, port, timeout);
+    if (!funnelSlotLoaded) {
+      funnelSlotLoaded = true;
+      prefs.begin("tanplanet", true);
+      funnelSlot = prefs.getUChar("fslot", 0) % kFunnelSlots;
+      prefs.end();
+    }
     IPAddress ip;
     for (uint8_t i = 0; i < kFunnelSlots; i++) {
       if (funnelSlot > 0) ip = kFunnelIps[funnelSlot - 1];
@@ -1568,6 +1576,13 @@ static int httpGet(HTTPClient& http) {
   } else if (code > 0 && funnelIp) {
     if (funnelBadIp) Serial.printf("funnel ใช้ %s ได้\n", IPAddress(funnelIp).toString().c_str());
     funnelBadIp = 0;
+    static uint8_t savedSlot = 0xFF;
+    if (funnelSlot != savedSlot) {  // เขียนเฉพาะตอนเปลี่ยน — ถนอม flash
+      prefs.begin("tanplanet", false);
+      prefs.putUChar("fslot", funnelSlot);
+      prefs.end();
+      savedSlot = funnelSlot;
+    }
   }
   return code;
 }
