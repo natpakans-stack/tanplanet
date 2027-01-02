@@ -38,6 +38,6 @@ export default async function handler(req, res) {
     if (summary) cache.set(key, summary);
     return res.status(200).json({ summary });
   } catch (e) {
-    return res.status(500).json({ error: String(e) });
+    return res.status(500).json({ error: "server error" });   // ไม่ leak รายละเอียด error
   }
 }
